@@ -94,14 +94,15 @@
       "kind": "code",
       "title": "Install",
       "lang": "bash",
-      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnpm link\ndocsmith --help\n# no global link? node dist/cli.js --help"
+      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnode dist/cli.js --help\n# optional: npm link",
+      "text": "`npm install` builds the package. Run `npm link` if you want the shorter `docsmith` and `docsmith-mcp` commands."
     },
     {
       "id": "quickstart",
       "kind": "code",
       "title": "Quick start",
       "lang": "bash",
-      "code": "docsmith init\ndocsmith verify\ndocsmith score"
+      "code": "# from the repo root\nnode dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\n\n# after npm link\ndocsmith init\ndocsmith verify\ndocsmith score"
     },
     {
       "id": "agent",
@@ -109,7 +110,7 @@
       "title": "Connect to your agent",
       "lang": "bash",
       "text": "Claude Code example. Any MCP client works.",
-      "code": "claude mcp add docsmith -- docsmith-mcp\n# no global link? claude mcp add docsmith -- node \"$PWD/dist/mcp.js\""
+      "code": "claude mcp add docsmith -- node \"$PWD/dist/mcp.js\"\n# after npm link: claude mcp add docsmith -- docsmith-mcp"
     },
     {
       "id": "verified",

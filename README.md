@@ -30,19 +30,26 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 
 ## Install
 
+`npm install` builds the package. Run `npm link` if you want the shorter `docsmith` and `docsmith-mcp` commands.
+
 ```bash
 git clone https://github.com/yk445kauod-coder/docsmith.git
 cd docsmith
 npm install
 npm run build
-npm link
-docsmith --help
-# no global link? node dist/cli.js --help
+node dist/cli.js --help
+# optional: npm link
 ```
 
 ## Quick start
 
 ```bash
+# from the repo root
+node dist/cli.js init
+node dist/cli.js verify
+node dist/cli.js score
+
+# after npm link
 docsmith init
 docsmith verify
 docsmith score
@@ -53,8 +60,8 @@ docsmith score
 Claude Code example. Any MCP client works.
 
 ```bash
-claude mcp add docsmith -- docsmith-mcp
-# no global link? claude mcp add docsmith -- node "$PWD/dist/mcp.js"
+claude mcp add docsmith -- node "$PWD/dist/mcp.js"
+# after npm link: claude mcp add docsmith -- docsmith-mcp
 ```
 
 ## What gets verified

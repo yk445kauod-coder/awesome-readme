@@ -21,9 +21,11 @@ git clone https://github.com/yk445kauod-coder/docsmith.git
 cd docsmith
 npm install
 npm run build
-npm link
-docsmith --help
+node dist/cli.js --help
+# optional: npm link
 ```
+
+The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Next steps
 

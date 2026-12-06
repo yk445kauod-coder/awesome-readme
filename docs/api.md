@@ -8,9 +8,12 @@ description: "Programmatic and command-line interfaces for Docsmith."
 ## CLI
 
 ```bash
-docsmith --help
-docsmith-mcp --help
+node dist/cli.js --help
+# MCP server over stdio
+node dist/mcp.js
 ```
+
+After `npm link`, the same commands are available as `docsmith` and `docsmith-mcp`.
 
 ## Entry points
 

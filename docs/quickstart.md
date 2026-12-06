@@ -12,9 +12,11 @@ git clone https://github.com/yk445kauod-coder/docsmith.git
 cd docsmith
 npm install
 npm run build
-npm link
-docsmith --help
+node dist/cli.js --help
+# optional: npm link
 ```
+
+The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Run
 
@@ -36,7 +38,7 @@ console.log(result.markdown);
 ## More examples
 
 ```bash
-docsmith init
-docsmith verify --ci
-docsmith preview
+node dist/cli.js init
+node dist/cli.js verify --ci
+node dist/cli.js preview
 ```
