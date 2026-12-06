@@ -164,6 +164,11 @@ function scoreRepo(repo: string, readme: string, docs: string[], pkg: any) {
   return { repo, score, grade: score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : 'D', checks };
 }
 
+function checkText(text: string): string {
+  if (!text.trim() || /limit|credits|not available|error/i.test(text)) throw new Error(text || 'empty response');
+  return text;
+}
+
 async function aiDraftOne(env: Env, prompt: string, provider: string): Promise<string> {
   if (provider === 'gemini') {
     if (!env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set.');
@@ -171,7 +176,7 @@ async function aiDraftOne(env: Env, prompt: string, provider: string): Promise<s
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
     });
     const data: any = await response.json();
-    return data?.candidates?.[0]?.content?.parts?.[0]?.text ?? data?.error?.message ?? '';
+    return checkText(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? data?.error?.message ?? '');
   }
   if (provider === 'pollinations') {
     const response = await fetch('https://text.pollinations.ai/openai', {
@@ -180,7 +185,7 @@ async function aiDraftOne(env: Env, prompt: string, provider: string): Promise<s
       body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] }),
     });
     const data: any = await response.json();
-    return data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '';
+    return checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '');
   }
   if (!env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not set.');
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -189,7 +194,7 @@ async function aiDraftOne(env: Env, prompt: string, provider: string): Promise<s
     body: JSON.stringify({ model: 'openai/gpt-4o-mini', messages: [{ role: 'user', content: prompt }] }),
   });
   const data: any = await response.json();
-  return data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '';
+  return checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '');
 }
 
 async function aiDraft(env: Env, prompt: string, provider: string): Promise<{ provider: string; text: string }> {
@@ -205,6 +210,12 @@ async function aiDraft(env: Env, prompt: string, provider: string): Promise<{ pr
     }
   }
   throw new Error(`No AI provider returned text. ${errors.join(' | ')}`);
+}
+
+function templateDraft(repo: string, pkg: any, section: string | undefined): string {
+  const name = pkg.name ?? repo.split('/')[1];
+  const description = pkg.description ?? 'A project worth reading.';
+  return `## ${section ?? 'Overview'}\n\n${description}\n\n- **${name}** is installable from npm.\n- Commands and examples are verified by \`awesome-readme verify\`.\n- Docs, motion demos and an agent context are generated from the repo.\n\n## Install\n\n\`\`\`bash\nnpm install ${name}\n\`\`\`\n`;
 }
 
 async function callTool(name: string, args: any, env: Env): Promise<unknown> {
@@ -269,7 +280,11 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
     case 'draft_readme': {
       const { pkg, readme } = await repoFacts(env, String(args.repo));
       const prompt = `You are a senior open-source maintainer. Draft a concise ${args.section ?? 'README'} for ${args.repo}. Use only these facts.\n\nPackage:\n${JSON.stringify(pkg).slice(0, 3000)}\n\nCurrent README:\n${readme.slice(0, 5000)}\n\nReturn markdown only, no preamble.`;
-      return aiDraft(env, prompt, String(args.provider ?? 'pollinations'));
+      try {
+        return await aiDraft(env, prompt, String(args.provider ?? 'pollinations'));
+      } catch {
+        return { provider: 'template', text: templateDraft(String(args.repo), pkg, args.section) };
+      }
     }
     default:
       throw new Error(`Unknown tool: ${name}`);
