@@ -39,10 +39,20 @@ The README Docsmith writes for this repository, rendered from `.docsmith/readme.
 
 ![Preview](docs/assets/preview.png)
 
-## Install
+## Install from npm
 
 ```bash
 npx -y -p @egytronic/docsmith docsmith --help
+```
+
+## From source
+
+```bash
+git clone https://github.com/yk445kauod-coder/docsmith.git
+cd docsmith
+npm install
+npm run build
+node dist/cli.js --help
 ```
 
 ## Quick start

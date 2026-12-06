@@ -118,9 +118,16 @@
     {
       "id": "install",
       "kind": "code",
-      "title": "Install",
+      "title": "Install from npm",
       "lang": "bash",
       "code": "npx -y -p @egytronic/docsmith docsmith --help"
+    },
+    {
+      "id": "source-install",
+      "kind": "code",
+      "title": "From source",
+      "lang": "bash",
+      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnode dist/cli.js --help"
     },
     {
       "id": "quickstart",
