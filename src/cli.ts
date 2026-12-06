@@ -314,7 +314,7 @@ const motionCommand = program
   .option('--auto', 'build the storyboard from repository facts (default)')
   .option('--format <formats>', 'svg,gif,html', 'svg,gif,html')
   .option('--attach', 'insert the demo into .docsmith/readme.json and re-render README.md')
-  .option('--template <template>', 'storyboard template: auto | launch', 'auto')
+  .option('--template <template>', 'storyboard template: auto | launch | brag', 'auto')
   .option('--poster', 'render a PNG poster from the score scene')
   .option('--open', 'open the HTML player when done')
   .option('--title <title>', 'demo title')
@@ -470,7 +470,7 @@ motionCommand
   .command('poster')
   .description('Render a PNG poster from a storyboard')
   .option('--spec <file>', 'storyboard JSON file')
-  .option('--template <template>', 'storyboard template: auto | launch', 'auto')
+  .option('--template <template>', 'storyboard template: auto | launch | brag', 'auto')
   .option('--time <seconds>', 'timeline position for the poster')
   .action(async (options: { spec?: string; template?: string; time?: string }, cmd: Command) => {
     const root = resolveRoot(undefined, cmd);

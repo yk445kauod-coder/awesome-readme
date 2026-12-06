@@ -39,6 +39,7 @@ export interface MotionTemplate {
 export const MOTION_TEMPLATES: MotionTemplate[] = [
   { id: 'auto', label: 'Auto', description: 'Title, terminal, stats, cards and score from repository facts.' },
   { id: 'launch', label: 'Launch', description: 'Title, terminal, a quick-start code scene, stats and score.' },
+  { id: 'brag', label: 'Brag', description: 'A 20-second launch cut: hook, demo, proof, features and CTA. Inspired by latent-spaces/brag.' },
 ];
 
 export function listMotionTemplates(): MotionTemplate[] {
@@ -196,6 +197,49 @@ export function templateStoryboard(
       duration: 2.2,
     });
     return { ...base, scenes, caption: 'Launch storyboard — generated with Awesome README motion.' };
+  }
+  if (template === 'brag') {
+    const score = options.score ?? 100;
+    const tests = options.testCount ?? profile.tests.files;
+    const mcpTools = options.mcpTools ?? 0;
+    const meta = [profile.version ? `v${profile.version}` : null, profile.license].filter(Boolean).join(' · ');
+    const runner = profile.bins[0] ?? `${profile.packageManager} run dev`;
+    const scenes: MotionScene[] = [
+      { kind: 'title', title: options.title ?? profile.displayName, subtitle: 'You built it. Now brag.', ...(meta ? { meta } : {}), duration: 3 },
+      {
+        kind: 'terminal', title: 'One command', duration: 5,
+        lines: [
+          { text: `$ ${runner} init`, tone: 'prompt' },
+          { text: '✔ README written from facts', tone: 'ok' },
+          { text: `$ ${runner} verify`, tone: 'prompt' },
+          { text: `pass ${options.verify?.pass ?? 0} · fail ${options.verify?.fail ?? 0}`, tone: 'info' },
+          { text: `$ ${runner} score`, tone: 'prompt' },
+          { text: `${score}/100  grade ${grade(score)}`, tone: 'score' },
+        ],
+      },
+      {
+        kind: 'stats', title: 'The proof', duration: 4,
+        stats: [
+          { label: 'tests', value: String(tests), tone: 'info' },
+          { label: 'MCP tools', value: String(mcpTools), tone: 'info' },
+          { label: 'score', value: String(score), tone: 'score' },
+          { label: 'license', value: profile.license ?? 'MIT', tone: 'muted' },
+        ],
+      },
+      {
+        kind: 'cards', title: 'The launch cut', duration: 4,
+        cards: [
+          { title: 'Hook', body: 'A title that says what it is and why it matters.' },
+          { title: 'Demo', body: 'One command, real output, no invented numbers.' },
+          { title: 'Proof', body: 'Tests, workflows and a score your agent can trust.' },
+        ],
+      },
+      {
+        kind: 'score', title: 'Ready to share', value: score, grade: grade(score), duration: 4,
+        notes: ['Launch video', 'Music and voice optional', 'External provider optional'],
+      },
+    ];
+    return { ...base, title: profile.displayName, tagline: 'You built it. Now brag.', scenes, duration: 20, caption: 'Brag launch cut — storyboard from repository facts. Music/voice via latent-spaces/brag or letsbrag.app.' };
   }
   return base;
 }

@@ -52,7 +52,7 @@
             "tone": "prompt"
           },
           {
-            "text": "pass 67 · fail 0 · warn 0 · skip 7",
+            "text": "pass 73 · fail 0 · warn 0 · skip 7",
             "tone": "info"
           },
           {
@@ -104,7 +104,7 @@
           },
           {
             "label": "MCP tools",
-            "value": "25",
+            "value": "29",
             "tone": "info"
           },
           {
@@ -127,7 +127,7 @@
         "notes": [
           "Local SVG assets",
           "No network calls by default",
-          "25 MCP tools"
+          "29 MCP tools"
         ],
         "duration": 1.7
       },

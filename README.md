@@ -169,7 +169,7 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 <details>
 <summary>All 25 tools
 
-Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.dev/mcp — 29 tools (25 local-tool equivalents + 4 gallery/repo helpers). No AI keys are used.</summary>
+Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.dev/mcp — 29 tools (25 local-tool equivalents + 4 gallery/repo helpers). No AI keys are used by default. External launch-video providers are opt-in.</summary>
 
 | Tool | What it does |
 | --- | --- |
