@@ -56,9 +56,9 @@
 
 <p align="center"><sub>Poster from the launch storyboard.</sub></p>
 
-<p align="center"><a href="examples/preview/index.html"><strong>Open the motion gallery — four storyboards</strong></a></p>
+<p align="center"><a href="examples/preview/index.html"><strong>Open the landing page — how Awesome README works</strong></a></p>
 
-<p align="center"><a href="https://awesome-readme-gallery.pages.dev"><strong>Open the hosted motion gallery</strong></a></p>
+<p align="center"><a href="https://awesome-readme-gallery.pages.dev"><strong>Open the landing page</strong></a></p>
 
 ## Design system
 
