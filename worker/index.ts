@@ -5,10 +5,6 @@ import { renderMotionHtml } from '../src/motion/html.js';
 
 interface Env {
   GALLERY_URL: string;
-  GITHUB_TOKEN?: string;
-  OPENROUTER_API_KEY?: string;
-  GEMINI_API_KEY?: string;
-  POLLINATIONS_API_KEY?: string;
 }
 
 const DEMOS = [
@@ -30,8 +26,28 @@ const TOOLS = [
   { name: 'score_repo', description: 'Score the README of a public GitHub repository 0-100.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
   { name: 'generate_llms_txt', description: 'Generate llms.txt and llms-full.txt for a public GitHub repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
   { name: 'generate_agent_context', description: 'Generate AGENTS.md for a public GitHub repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
-  { name: 'draft_readme', description: 'Draft a README section with an AI provider: pollinations (default), gemini or openrouter.', inputSchema: { type: 'object', properties: { repo: { type: 'string' }, section: { type: 'string' }, provider: { type: 'string' } }, required: ['repo'] } },
 ];
+
+TOOLS.push(
+  { name: 'scan_repo', description: 'Scan a public GitHub repository and return facts.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'plan_readme', description: 'Build a README plan from a public GitHub repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' }, title: { type: 'string' } }, required: ['repo'] } },
+  { name: 'render_readme', description: 'Render a README plan to markdown.', inputSchema: { type: 'object', properties: { plan: { type: 'object' } }, required: ['plan'] } },
+  { name: 'preview_readme', description: 'Wrap README markdown in an HTML preview.', inputSchema: { type: 'object', properties: { markdown: { type: 'string' } }, required: ['markdown'] } },
+  { name: 'make_hero', description: 'Generate a dark SVG hero.', inputSchema: { type: 'object', properties: { title: { type: 'string' }, tagline: { type: 'string' } }, required: ['title'] } },
+  { name: 'make_social_preview', description: 'Generate a 1200x630 SVG social card.', inputSchema: { type: 'object', properties: { title: { type: 'string' }, tagline: { type: 'string' } }, required: ['title'] } },
+  { name: 'make_badges', description: 'Generate badge specs from a public repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'list_providers', description: 'List supported asset providers.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'generate_asset', description: 'Generate a hero, social card or badge set.', inputSchema: { type: 'object', properties: { kind: { type: 'string' }, title: { type: 'string' }, tagline: { type: 'string' } }, required: ['kind', 'title'] } },
+  { name: 'make_motion_poster', description: 'Render the poster SVG for a storyboard. PNG requires local Chromium.', inputSchema: { type: 'object', properties: { spec: { type: 'object' } }, required: ['spec'] } },
+  { name: 'detach_motion_demo', description: 'Remove the Motion demo section from README markdown.', inputSchema: { type: 'object', properties: { markdown: { type: 'string' } }, required: ['markdown'] } },
+  { name: 'doctor', description: 'Diagnose a public repository README and return checks and fixes.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'generate_changelog', description: 'Generate release notes from public repository commits.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'generate_docs_workflow', description: 'Generate a GitHub Actions docs workflow.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'verify_docs', description: 'Verify README markdown structure.', inputSchema: { type: 'object', properties: { markdown: { type: 'string' } }, required: ['markdown'] } },
+  { name: 'score_readme', description: 'Score README markdown 0-100.', inputSchema: { type: 'object', properties: { markdown: { type: 'string' } }, required: ['markdown'] } },
+  { name: 'stale_docs', description: 'Find docs that do not mention the package version.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'write_docs', description: 'Return generated docs markdown for a public repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+);
 
 const CORS: Record<string, string> = {
   'access-control-allow-origin': '*',
@@ -60,7 +76,6 @@ async function gh(env: Env, path: string): Promise<any> {
     headers: {
       accept: 'application/vnd.github+json',
       'user-agent': 'awesome-readme-mcp',
-      ...(env.GITHUB_TOKEN ? { authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
     },
   });
   if (!response.ok) throw new Error(`GitHub ${response.status} for ${path}`);
@@ -164,58 +179,72 @@ function scoreRepo(repo: string, readme: string, docs: string[], pkg: any) {
   return { repo, score, grade: score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : 'D', checks };
 }
 
-function checkText(text: string): string {
-  if (!text.trim() || /limit|credits|not available|error/i.test(text)) throw new Error(text || 'empty response');
-  return text;
+function esc(value: string): string {
+  return String(value).replace(/[<>&"']/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[char] ?? char));
 }
 
-async function aiDraftOne(env: Env, prompt: string, provider: string): Promise<string> {
-  if (provider === 'gemini') {
-    if (!env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set.');
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${env.GEMINI_API_KEY}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-    });
-    const data: any = await response.json();
-    return checkText(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? data?.error?.message ?? '');
-  }
-  if (provider === 'pollinations') {
-    const response = await fetch('https://text.pollinations.ai/openai', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', ...(env.POLLINATIONS_API_KEY ? { authorization: `Bearer ${env.POLLINATIONS_API_KEY}` } : {}) },
-      body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] }),
-    });
-    const data: any = await response.json();
-    return checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '');
-  }
-  if (!env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not set.');
-  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENROUTER_API_KEY}` },
-    body: JSON.stringify({ model: 'openai/gpt-4o-mini', messages: [{ role: 'user', content: prompt }] }),
-  });
-  const data: any = await response.json();
-  return checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '');
+function badgesFor(pkg: any) {
+  return [
+    { label: 'version', value: pkg.version ? `v${pkg.version}` : '—' },
+    { label: 'license', value: pkg.license ?? '—' },
+    { label: 'node', value: '>=20' },
+  ];
 }
 
-async function aiDraft(env: Env, prompt: string, provider: string): Promise<{ provider: string; text: string }> {
-  const order = [provider, 'pollinations', 'gemini', 'openrouter'].filter((value, index, all) => Boolean(value) && all.indexOf(value) === index);
-  const errors: string[] = [];
-  for (const current of order) {
-    try {
-      const text = await aiDraftOne(env, prompt, current);
-      if (text.trim()) return { provider: current, text };
-      errors.push(`${current}: empty response`);
-    } catch (error) {
-      errors.push(`${current}: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-  throw new Error(`No AI provider returned text. ${errors.join(' | ')}`);
-}
-
-function templateDraft(repo: string, pkg: any, section: string | undefined): string {
+function planReadme(repo: string, info: any, pkg: any, docs: string[]) {
   const name = pkg.name ?? repo.split('/')[1];
-  const description = pkg.description ?? 'A project worth reading.';
-  return `## ${section ?? 'Overview'}\n\n${description}\n\n- **${name}** is installable from npm.\n- Commands and examples are verified by \`awesome-readme verify\`.\n- Docs, motion demos and an agent context are generated from the repo.\n\n## Install\n\n\`\`\`bash\nnpm install ${name}\n\`\`\`\n`;
+  const description = pkg.description ?? '';
+  return {
+    name,
+    title: pkg.name ?? name,
+    description,
+    badges: badgesFor(pkg),
+    sections: [
+      { id: 'what', title: 'What it is', body: description || `${name} is an open-source project.` },
+      { id: 'install', title: 'Install', code: `npm install ${name}` },
+      { id: 'usage', title: 'Usage', code: `npx ${name} --help` },
+      { id: 'docs', title: 'Docs', items: docs },
+    ],
+  };
+}
+
+function renderPlan(plan: any): string {
+  const lines = [`# ${plan.title ?? plan.name ?? 'README'}`, '', plan.description ?? ''];
+  for (const section of plan.sections ?? []) {
+    lines.push('', `## ${section.title}`);
+    if (section.body) lines.push('', section.body);
+    if (section.code) lines.push('', '```bash', section.code, '```');
+    if (section.items?.length) lines.push('', ...section.items.map((item: string) => `- ${item}`));
+  }
+  return lines.join('\n') + '\n';
+}
+
+function heroSvg(title: string, tagline: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#05070d"/><circle cx="1040" cy="90" r="220" fill="#a3e635" opacity="0.12"/><text x="64" y="270" fill="#e5e7eb" font-family="system-ui,sans-serif" font-size="82" font-weight="800">${esc(title)}</text><text x="64" y="340" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="28">${esc(tagline)}</text></svg>`;
+}
+
+function socialSvg(title: string, tagline: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="1200" height="630" fill="#05070d"/><rect x="40" y="40" width="1120" height="550" rx="28" fill="#0b1220" stroke="#1f2937"/><text x="80" y="250" fill="url(#g)" font-family="system-ui,sans-serif" font-size="74" font-weight="800">${esc(title)}</text><text x="80" y="320" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="28">${esc(tagline)}</text><text x="80" y="520" fill="#a3e635" font-family="ui-monospace,monospace" font-size="20">AWESOME README</text></svg>`;
+}
+
+function checkReadme(readme: string) {
+  const checks = [
+    { id: 'title', pass: /^#\s+/m.test(readme) },
+    { id: 'description', pass: readme.length > 200 },
+    { id: 'install', pass: /##\s+(install|getting started|quick start)/i.test(readme) },
+    { id: 'usage', pass: /##\s+(usage|example|quick start)/i.test(readme) },
+    { id: 'badges', pass: /img\.shields\.io|!\[/i.test(readme) },
+    { id: 'license', pass: /license/i.test(readme) },
+    { id: 'docs', pass: /##\s+(docs|documentation)/i.test(readme) },
+    { id: 'tests', pass: /test/i.test(readme) },
+    { id: 'env', pass: !/process\.env\.[A-Z_]+/.test(readme) || /environment|configuration/i.test(readme) },
+    { id: 'links', pass: /https?:\/\//.test(readme) },
+  ];
+  return checks.map((check) => ({ ...check, points: check.pass ? 10 : 0 }));
+}
+
+function removeMotionSection(markdown: string): string {
+  return markdown.replace(/\n## Motion demo[\s\S]*?(?=\n## |\s*$)/, '\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
 async function callTool(name: string, args: any, env: Env): Promise<unknown> {
@@ -277,14 +306,85 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
       const markdown = `# AGENTS.md\n\n## Project\n${name} — ${pkg.description ?? ''}\n\n## Commands\n${scripts}\n\n## Docs\n${docs.map((path) => `- [${path}](${path})`).join('\n') || '- No docs.'}\n\n## Verification\n\`\`\`bash\nnpm test\n\`\`\`\n\n## Source\n${readme.slice(0, 6000)}\n`;
       return { markdown };
     }
-    case 'draft_readme': {
-      const { pkg, readme } = await repoFacts(env, String(args.repo));
-      const prompt = `You are a senior open-source maintainer. Draft a concise ${args.section ?? 'README'} for ${args.repo}. Use only these facts.\n\nPackage:\n${JSON.stringify(pkg).slice(0, 3000)}\n\nCurrent README:\n${readme.slice(0, 5000)}\n\nReturn markdown only, no preamble.`;
-      try {
-        return await aiDraft(env, prompt, String(args.provider ?? 'pollinations'));
-      } catch {
-        return { provider: 'template', text: templateDraft(String(args.repo), pkg, args.section) };
+        case 'scan_repo': {
+      const { info, pkg, docs } = await repoFacts(env, String(args.repo));
+      return { repo: args.repo, name: pkg.name, version: pkg.version, description: pkg.description, license: pkg.license, scripts: pkg.scripts ?? {}, bins: pkg.bin ?? {}, docs, tests: pkg.scripts?.test ? 1 : 0, repoUrl: info.html_url };
+    }
+    case 'plan_readme': {
+      const { info, pkg, docs } = await repoFacts(env, String(args.repo));
+      return planReadme(String(args.repo), info, pkg, docs);
+    }
+    case 'render_readme':
+      return renderPlan(args.plan);
+    case 'preview_readme':
+      return `<html><head><meta charset="utf-8"><style>body{background:#05070d;color:#e5e7eb;font:16px/1.6 system-ui;padding:32px}pre{white-space:pre-wrap;border:1px solid #1f2937;border-radius:14px;padding:24px;background:#0b1220}</style></head><body><pre>${esc(String(args.markdown ?? ''))}</pre></body></html>`;
+    case 'make_hero':
+      return { svg: heroSvg(String(args.title ?? 'Project'), String(args.tagline ?? '')) };
+    case 'make_social_preview':
+      return { svg: socialSvg(String(args.title ?? 'Project'), String(args.tagline ?? '')) };
+    case 'make_badges': {
+      const { pkg } = await repoFacts(env, String(args.repo));
+      return { badges: badgesFor(pkg) };
+    }
+    case 'list_providers':
+      return { providers: ['screenshotone', 'openai', 'replicate', 'fal', 'stability'] };
+    case 'generate_asset': {
+      const kind = String(args.kind ?? 'hero');
+      if (kind === 'social') return { kind, svg: socialSvg(String(args.title ?? 'Project'), String(args.tagline ?? '')) };
+      if (kind === 'badge') return { kind, badges: [{ label: 'status', value: 'ready' }] };
+      return { kind: 'hero', svg: heroSvg(String(args.title ?? 'Project'), String(args.tagline ?? '')) };
+    }
+    case 'make_motion_poster': {
+      const spec = normalizeMotionSpec(args.spec);
+      return { format: 'svg', svg: renderMotionSvg(spec), note: 'PNG poster requires local Chromium. Use this SVG or run awesome-readme motion --poster locally.' };
+    }
+    case 'detach_motion_demo':
+      return { markdown: removeMotionSection(String(args.markdown ?? '')) };
+    case 'doctor': {
+      const { readme, docs, pkg } = await repoFacts(env, String(args.repo));
+      const score = scoreRepo(String(args.repo), readme, docs, pkg);
+      return { ok: score.score >= 90, ...score, fixes: score.checks.filter((check) => !check.pass).map((check) => `Improve ${check.id}`) };
+    }
+    case 'generate_changelog': {
+      const commits = await gh(env, `/repos/${args.repo}/commits?per_page=30`);
+      const groups: Record<string, string[]> = {};
+      for (const commit of commits) {
+        const message = String(commit.commit?.message ?? '').split('\n')[0];
+        const match = message.match(/^(\w+)(?:\([^)]+\))?!?:\s*(.+)$/);
+        const type = match?.[1] ?? 'other';
+        (groups[type] ??= []).push(`- ${match?.[2] ?? message} (${String(commit.sha).slice(0, 7)})`);
       }
+      return { commits: commits.length, sections: groups };
+    }
+    case 'generate_docs_workflow':
+      return { yaml: 'name: Docs\n\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n          cache: npm\n      - run: npm ci\n      - run: npm run build\n      - run: npm test\n      - run: node ./dist/cli.js verify\n      - run: node ./dist/cli.js score\n' };
+    case 'verify_docs': {
+      const checks = checkReadme(String(args.markdown ?? ''));
+      const pass = checks.filter((check) => check.pass).length;
+      return { summary: { pass, fail: checks.length - pass, warn: 0, skip: 0 }, checks };
+    }
+    case 'score_readme': {
+      const checks = checkReadme(String(args.markdown ?? ''));
+      const score = checks.reduce((sum, check) => sum + check.points, 0);
+      return { score, grade: score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : 'D', checks };
+    }
+    case 'stale_docs': {
+      const { pkg, docs, branch } = await repoFacts(env, String(args.repo));
+      const version = pkg.version ?? '';
+      const stale = [];
+      for (const path of docs) {
+        const text = await raw(env, String(args.repo), branch, path);
+        if (version && !text.includes(version)) stale.push(path);
+      }
+      return { version, docs, stale };
+    }
+    case 'write_docs': {
+      const { pkg } = await repoFacts(env, String(args.repo));
+      const name = pkg.name ?? String(args.repo).split('/')[1];
+      return { files: [
+        { path: 'docs/index.md', content: `# ${name}\n\n${pkg.description ?? ''}\n` },
+        { path: 'docs/quickstart.md', content: `# Quickstart\n\n\`\`\`bash\nnpm install ${name}\n\`\`\`\n` },
+      ] };
     }
     default:
       throw new Error(`Unknown tool: ${name}`);
@@ -322,7 +422,7 @@ function landing(env: Env, origin: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome README MCP</title>
 <style>body{margin:0;background:#05070d;color:#e5e7eb;font:16px/1.6 system-ui,sans-serif}.wrap{max-width:900px;margin:0 auto;padding:56px 22px}h1{font-size:56px;line-height:1;letter-spacing:-.04em;margin:0 0 14px}h1 span{color:#a3e635}a{color:#22d3ee}code{font-family:ui-monospace,monospace;color:#a3e635}.box{border:1px solid #1f2937;background:#0b1220;border-radius:14px;padding:18px;margin:22px 0}li{margin:6px 0}.muted{color:#94a3b8}</style></head>
 <body><div class="wrap"><h1>Awesome README <span>MCP</span></h1>
-<p class="muted">Hosted on Cloudflare Workers. 12 remote-safe tools for public repositories, motion storyboards, llms.txt and AGENTS.md.</p>
+<p class="muted">Hosted on Cloudflare Workers. 29 tools: 25 local-tool equivalents plus 4 gallery/repo helpers. No AI keys are used.</p>
 <div class="box"><p><strong>MCP endpoint</strong></p><p><code>${origin}/mcp</code></p></div>
 <div class="box"><p><strong>Tools</strong></p><ul>${TOOLS.map((tool) => `<li><code>${tool.name}</code> — ${tool.description}</li>`).join('')}</ul></div>
 <div class="box"><p><strong>Gallery</strong></p><p><a href="${env.GALLERY_URL}">${env.GALLERY_URL}</a></p></div>

@@ -169,7 +169,7 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 <details>
 <summary>All 25 tools
 
-Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.dev/mcp — 12 remote-safe tools.</summary>
+Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.dev/mcp — 29 tools (25 local-tool equivalents + 4 gallery/repo helpers). No AI keys are used.</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -199,7 +199,7 @@ Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.
 | `generate_agent_context` | Write AGENTS.md from repository facts. |
 | `generate_docs_workflow` | Write a GitHub Actions docs workflow. |
 
-Hosted tools: `list_demos`, `get_demo`, `list_motion_templates`, `validate_motion_demo`, `make_motion_demo`, `plan_motion_demo`, `attach_motion_demo`, `get_readme`, `score_repo`, `generate_llms_txt`, `generate_agent_context`, `draft_readme`.
+Hosted tools: `scan_repo`, `plan_readme`, `render_readme`, `preview_readme`, `make_hero`, `make_social_preview`, `make_badges`, `list_providers`, `generate_asset`, `plan_motion_demo`, `make_motion_demo`, `attach_motion_demo`, `list_motion_templates`, `validate_motion_demo`, `make_motion_poster`, `detach_motion_demo`, `doctor`, `generate_changelog`, `generate_llms_txt`, `generate_agent_context`, `generate_docs_workflow`, `verify_docs`, `score_readme`, `stale_docs`, `write_docs`, `list_demos`, `get_demo`, `get_readme`, `score_repo`.
 
 </details>
 
