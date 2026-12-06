@@ -9,6 +9,7 @@ import { scanRepo } from './core/profile.js';
 import { planReadme, type PlanOptions } from './core/plan.js';
 import { buildReadme, previewProject, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
 import { generateAsset, listProviders } from './assets/providers.js';
+import { attachMotionDemo, makeMotionDemo, planMotionDemo } from './motion/index.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
 import type { AssetKind, ThemeName } from './core/types.js';
 
@@ -300,6 +301,125 @@ server.registerTool(
           loadConfig(resolved),
         ),
       );
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'plan_motion_demo',
+  {
+    title: 'Plan motion demo',
+    description:
+      'Build an agent-editable motion storyboard from repository facts: title, terminal commands, stats, cards and score scenes. Returns the normalized spec without writing files. Edit the spec, then call make_motion_demo.',
+    inputSchema: {
+      root: z.string().optional(),
+      theme: z.enum(['minimal', 'bold', 'terminal', 'editorial', 'playful']).optional(),
+      title: z.string().optional(),
+      score: z.number().optional(),
+      testCount: z.number().optional(),
+      mcpTools: z.number().optional(),
+      duration: z.number().optional(),
+      fps: z.number().optional(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+    },
+  },
+  async ({ root, theme, title, score, testCount, mcpTools, duration, fps, width, height }) => {
+    try {
+      return text(
+        planMotionDemo(rootOf(root), {
+          theme: theme as ThemeName | undefined,
+          title,
+          score,
+          testCount,
+          mcpTools,
+          duration,
+          fps,
+          width,
+          height,
+        }),
+      );
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'make_motion_demo',
+  {
+    title: 'Make motion demo',
+    description:
+      'Render an animated SVG, an HTML player with play/pause/scrub, and a GIF (when Chromium is available). Attach it to README.md in one call. Local and offline.',
+    inputSchema: {
+      root: z.string().optional(),
+      spec: z.any().optional(),
+      auto: z.boolean().optional(),
+      formats: z.array(z.enum(['svg', 'gif', 'html'])).optional(),
+      attach: z.boolean().optional(),
+      title: z.string().optional(),
+      theme: z.enum(['minimal', 'bold', 'terminal', 'editorial', 'playful']).optional(),
+      fps: z.number().optional(),
+      duration: z.number().optional(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+      force: z.boolean().optional(),
+      testCount: z.number().optional(),
+      mcpTools: z.number().optional(),
+      score: z.number().optional(),
+      verify: z.object({ pass: z.number(), fail: z.number(), warn: z.number(), skip: z.number() }).optional(),
+      position: z.number().optional(),
+    },
+  },
+  async ({ root, spec, auto, formats, attach, title, theme, fps, duration, width, height, force, testCount, mcpTools, score, verify, position }) => {
+    try {
+      const resolved = rootOf(root);
+      return text(
+        await makeMotionDemo(resolved, {
+          spec,
+          auto,
+          formats,
+          attach,
+          title,
+          theme: theme as ThemeName | undefined,
+          fps,
+          duration,
+          width,
+          height,
+          force,
+          testCount,
+          mcpTools,
+          score,
+          verify,
+          position,
+        }),
+      );
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'attach_motion_demo',
+  {
+    title: 'Attach motion demo',
+    description: 'Insert a rendered motion demo into .docsmith/readme.json and re-render README.md.',
+    inputSchema: {
+      root: z.string().optional(),
+      path: z.string(),
+      title: z.string().optional(),
+      alt: z.string().optional(),
+      caption: z.string().optional(),
+      width: z.number().optional(),
+      position: z.number().optional(),
+    },
+  },
+  async ({ root, path: assetPath, title, alt, caption, width, position }) => {
+    try {
+      return text(attachMotionDemo(rootOf(root), { path: assetPath, title, alt, caption, width, position }));
     } catch (error) {
       return fail(error);
     }

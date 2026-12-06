@@ -21,4 +21,5 @@ export * from './assets/manifest.js';
 export * from './assets/build.js';
 export * from './assets/providers.js';
 export * from './assets/external.js';
+export * from './motion/index.js';
 export * from './docs/scaffold.js';

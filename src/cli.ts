@@ -5,12 +5,14 @@ import { Command } from 'commander';
 import pc from 'picocolors';
 import { version } from './index.js';
 import { loadConfig } from './core/config.js';
+import { readText } from './core/fs.js';
 import { buildReadme, initProject, previewProject, readPlan, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
 import { scanRepo } from './core/profile.js';
 import { readManifest } from './assets/manifest.js';
 import { generateAsset, listProviders } from './assets/providers.js';
+import { makeMotionDemo, planMotionDemo, type MotionFormat } from './motion/index.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
-import type { AssetKind, DocsmithConfig } from './core/types.js';
+import type { AssetKind, DocsmithConfig, ThemeName } from './core/types.js';
 
 const program = new Command();
 
@@ -53,6 +55,13 @@ function openFile(file: string): void {
 
 function collect(value: string, previous: string[]): string[] {
   return previous.concat([value]);
+}
+
+function parseVerify(value?: string): { pass: number; fail: number; warn: number; skip: number } | undefined {
+  if (!value) return undefined;
+  const parts = value.split(',').map((part) => Number(part.trim()));
+  if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part))) return undefined;
+  return { pass: parts[0], fail: parts[1], warn: parts[2], skip: parts[3] };
 }
 
 program
@@ -291,6 +300,102 @@ assetsCommand
     if (result.error) console.log(pc.red('Error:'), result.error);
     if (result.fallbackFrom) console.log(pc.yellow('Fallback:'), `used local asset instead of ${result.fallbackFrom}`);
     if (result.asset) console.log(`${pc.green('✔')} ${result.asset.id} → ${result.asset.path}`);
+  });
+
+program
+  .command('motion')
+  .description('Design and render an animated project demo, then optionally attach it to the README')
+  .option('--spec <file>', 'storyboard JSON file')
+  .option('--auto', 'build the storyboard from repository facts (default)')
+  .option('--format <formats>', 'svg,gif,html', 'svg,gif,html')
+  .option('--attach', 'insert the demo into .docsmith/readme.json and re-render README.md')
+  .option('--title <title>', 'demo title')
+  .option('--theme <theme>', 'palette theme')
+  .option('--fps <n>', 'GIF frames per second', '12')
+  .option('--duration <seconds>', 'storyboard duration in seconds', '8')
+  .option('--width <px>', 'canvas width', '1200')
+  .option('--height <px>', 'canvas height', '630')
+  .option('--score <n>', 'README score for the storyboard')
+  .option('--tests <n>', 'test count for the storyboard')
+  .option('--mcp-tools <n>', 'MCP tool count for the storyboard')
+  .option('--verify <pass,fail,warn,skip>', 'verify summary for the storyboard')
+  .option('--position <n>', 'section position when attaching', '0')
+  .option('--force', 'ignore the cached storyboard')
+  .option('--dry-run', 'print the storyboard without rendering')
+  .action(async (options: {
+    spec?: string;
+    auto?: boolean;
+    format: string;
+    attach?: boolean;
+    title?: string;
+    theme?: string;
+    fps: string;
+    duration: string;
+    width: string;
+    height: string;
+    score?: string;
+    tests?: string;
+    mcpTools?: string;
+    verify?: string;
+    position: string;
+    force?: boolean;
+    dryRun?: boolean;
+  }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    let spec: unknown;
+    if (options.spec) {
+      const raw = readText(path.resolve(root, options.spec));
+      if (raw === null) throw new Error(`Spec not found: ${options.spec}`);
+      try {
+        spec = JSON.parse(raw);
+      } catch {
+        throw new Error(`Spec is not valid JSON: ${options.spec}`);
+      }
+    }
+    const formats = options.format
+      .split(',')
+      .map((value) => value.trim())
+      .filter((value): value is MotionFormat => value === 'svg' || value === 'gif' || value === 'html');
+    const common = {
+      spec,
+      auto: options.auto,
+      formats,
+      attach: Boolean(options.attach),
+      title: options.title,
+      theme: options.theme as ThemeName | undefined,
+      fps: Number(options.fps),
+      duration: Number(options.duration),
+      width: Number(options.width),
+      height: Number(options.height),
+      score: options.score !== undefined ? Number(options.score) : undefined,
+      testCount: options.tests !== undefined ? Number(options.tests) : undefined,
+      mcpTools: options.mcpTools !== undefined ? Number(options.mcpTools) : undefined,
+      verify: parseVerify(options.verify),
+      position: Number(options.position),
+      force: Boolean(options.force),
+    };
+
+    if (options.dryRun) {
+      const planned = planMotionDemo(root, common);
+      if (globals(cmd).json) {
+        printJson(planned);
+      } else {
+        console.log(JSON.stringify(planned, null, 2));
+      }
+      return;
+    }
+
+    const result = await makeMotionDemo(root, common);
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    const target = result.gifPath ?? result.svgPath ?? result.htmlPath;
+    console.log(`${pc.green('✔')} Motion demo: ${pc.cyan(path.relative(process.cwd(), target))}${result.cached ? pc.dim(' (cached)') : ''}`);
+    console.log(`  ${pc.dim('spec:')} ${path.relative(process.cwd(), result.specPath)}   ${pc.dim('player:')} ${path.relative(process.cwd(), result.htmlPath)}`);
+    console.log(`  ${pc.dim('formats:')} ${result.formats.join(', ')}${result.gifFrames ? pc.dim(` · ${result.gifFrames} GIF frames`) : ''}`);
+    if (result.warning) console.log(`${pc.yellow('Note:')} ${result.warning}`);
+    if (result.readme) console.log(`${pc.green('✔')} Attached to ${pc.cyan(path.relative(process.cwd(), result.readme))}`);
   });
 
 program

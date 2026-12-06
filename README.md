@@ -9,14 +9,20 @@
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
   <img src="https://img.shields.io/github/v/release/yk445kauod-coder/docsmith?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
-  <img src="https://img.shields.io/badge/tests-41%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="41 tests passing">
+  <img src="https://img.shields.io/badge/tests-47%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="47 tests passing">
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
   <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
   <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
   <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
-  <img src="https://img.shields.io/badge/MCP-13%20tools-8b5cf6?style=for-the-badge" alt="13 MCP tools">
+  <img src="https://img.shields.io/badge/MCP-16%20tools-8b5cf6?style=for-the-badge" alt="16 MCP tools">
   <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
 </p>
+
+## Motion demo
+
+<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Docsmith motion demo" width="1000"></p>
+
+<p align="center"><sub>Generated with docsmith motion — a storyboard from repository facts.</sub></p>
 
 ## Motion
 
@@ -85,7 +91,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 - A social card and badges; a hero when no demo image is present. No network by default.
 - A 0–100 score with concrete fixes.
 - Docs for Mintlify, Starlight or Fumadocs.
-- 13 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- 16 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 
 ## Install
 
@@ -134,7 +140,7 @@ claude mcp add docsmith -- node "$PWD/dist/mcp.js"
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
 
 ## Docs
 
@@ -143,11 +149,12 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 - [Providers](docs/providers.md)
 - [API](docs/api.md)
 - [Design](docs/design.md)
+- [Motion](docs/motion.md)
 
 ## MCP tools
 
 <details>
-<summary>All 13 tools</summary>
+<summary>All 16 tools</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -164,6 +171,9 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 | `score_readme` | 0–100 score with concrete fixes. |
 | `stale_docs` | Docs affected by a git diff. |
 | `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
+| `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |
+| `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |
+| `attach_motion_demo` | Insert the demo into README.md and re-render. |
 
 </details>
 

@@ -18,7 +18,8 @@ export type AssetKind =
   | 'code'
   | 'icon'
   | 'chart'
-  | 'illustration';
+  | 'illustration'
+  | 'motion';
 
 export interface ScriptInfo {
   name: string;

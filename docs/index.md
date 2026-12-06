@@ -15,7 +15,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 
 - Local-first: hero, social card and badges without network.
 - Verifier: commands, paths, images, versions, env vars and claims.
-- 13 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- 16 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 - Docs for Mintlify, Starlight and Fumadocs.
 
 ## How it works

@@ -78,9 +78,10 @@ export function buildReadme(rootInput: string, options: BuildOptions = {}): Buil
 
   const scored = scoreReadme(markdown, profile);
   const value = `${scored.score}/100`;
-  if (scoreBadge.value !== value) {
-    scoreBadge.value = value;
-    scoreBadge.alt = `README score ${value}`;
+  const changed = scoreBadge.value !== value;
+  scoreBadge.value = value;
+  scoreBadge.alt = `README score ${value}`;
+  if (changed) {
     scoreBadge.color = scored.score >= 90 ? '#16a34a' : scored.score >= 70 ? '#f59e0b' : '#dc2626';
     if (options.write !== false) {
       const rebuilt = buildLocalAssets(root, profile, plan);

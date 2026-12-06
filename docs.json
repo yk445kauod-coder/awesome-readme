@@ -8,6 +8,7 @@
       "pages": [
         "docs/index",
         "docs/design",
+        "docs/motion",
         "docs/quickstart",
         "docs/configuration",
         "docs/providers",
