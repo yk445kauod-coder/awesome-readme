@@ -10,9 +10,11 @@ test('plans a library with an editorial theme and real sections', (t) => {
   const plan = planReadme(scanRepo(root));
   assert.equal(plan.theme, 'editorial');
   assert.ok(plan.badges.some((badge) => badge.id === 'license'));
+  assert.ok(plan.badges.some((badge) => badge.id === 'version'));
+  assert.ok(!plan.badges.some((badge) => badge.id === 'npm'));
   assert.ok(plan.sections.some((section) => section.id === 'install'));
-  assert.ok(plan.sections.some((section) => section.id === 'features'));
-  assert.ok(plan.sections.some((section) => section.id === 'scripts'));
+  assert.ok(plan.sections.some((section) => section.id === 'highlights'));
+  assert.ok(plan.sections.some((section) => section.id === 'development'));
   assert.ok(plan.sections.some((section) => section.id === 'quickstart'));
   assert.ok(!plan.sections.some((section) => section.id === 'demo'));
 });

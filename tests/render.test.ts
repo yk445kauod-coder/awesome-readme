@@ -17,7 +17,9 @@ test('renders a GitHub-native README', (t) => {
   assert.match(markdown, /<picture>/);
   assert.match(markdown, /## Install/);
   assert.match(markdown, /```bash/);
-  assert.match(markdown, /## Features/);
+  assert.match(markdown, /## Highlights/);
+  assert.match(markdown, /<details>/);
+  assert.match(markdown, /## Development/);
   assert.match(markdown, /npm install tiny-kit/);
   assert.doesNotMatch(markdown, /<script/i);
   assert.doesNotMatch(markdown, /\d{4}-\d{2}-\d{2}T/);

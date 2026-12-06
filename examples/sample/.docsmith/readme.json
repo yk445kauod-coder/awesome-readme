@@ -7,6 +7,14 @@
   "theme": "editorial",
   "badges": [
     {
+      "id": "version",
+      "label": "version",
+      "value": "v1.0.0",
+      "color": "#2563eb",
+      "mode": "local",
+      "alt": "Version 1.0.0"
+    },
+    {
       "id": "license",
       "label": "license",
       "value": "MIT",
@@ -44,26 +52,14 @@
       "text": "A tiny sample repository used by the Docsmith demo."
     },
     {
-      "id": "features",
-      "kind": "table",
-      "title": "Features",
-      "columns": [
-        "Feature",
-        "Details"
-      ],
-      "rows": [
-        [
-          "Zero runtime dependencies",
-          "No production dependencies to audit or upgrade."
-        ],
-        [
-          "Tests included",
-          "1 test file (node:test)."
-        ],
-        [
-          "MIT licensed",
-          "Permissive license; use it in commercial and open-source projects."
-        ]
+      "id": "highlights",
+      "kind": "list",
+      "title": "Highlights",
+      "items": [
+        "JavaScript source.",
+        "No runtime dependencies.",
+        "1 test file (node:test).",
+        "MIT licensed."
       ]
     },
     {
@@ -82,30 +78,11 @@
       "source": "README.md"
     },
     {
-      "id": "scripts",
-      "kind": "table",
-      "title": "Scripts",
-      "columns": [
-        "Script",
-        "Command"
-      ],
-      "rows": [
-        [
-          "`start`",
-          "`node src/index.js`"
-        ],
-        [
-          "`test`",
-          "`node --test`"
-        ]
-      ]
-    },
-    {
       "id": "development",
-      "kind": "code",
+      "kind": "details",
       "title": "Development",
-      "lang": "bash",
-      "code": "npm install\nnpm test"
+      "text": "Scripts and commands",
+      "code": "| Script | Command |\n| --- | --- |\n| `start` | `node src/index.js` |\n| `test` | `node --test` |\n\n```bash\nnpm install\nnpm test\n```"
     },
     {
       "id": "contributing",

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { primaryKind } from './profile.js';
+import { runGit } from './git.js';
 import { pmAdd, pmInstall, pmRun, pmTest } from './commands.js';
 import type {
   BadgeSpec,
@@ -60,26 +61,18 @@ function repoDir(url: string): string {
   return url.replace(/\/$/, '').split('/').pop()?.replace(/\.git$/, '') ?? 'project';
 }
 
-function licenseNote(license: string): string {
-  const permissive = /^(MIT|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|ISC|MPL-2\.0|Unlicense)$/i;
-  if (permissive.test(license)) return 'Permissive license; use it in commercial and open-source projects.';
-  if (/^GPL/i.test(license) || /^AGPL/i.test(license)) return 'Copyleft license; read the terms before distributing.';
-  return 'See the license file for terms.';
-}
-
 function planBadges(profile: RepoProfile): BadgeSpec[] {
   const badges: BadgeSpec[] = [];
   const slug = githubSlug(profile.repoUrl);
 
-  if (!profile.private && profile.name && profile.version) {
+  if (profile.version) {
     badges.push({
-      id: 'npm',
-      label: 'npm',
+      id: 'version',
+      label: 'version',
       value: `v${profile.version}`,
       color: '#2563eb',
-      mode: 'live',
-      url: `https://img.shields.io/npm/v/${encodeURIComponent(profile.name)}.svg?label=npm&color=2563eb`,
-      alt: `npm version ${profile.version}`,
+      mode: 'local',
+      alt: `Version ${profile.version}`,
     });
   }
   if (profile.license) {
@@ -144,42 +137,37 @@ function aboutText(profile: RepoProfile): string {
   return `${profile.displayName} is a ${profile.language} ${kindWord(primaryKind(profile))}.`;
 }
 
-function planFeatures(profile: RepoProfile): string[][] {
-  const rows: string[][] = [];
-  if (profile.facts.zeroDependencies) {
-    rows.push(['Zero runtime dependencies', 'No production dependencies to audit or upgrade.']);
-  }
+function planHighlights(profile: RepoProfile): string[] {
+  const items: string[] = [];
   if (profile.facts.typescript) {
-    rows.push(['TypeScript', 'Typed source with declarations.']);
+    items.push(profile.facts.nodeRange ? `TypeScript on Node ${profile.facts.nodeRange}.` : 'TypeScript source.');
+  } else if (profile.language !== 'Unknown') {
+    items.push(`${profile.language} source.`);
+  }
+  if (profile.facts.zeroDependencies) items.push('No runtime dependencies.');
+  if (profile.bins.length > 0) {
+    items.push(`CLI: ${profile.bins.map((bin) => `\`${bin}\``).join(', ')}.`);
   }
   if (profile.tests.files > 0) {
     const framework = profile.tests.framework ? ` (${profile.tests.framework})` : '';
-    rows.push([
-      'Tests included',
-      `${profile.tests.files} test file${profile.tests.files === 1 ? '' : 's'}${framework}.`,
-    ]);
+    items.push(`${profile.tests.files} test file${profile.tests.files === 1 ? '' : 's'}${framework}.`);
   }
   if (profile.facts.hasCi) {
-    rows.push([
-      'CI configured',
-      `${profile.ci.length} workflow${profile.ci.length === 1 ? '' : 's'} in the repository.`,
-    ]);
+    items.push(`CI: ${profile.ci.length} workflow${profile.ci.length === 1 ? '' : 's'}.`);
   }
-  if (profile.license) {
-    rows.push([`${profile.license} licensed`, licenseNote(profile.license)]);
-  }
-  if (profile.facts.nodeRange) {
-    rows.push([`Node ${profile.facts.nodeRange}`, 'Supported runtime.']);
-  }
-  if (profile.facts.hasDocker) {
-    rows.push(['Docker', 'Dockerfile included for reproducible runs.']);
-  }
-  return rows;
+  if (profile.facts.hasDocker) items.push('Dockerfile included.');
+  if (profile.license) items.push(`${profile.license} licensed.`);
+  return items.slice(0, 5);
 }
 
 function cloneInstall(profile: RepoProfile): string | null {
   if (!profile.repoUrl) return null;
   return `git clone ${profile.repoUrl}\ncd ${repoDir(profile.repoUrl)}\n${pmInstall(profile.packageManager)}`;
+}
+
+function isRepoRoot(profile: RepoProfile): boolean {
+  const top = runGit(profile.root, ['rev-parse', '--show-toplevel']);
+  return !top || path.resolve(top) === path.resolve(profile.root);
 }
 
 function planInstall(profile: RepoProfile): string | null {
@@ -193,14 +181,17 @@ function planInstall(profile: RepoProfile): string | null {
     return bin ? `npx -y -p ${profile.name} ${bin} --help` : `npx ${profile.name} --help`;
   }
 
-  const cloned = cloneInstall(profile);
+  const cloned = isRepoRoot(profile) ? cloneInstall(profile) : null;
   if (cloned) {
     if (kind === 'app' && profile.scripts.some((s) => s.name === 'dev')) {
       return `${cloned}\n${pmRun(pm, 'dev')}`;
     }
     return cloned;
   }
-  return pmInstall(pm);
+
+  const lines = [pmInstall(pm)];
+  if (kind === 'app' && profile.scripts.some((s) => s.name === 'dev')) lines.push(pmRun(pm, 'dev'));
+  return lines.join('\n');
 }
 
 function planDevelopment(profile: RepoProfile): string | null {
@@ -224,9 +215,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
     sections.push({ id: 'demo', kind: 'asset', title: 'Demo', asset: demoImage, text: 'A look at the project in use.' });
   }
 
-  const features = planFeatures(profile);
-  if (features.length > 0) {
-    sections.push({ id: 'features', kind: 'table', title: 'Features', columns: ['Feature', 'Details'], rows: features });
+  const highlights = planHighlights(profile);
+  if (highlights.length > 0) {
+    sections.push({ id: 'highlights', kind: 'list', title: 'Highlights', items: highlights });
   }
 
   const install = planInstall(profile);
@@ -240,8 +231,11 @@ function planSections(profile: RepoProfile): PlanSection[] {
   }
 
   const installStem = install ? install.replace(/\s+--help$/, '').trim() : null;
+  const isSetupCommand = (code: string) =>
+    /^(npm|pnpm|yarn|bun)\s+(install|i|ci|test|run|build|start|dev)\b/m.test(code.trim());
   const usage = profile.examples
     .filter((example) => example !== quickstart)
+    .filter((example) => !isSetupCommand(example.code))
     .filter((example) => !install || (example.code.trim() !== install.trim() && example.code.trim() !== installStem))
     .slice(0, 2);
   usage.forEach((example, index) => {
@@ -255,37 +249,39 @@ function planSections(profile: RepoProfile): PlanSection[] {
     });
   });
 
-  if (profile.bins.length > 0) {
-    sections.push({
-      id: 'cli',
-      kind: 'code',
-      title: 'CLI',
-      lang: 'bash',
-      code: profile.bins.map((bin) => `${bin} --help`).join('\n'),
-    });
+  if (profile.bins.length > 0 && kind !== 'cli') {
+    const cli = profile.bins.map((bin) => `${bin} --help`).join('\n');
+    sections.push({ id: 'cli', kind: 'details', title: 'CLI', text: 'Commands', code: '```bash\n' + cli + '\n```' });
   }
 
-  if (profile.scripts.length > 0) {
-    sections.push({
-      id: 'scripts',
-      kind: 'table',
-      title: 'Scripts',
-      columns: ['Script', 'Command'],
-      rows: profile.scripts.map((script) => [`\`${script.name}\``, `\`${script.command}\``]),
-    });
+  const scripts = profile.scripts;
+  const development = planDevelopment(profile);
+  if (scripts.length > 0 || development) {
+    const cell = (value: string) => value.replace(/\|/g, '\\|');
+    const parts: string[] = [];
+    if (scripts.length > 0) {
+      const rows = scripts.map((script) => `| \`${cell(script.name)}\` | \`${cell(script.command)}\` |`);
+      parts.push(['| Script | Command |', '| --- | --- |', ...rows].join('\n'));
+    }
+    if (development) {
+      parts.push('```bash\n' + development + '\n```');
+    }
+    sections.push({ id: 'development', kind: 'details', title: 'Development', text: 'Scripts and commands', code: parts.join('\n\n') });
   }
 
   if (profile.envVars.length > 0) {
+    const cell = (value: string) => value.replace(/\|/g, '\\|');
+    const rows = profile.envVars.slice(0, 20).map((variable) => {
+      const files = variable.files.slice(0, 2).map((file) => `\`${cell(file)}\``).join(', ');
+      const extra = variable.files.length > 2 ? ` +${variable.files.length - 2}` : '';
+      return `| \`${cell(variable.name)}\` | ${files}${extra} |`;
+    });
     sections.push({
       id: 'configuration',
-      kind: 'table',
+      kind: 'details',
       title: 'Configuration',
-      columns: ['Variable', 'Used in'],
-      rows: profile.envVars.slice(0, 20).map((variable) => {
-        const files = variable.files.slice(0, 2).map((file) => `\`${file}\``).join(', ');
-        const extra = variable.files.length > 2 ? ` +${variable.files.length - 2}` : '';
-        return [`\`${variable.name}\``, files + extra];
-      }),
+      text: 'Environment variables',
+      code: ['| Variable | Used in |', '| --- | --- |', ...rows].join('\n'),
     });
   }
 
@@ -297,11 +293,6 @@ function planSections(profile: RepoProfile): PlanSection[] {
       title: 'Documentation',
       items: docs.map((doc) => `[\`${doc.path}\`](${doc.path})`),
     });
-  }
-
-  const development = planDevelopment(profile);
-  if (development) {
-    sections.push({ id: 'development', kind: 'code', title: 'Development', lang: 'bash', code: development });
   }
 
   if (profile.repoUrl || profile.tests.files > 0) {
@@ -346,6 +337,9 @@ export function planReadme(profile: RepoProfile, options: PlanOptions = {}): Rea
     { id: 'social', kind: 'social', alt: `${profile.displayName} social preview` },
   ];
 
+  const sections = planSections(profile);
+  const demo = sections.find((section) => section.kind === 'asset')?.asset;
+
   return {
     version: 1,
     name: profile.displayName,
@@ -354,8 +348,8 @@ export function planReadme(profile: RepoProfile, options: PlanOptions = {}): Rea
     audience: options.audience ?? 'developers',
     theme,
     badges: planBadges(profile),
-    hero: { headline: profile.displayName, tagline, assetId: 'hero' },
-    sections: planSections(profile),
+    hero: { headline: profile.displayName, tagline, assetId: demo ? 'demo' : 'hero' },
+    sections,
     assets,
   };
 }

@@ -8,6 +8,7 @@
 <p align="center"><strong>A tiny sample repository used by the Docsmith demo.</strong></p>
 
 <p align="center">
+  <img src=".docsmith/assets/badge-version.svg" alt="Version 1.0.0">
   <img src=".docsmith/assets/badge-license.svg" alt="MIT license">
   <img src=".docsmith/assets/badge-language.svg" alt="Written in JavaScript">
   <img src=".docsmith/assets/badge-deps.svg" alt="Zero runtime dependencies">
@@ -17,13 +18,12 @@
 
 A tiny sample repository used by the Docsmith demo.
 
-## Features
+## Highlights
 
-| Feature | Details |
-| --- | --- |
-| Zero runtime dependencies | No production dependencies to audit or upgrade. |
-| Tests included | 1 test file (node:test). |
-| MIT licensed | Permissive license; use it in commercial and open-source projects. |
+- JavaScript source.
+- No runtime dependencies.
+- 1 test file (node:test).
+- MIT licensed.
 
 ## Install
 
@@ -39,19 +39,22 @@ import { greet } from './src/index.js';
 console.log(greet('Docsmith'));
 ```
 
-## Scripts
+## Development
+
+<details>
+<summary>Scripts and commands</summary>
 
 | Script | Command |
 | --- | --- |
 | `start` | `node src/index.js` |
 | `test` | `node --test` |
 
-## Development
-
 ```bash
 npm install
 npm test
 ```
+
+</details>
 
 ## Contributing
 
