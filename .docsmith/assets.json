@@ -1,61 +1,5 @@
 [
   {
-    "id": "badge-license",
-    "kind": "badge",
-    "path": ".docsmith/assets/badge-license.svg",
-    "alt": "MIT license",
-    "width": 108,
-    "height": 20,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "5d6788aa4b441f7de82b6e146a9b78e72268132f96e324c514572f0eeeb861f7",
-    "createdAt": "2026-12-06T16:06:47.147Z",
-    "external": false
-  },
-  {
-    "id": "badge-mcp",
-    "kind": "badge",
-    "path": ".docsmith/assets/badge-mcp.svg",
-    "alt": "13 MCP tools",
-    "width": 115,
-    "height": 20,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "2f1c08d37d1d4b7d52280579740dcac25897988c876db5978ce83b0d0114bbd1",
-    "createdAt": "2026-12-06T16:06:47.149Z",
-    "external": false
-  },
-  {
-    "id": "badge-node",
-    "kind": "badge",
-    "path": ".docsmith/assets/badge-node.svg",
-    "alt": "Node >=20",
-    "width": 94,
-    "height": 20,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "881ff6f7ab1b4145594088309b2e45e126c5a961cc245af83558ef27d055ce21",
-    "createdAt": "2026-12-06T16:06:47.148Z",
-    "external": false
-  },
-  {
-    "id": "badge-score",
-    "kind": "badge",
-    "path": ".docsmith/assets/badge-score.svg",
-    "alt": "README score 100/100",
-    "width": 129,
-    "height": 20,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "42a19f9e6bf2614abf518c32803ea93e58639a2ea32783f349ccb2f2cb80730c",
-    "createdAt": "2026-12-06T16:06:47.148Z",
-    "external": false
-  },
-  {
     "id": "social",
     "kind": "social",
     "path": ".docsmith/assets/social.svg",
@@ -66,7 +10,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "2582c0cb745946965e42a6c0d4d97f71c089d2b87dd68b4f85fc98d84f0e0308",
-    "createdAt": "2026-12-06T16:06:47.146Z",
+    "createdAt": "2026-12-06T17:03:36.651Z",
     "external": false
   }
 ]

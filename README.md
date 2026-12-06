@@ -7,12 +7,67 @@
 <p align="center"><strong>READMEs your coding agent can trust.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml.svg?label=CI&branch=main" alt="CI passing">
-  <img src=".docsmith/assets/badge-license.svg" alt="MIT license">
-  <img src=".docsmith/assets/badge-node.svg" alt="Node >=20">
-  <img src=".docsmith/assets/badge-score.svg" alt="README score 100/100">
-  <img src=".docsmith/assets/badge-mcp.svg" alt="13 MCP tools">
+  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
+  <img src="https://img.shields.io/github/v/release/yk445kauod-coder/docsmith?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
+  <img src="https://img.shields.io/badge/tests-41%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="41 tests passing">
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
+  <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
+  <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
+  <img src="https://img.shields.io/badge/MCP-13%20tools-8b5cf6?style=for-the-badge" alt="13 MCP tools">
+  <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
 </p>
+
+## Motion
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Docsmith&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16" alt="Docsmith animated wave header" width="100%"></p>
+
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust." alt="Typing SVG"></p>
+
+<p align="center"><img src="docs/assets/hero-animated.svg" alt="Docsmith animated hero" width="900"></p>
+
+<p align="center"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>
+
+## Screenshots
+
+<p align="center"><img src="docs/assets/design-board.png" alt="Docsmith design system" width="1000"></p>
+
+<p align="center"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>
+
+<p align="center"><img src="docs/assets/preview.png" alt="Docsmith preview" width="820"></p>
+
+<p align="center"><sub>Preview, rendered from this repository.</sub></p>
+
+<p align="center"><img src="docs/assets/terminal.png" alt="Docsmith CLI" width="520"></p>
+
+<p align="center"><sub>The real CLI: init, verify, score.</sub></p>
+
+<p align="center"><img src="docs/assets/github.gif" alt="Docsmith on GitHub" width="900"></p>
+
+<p align="center"><sub>Repository page, captured by thum.io.</sub></p>
+
+## Design system
+
+![Docsmith palette](docs/assets/palette.svg)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| ink | `#05070D` | canvas |
+| panel | `#0B1220` | surfaces and terminal chrome |
+| line | `#1F2937` | borders and rules |
+| text | `#E5E7EB` | body copy |
+| muted | `#94A3B8` | secondary copy |
+| lime | `#A3E635` | action and success |
+| cyan | `#22D3EE` | signal and links |
+| pink | `#F472B6` | score and highlights |
+
+**Type** · Display 76/0.98 · Heading 34/1.1 · Body 16/1.6 · Mono 13/1.8.
+
+**Motion** · press 120ms · hover 220ms · reveal 600ms · typing 2.8s loop; `prefers-reduced-motion` turns loops off.
+
+**External services** · shields.io badges, readme-typing-svg, capsule-render and thum.io screenshots. OpenAI and ScreenshotOne asset providers are opt-in with keys, `--confirm`, a cost cap and caching.
+
+Full system: [docs/design.md](docs/design.md).
 
 ## Why Docsmith
 
@@ -87,6 +142,7 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 - [Configuration](docs/configuration.md)
 - [Providers](docs/providers.md)
 - [API](docs/api.md)
+- [Design](docs/design.md)
 
 ## MCP tools
 
