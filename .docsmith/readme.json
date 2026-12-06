@@ -2,18 +2,18 @@
   "version": 1,
   "name": "Docsmith",
   "packageName": "@egytronic/docsmith",
-  "tagline": "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
+  "tagline": "READMEs your coding agent can trust.",
   "audience": "developers",
   "theme": "terminal",
   "badges": [
     {
-      "id": "npm",
-      "label": "npm",
-      "value": "v0.1.0",
-      "color": "#2563eb",
+      "id": "ci",
+      "label": "ci",
+      "value": "status",
+      "color": "#16a34a",
       "mode": "live",
-      "url": "https://img.shields.io/npm/v/%40egytronic%2Fdocsmith.svg?label=npm&color=2563eb",
-      "alt": "npm version 0.1.0"
+      "url": "https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml.svg?label=CI&branch=main",
+      "alt": "CI passing"
     },
     {
       "id": "license",
@@ -24,304 +24,146 @@
       "alt": "MIT license"
     },
     {
-      "id": "language",
-      "label": "language",
-      "value": "TypeScript",
-      "color": "#0ea5e9",
-      "mode": "local",
-      "alt": "Written in TypeScript"
-    },
-    {
-      "id": "ci",
-      "label": "ci",
-      "value": "status",
-      "color": "#16a34a",
-      "mode": "live",
-      "url": "https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml.svg?label=CI&branch=main",
-      "alt": "CI status"
-    },
-    {
       "id": "node",
       "label": "node",
       "value": ">=20",
       "color": "#339933",
       "mode": "local",
       "alt": "Node >=20"
+    },
+    {
+      "id": "score",
+      "label": "README",
+      "value": "100/100",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "README score 100/100"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP",
+      "value": "13 tools",
+      "color": "#7c3aed",
+      "mode": "local",
+      "alt": "13 MCP tools"
     }
   ],
   "hero": {
     "headline": "Docsmith",
-    "tagline": "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
-    "assetId": "hero"
+    "tagline": "READMEs your coding agent can trust.",
+    "assetId": "demo"
   },
   "sections": [
     {
       "id": "why",
       "kind": "prose",
       "title": "Why Docsmith",
-      "text": "Your README is the first thing a developer reads and the first thing a coding agent reads. Docsmith scans the repository, writes the README from facts, and verifies every command before it ships. It runs locally, exposes the whole pipeline as MCP tools, and never invents a metric."
+      "text": "Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked."
     },
     {
-      "id": "features",
+      "id": "how",
       "kind": "table",
-      "title": "Features",
+      "title": "How it works",
       "columns": [
-        "Feature",
-        "Details"
+        "Scan",
+        "Plan",
+        "Verify"
       ],
       "rows": [
         [
-          "Five themes",
-          "minimal, bold, terminal, editorial and playful, with light and dark heroes."
-        ],
-        [
-          "13 MCP tools",
-          "scan, plan, render, preview, verify, score, stale docs and asset generation."
-        ],
-        [
-          "Local-first assets",
-          "Hero, social card, badges and code cards are deterministic SVGs. No network by default."
-        ],
-        [
-          "External providers",
-          "Six providers behind network consent, an explicit confirmation, a cost cap and a cache."
-        ],
-        [
-          "Docs scaffold",
-          "index, quickstart, configuration, api, contributing and nav config for Mintlify, Starlight and Fumadocs."
-        ],
-        [
-          "Verifier",
-          "Checks commands, paths, images, versions, env vars and claims before a README ships."
-        ],
-        [
-          "Tests included",
-          "9 test files."
-        ],
-        [
-          "MIT licensed",
-          "Permissive license; use it in commercial and open-source projects."
-        ],
-        [
-          "Node >=20",
-          "Supported runtime."
+          "`package.json`, scripts, bins, env vars, tests, CI and images",
+          "theme, sections, badges, hero and social card",
+          "commands, paths, images, versions, env vars and claims"
         ]
       ]
     },
     {
-      "id": "preview",
-      "kind": "asset",
-      "title": "Preview",
-      "asset": "docs/assets/preview.png",
-      "text": "The README Docsmith writes for this repository, rendered from `.docsmith/readme.json`."
+      "id": "what",
+      "kind": "list",
+      "title": "What you get",
+      "items": [
+        "A README that matches the repository, not the last draft.",
+        "A local hero, social card and badges. No network by default.",
+        "A 0–100 score with concrete fixes.",
+        "Docs for Mintlify, Starlight or Fumadocs.",
+        "13 MCP tools for Claude Code, Cursor, Codex and OpenHands."
+      ]
     },
     {
       "id": "install",
       "kind": "code",
-      "title": "Install from npm",
+      "title": "Install",
       "lang": "bash",
-      "code": "npx -y -p @egytronic/docsmith docsmith --help"
-    },
-    {
-      "id": "source-install",
-      "kind": "code",
-      "title": "From source",
-      "lang": "bash",
-      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnode dist/cli.js --help"
+      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnpm link\ndocsmith --help\n# no global link? node dist/cli.js --help"
     },
     {
       "id": "quickstart",
       "kind": "code",
       "title": "Quick start",
-      "lang": "ts",
-      "code": "import { buildReadme } from '@egytronic/docsmith';\n\nconst result = buildReadme(process.cwd(), { write: true });\nconsole.log(result.markdown);",
-      "source": "README.md"
-    },
-    {
-      "id": "usage-1",
-      "kind": "code",
-      "title": "Usage",
       "lang": "bash",
-      "code": "npx -y -p @egytronic/docsmith docsmith init\nnpx -y -p @egytronic/docsmith docsmith verify --ci\nnpx -y -p @egytronic/docsmith docsmith preview",
-      "source": "README.md"
+      "code": "docsmith init\ndocsmith verify\ndocsmith score"
     },
     {
-      "id": "usage-2",
+      "id": "agent",
       "kind": "code",
       "title": "Connect to your agent",
       "lang": "bash",
-      "code": "claude mcp add docsmith -- npx -y -p @egytronic/docsmith docsmith-mcp",
-      "source": "README.md"
+      "text": "Claude Code example. Any MCP client works.",
+      "code": "claude mcp add docsmith -- docsmith-mcp\n# no global link? claude mcp add docsmith -- node \"$PWD/dist/mcp.js\""
     },
     {
-      "id": "demo-run",
-      "kind": "code",
-      "title": "Try the sample",
-      "lang": "bash",
-      "code": "npm run demo"
-    },
-    {
-      "id": "cli",
-      "kind": "code",
-      "title": "CLI",
-      "lang": "bash",
-      "code": "docsmith --help\ndocsmith-mcp --help"
-    },
-    {
-      "id": "mcp-tools",
-      "kind": "table",
-      "title": "MCP tools",
-      "columns": [
-        "Tool",
-        "What it does"
-      ],
-      "rows": [
-        [
-          "`scan_repo`",
-          "Manifests, scripts, entry points, env vars, CI, tests, docs and images."
-        ],
-        [
-          "`plan_readme`",
-          "Theme, narrative, sections, badges and asset list from facts."
-        ],
-        [
-          "`render_readme`",
-          "README.md plus the local SVG hero, social card and badges."
-        ],
-        [
-          "`preview_readme`",
-          "GitHub-like `.docsmith/preview.html`."
-        ],
-        [
-          "`make_hero`",
-          "1200×320 hero banner."
-        ],
-        [
-          "`make_social_preview`",
-          "1280×640 social card."
-        ],
-        [
-          "`make_badges`",
-          "Self-contained SVG badges."
-        ],
-        [
-          "`list_providers`",
-          "Keys, privacy, pricing and cost estimates."
-        ],
-        [
-          "`generate_asset`",
-          "Hero, social, badge, illustration, code, chart, diagram, screenshot or icon."
-        ],
-        [
-          "`verify_docs`",
-          "Commands, paths, images, versions, badges and claims."
-        ],
-        [
-          "`score_readme`",
-          "0–100 score with concrete fixes."
-        ],
-        [
-          "`stale_docs`",
-          "Docs affected by a git diff."
-        ],
-        [
-          "`write_docs`",
-          "docs/index, quickstart, configuration, api, contributing and nav config."
-        ]
-      ]
-    },
-    {
-      "id": "scripts",
-      "kind": "table",
-      "title": "Scripts",
-      "columns": [
-        "Script",
-        "Command"
-      ],
-      "rows": [
-        [
-          "`build`",
-          "`tsc -p tsconfig.json`"
-        ],
-        [
-          "`dev`",
-          "`tsx src/cli.ts`"
-        ],
-        [
-          "`prepublishOnly`",
-          "`npm run build && npm test`"
-        ],
-        [
-          "`test`",
-          "`tsx --test tests/*.test.ts`"
-        ],
-        [
-          "`typecheck`",
-          "`tsc -p tsconfig.json --noEmit`"
-        ],
-        [
-          "`demo`",
-          "`npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify`"
-        ]
-      ]
-    },
-    {
-      "id": "configuration",
-      "kind": "table",
-      "title": "Configuration",
-      "columns": [
-        "Variable",
-        "Used in"
-      ],
-      "rows": [
-        [
-          "`DOCSMITH_ALLOW_NETWORK`",
-          "`src/assets/providers.ts`"
-        ],
-        [
-          "`DOCSMITH_ROOT`",
-          "`src/mcp.ts`"
-        ]
+      "id": "verified",
+      "kind": "list",
+      "title": "What gets verified",
+      "items": [
+        "Commands, scripts and package bins.",
+        "Local paths and images.",
+        "Package version, license and Node range.",
+        "Environment variables used in source.",
+        "Dependency and version claims."
       ]
     },
     {
       "id": "safety",
       "kind": "prose",
       "title": "Safety",
-      "text": "Local by default. The hero, social card, badges, code cards and charts are generated on this machine. External asset providers need `--allow-network`, an explicit `--confirm`, a provider key and a cost cap; the consent card says exactly what would leave the machine and what it costs. No repository files are sent unless they are part of the request."
+      "text": "Local by default. Set `DOCSMITH_ALLOW_NETWORK=1` to enable external providers, and use `DOCSMITH_ROOT` to point MCP at another repository. External calls also need `--confirm`, a provider key and a cost cap. The consent card says exactly what leaves the machine and what it costs."
     },
     {
       "id": "docs",
       "kind": "list",
-      "title": "Documentation",
+      "title": "Docs",
       "items": [
-        "[`docs/api.md`](docs/api.md)",
-        "[`docs/configuration.md`](docs/configuration.md)",
-        "[`docs/providers.md`](docs/providers.md)",
-        "[`docs/contributing.md`](docs/contributing.md)",
-        "[`docs/index.md`](docs/index.md)",
-        "[`docs/quickstart.md`](docs/quickstart.md)",
-        "[`docs/README.md`](docs/README.md)"
+        "[Quickstart](docs/quickstart.md)",
+        "[Configuration](docs/configuration.md)",
+        "[Providers](docs/providers.md)",
+        "[API](docs/api.md)"
       ]
     },
     {
-      "id": "development",
-      "kind": "code",
-      "title": "Development",
-      "lang": "bash",
-      "code": "npm install\nnpm run build\nnpm test"
+      "id": "mcp",
+      "kind": "details",
+      "title": "MCP tools",
+      "text": "All 13 tools",
+      "code": "| Tool | What it does |\n| --- | --- |\n| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |\n| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |\n| `render_readme` | README.md plus the local SVG hero, social card and badges. |\n| `preview_readme` | GitHub-like `.docsmith/preview.html`. |\n| `make_hero` | 1200×320 hero banner. |\n| `make_social_preview` | 1280×640 social card. |\n| `make_badges` | Self-contained SVG badges. |\n| `list_providers` | Keys, privacy, pricing and cost estimates. |\n| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |\n| `verify_docs` | Commands, paths, images, versions, badges and claims. |\n| `score_readme` | 0–100 score with concrete fixes. |\n| `stale_docs` | Docs affected by a git diff. |\n| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |"
     },
     {
       "id": "contributing",
       "kind": "prose",
       "title": "Contributing",
-      "text": "Contributions are welcome. Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist."
+      "text": "Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist."
     },
     {
       "id": "license",
       "kind": "prose",
       "title": "License",
-      "text": "Released under the MIT license."
+      "text": "MIT. Use it in commercial and open-source projects."
+    },
+    {
+      "id": "demo-top",
+      "kind": "asset",
+      "title": "Demo",
+      "asset": "docs/assets/demo.gif"
     }
   ],
   "assets": [
@@ -329,7 +171,7 @@
       "id": "hero",
       "kind": "hero",
       "style": "terminal",
-      "alt": "Docsmith — A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs."
+      "alt": "Docsmith — READMEs your coding agent can trust."
     },
     {
       "id": "social",

@@ -24,7 +24,21 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "5d6788aa4b441f7de82b6e146a9b78e72268132f96e324c514572f0eeeb861f7",
-    "createdAt": "2026-12-06T14:54:38.777Z",
+    "createdAt": "2026-12-06T15:17:50.447Z",
+    "external": false
+  },
+  {
+    "id": "badge-mcp",
+    "kind": "badge",
+    "path": ".docsmith/assets/badge-mcp.svg",
+    "alt": "13 MCP tools",
+    "width": 115,
+    "height": 20,
+    "provider": "local-svg",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "2f1c08d37d1d4b7d52280579740dcac25897988c876db5978ce83b0d0114bbd1",
+    "createdAt": "2026-12-06T15:17:50.449Z",
     "external": false
   },
   {
@@ -38,35 +52,49 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "881ff6f7ab1b4145594088309b2e45e126c5a961cc245af83558ef27d055ce21",
-    "createdAt": "2026-12-06T14:54:38.778Z",
+    "createdAt": "2026-12-06T15:17:50.448Z",
+    "external": false
+  },
+  {
+    "id": "badge-score",
+    "kind": "badge",
+    "path": ".docsmith/assets/badge-score.svg",
+    "alt": "README score 100/100",
+    "width": 129,
+    "height": 20,
+    "provider": "local-svg",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "42a19f9e6bf2614abf518c32803ea93e58639a2ea32783f349ccb2f2cb80730c",
+    "createdAt": "2026-12-06T15:17:50.448Z",
     "external": false
   },
   {
     "id": "hero-dark",
     "kind": "hero",
     "path": ".docsmith/assets/hero-dark.svg",
-    "alt": "Docsmith — A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs. (dark)",
+    "alt": "Docsmith — READMEs your coding agent can trust. (dark)",
     "width": 1200,
     "height": 320,
     "provider": "local-svg",
     "license": "MIT",
     "costUsd": 0,
-    "hash": "66f425e72d40c9dc2697f0b0a2639d54d7699b5d1795efc5c957931f4585bd89",
-    "createdAt": "2026-12-06T14:54:38.776Z",
+    "hash": "6f661104d04d5bac160eb342d5706a53971787e450cdadb372c2d70e4a6fdf83",
+    "createdAt": "2026-12-06T15:17:50.446Z",
     "external": false
   },
   {
     "id": "hero-light",
     "kind": "hero",
     "path": ".docsmith/assets/hero-light.svg",
-    "alt": "Docsmith — A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
+    "alt": "Docsmith — READMEs your coding agent can trust.",
     "width": 1200,
     "height": 320,
     "provider": "local-svg",
     "license": "MIT",
     "costUsd": 0,
-    "hash": "67f36ad2bf9d49c77724c1398c56453693b92cc6af10cf4c0bff1b0980efcf42",
-    "createdAt": "2026-12-06T14:54:38.775Z",
+    "hash": "0112c423377c71d5fe4a4d675a4b3d9fd70ebf866c18466b1ef9d1e30b48e683",
+    "createdAt": "2026-12-06T15:17:50.445Z",
     "external": false
   },
   {
@@ -79,8 +107,8 @@
     "provider": "local-svg",
     "license": "MIT",
     "costUsd": 0,
-    "hash": "bb214a9a424799fa9cd3c2dfcb896fb5be147db0d09d3870a001c64305ddf4cf",
-    "createdAt": "2026-12-06T14:54:38.777Z",
+    "hash": "2582c0cb745946965e42a6c0d4d97f71c089d2b87dd68b4f85fc98d84f0e0308",
+    "createdAt": "2026-12-06T15:17:50.447Z",
     "external": false
   }
 ]

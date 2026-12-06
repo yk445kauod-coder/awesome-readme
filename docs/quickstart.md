@@ -1,6 +1,6 @@
 ---
 title: "Quick start"
-description: "Get Docsmith running."
+description: "Get Docsmith running from source."
 ---
 
 # Quick start
@@ -8,7 +8,12 @@ description: "Get Docsmith running."
 ## Install
 
 ```bash
-npx -y -p @egytronic/docsmith docsmith --help
+git clone https://github.com/yk445kauod-coder/docsmith.git
+cd docsmith
+npm install
+npm run build
+npm link
+docsmith --help
 ```
 
 ## Run
@@ -31,7 +36,7 @@ console.log(result.markdown);
 ## More examples
 
 ```bash
-npx -y -p @egytronic/docsmith docsmith init
-npx -y -p @egytronic/docsmith docsmith verify --ci
-npx -y -p @egytronic/docsmith docsmith preview
+docsmith init
+docsmith verify --ci
+docsmith preview
 ```

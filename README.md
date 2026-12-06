@@ -1,97 +1,85 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".docsmith/assets/hero-dark.svg">
-    <img src=".docsmith/assets/hero-light.svg" alt="Docsmith — A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs." width="1200">
-  </picture>
-</h1>
+<p align="center"><img src="docs/assets/demo.gif" alt="Docsmith — READMEs your coding agent can trust." width="1000"></p>
 
-<p align="center"><strong>A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.</strong></p>
+<p align="center"><strong>READMEs your coding agent can trust.</strong></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/%40egytronic%2Fdocsmith"><img src="https://img.shields.io/npm/v/%40egytronic%2Fdocsmith.svg?label=npm&color=2563eb" alt="npm version 0.1.0"></a>
+  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml.svg?label=CI&branch=main" alt="CI passing">
   <img src=".docsmith/assets/badge-license.svg" alt="MIT license">
-  <img src=".docsmith/assets/badge-language.svg" alt="Written in TypeScript">
-  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml.svg?label=CI&branch=main" alt="CI status">
   <img src=".docsmith/assets/badge-node.svg" alt="Node >=20">
+  <img src=".docsmith/assets/badge-score.svg" alt="README score 100/100">
+  <img src=".docsmith/assets/badge-mcp.svg" alt="13 MCP tools">
 </p>
 
 ## Why Docsmith
 
-Your README is the first thing a developer reads and the first thing a coding agent reads. Docsmith scans the repository, writes the README from facts, and verifies every command before it ships. It runs locally, exposes the whole pipeline as MCP tools, and never invents a metric.
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked.
 
-## Features
+## How it works
 
-| Feature | Details |
-| --- | --- |
-| Five themes | minimal, bold, terminal, editorial and playful, with light and dark heroes. |
-| 13 MCP tools | scan, plan, render, preview, verify, score, stale docs and asset generation. |
-| Local-first assets | Hero, social card, badges and code cards are deterministic SVGs. No network by default. |
-| External providers | Six providers behind network consent, an explicit confirmation, a cost cap and a cache. |
-| Docs scaffold | index, quickstart, configuration, api, contributing and nav config for Mintlify, Starlight and Fumadocs. |
-| Verifier | Checks commands, paths, images, versions, env vars and claims before a README ships. |
-| Tests included | 9 test files. |
-| MIT licensed | Permissive license; use it in commercial and open-source projects. |
-| Node >=20 | Supported runtime. |
+| Scan | Plan | Verify |
+| --- | --- | --- |
+| `package.json`, scripts, bins, env vars, tests, CI and images | theme, sections, badges, hero and social card | commands, paths, images, versions, env vars and claims |
 
-## Preview
+## What you get
 
-The README Docsmith writes for this repository, rendered from `.docsmith/readme.json`.
+- A README that matches the repository, not the last draft.
+- A local hero, social card and badges. No network by default.
+- A 0–100 score with concrete fixes.
+- Docs for Mintlify, Starlight or Fumadocs.
+- 13 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 
-![Preview](docs/assets/preview.png)
-
-## Install from npm
-
-```bash
-npx -y -p @egytronic/docsmith docsmith --help
-```
-
-## From source
+## Install
 
 ```bash
 git clone https://github.com/yk445kauod-coder/docsmith.git
 cd docsmith
 npm install
 npm run build
-node dist/cli.js --help
+npm link
+docsmith --help
+# no global link? node dist/cli.js --help
 ```
 
 ## Quick start
 
-```ts
-import { buildReadme } from '@egytronic/docsmith';
-
-const result = buildReadme(process.cwd(), { write: true });
-console.log(result.markdown);
-```
-
-## Usage
-
 ```bash
-npx -y -p @egytronic/docsmith docsmith init
-npx -y -p @egytronic/docsmith docsmith verify --ci
-npx -y -p @egytronic/docsmith docsmith preview
+docsmith init
+docsmith verify
+docsmith score
 ```
 
 ## Connect to your agent
 
-```bash
-claude mcp add docsmith -- npx -y -p @egytronic/docsmith docsmith-mcp
-```
-
-## Try the sample
+Claude Code example. Any MCP client works.
 
 ```bash
-npm run demo
+claude mcp add docsmith -- docsmith-mcp
+# no global link? claude mcp add docsmith -- node "$PWD/dist/mcp.js"
 ```
 
-## CLI
+## What gets verified
 
-```bash
-docsmith --help
-docsmith-mcp --help
-```
+- Commands, scripts and package bins.
+- Local paths and images.
+- Package version, license and Node range.
+- Environment variables used in source.
+- Dependency and version claims.
+
+## Safety
+
+Local by default. Set `DOCSMITH_ALLOW_NETWORK=1` to enable external providers, and use `DOCSMITH_ROOT` to point MCP at another repository. External calls also need `--confirm`, a provider key and a cost cap. The consent card says exactly what leaves the machine and what it costs.
+
+## Docs
+
+- [Quickstart](docs/quickstart.md)
+- [Configuration](docs/configuration.md)
+- [Providers](docs/providers.md)
+- [API](docs/api.md)
 
 ## MCP tools
+
+<details>
+<summary>All 13 tools</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -109,53 +97,15 @@ docsmith-mcp --help
 | `stale_docs` | Docs affected by a git diff. |
 | `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
 
-## Scripts
-
-| Script | Command |
-| --- | --- |
-| `build` | `tsc -p tsconfig.json` |
-| `dev` | `tsx src/cli.ts` |
-| `prepublishOnly` | `npm run build && npm test` |
-| `test` | `tsx --test tests/*.test.ts` |
-| `typecheck` | `tsc -p tsconfig.json --noEmit` |
-| `demo` | `npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify` |
-
-## Configuration
-
-| Variable | Used in |
-| --- | --- |
-| `DOCSMITH_ALLOW_NETWORK` | `src/assets/providers.ts` |
-| `DOCSMITH_ROOT` | `src/mcp.ts` |
-
-## Safety
-
-Local by default. The hero, social card, badges, code cards and charts are generated on this machine. External asset providers need `--allow-network`, an explicit `--confirm`, a provider key and a cost cap; the consent card says exactly what would leave the machine and what it costs. No repository files are sent unless they are part of the request.
-
-## Documentation
-
-- [`docs/api.md`](docs/api.md)
-- [`docs/configuration.md`](docs/configuration.md)
-- [`docs/providers.md`](docs/providers.md)
-- [`docs/contributing.md`](docs/contributing.md)
-- [`docs/index.md`](docs/index.md)
-- [`docs/quickstart.md`](docs/quickstart.md)
-- [`docs/README.md`](docs/README.md)
-
-## Development
-
-```bash
-npm install
-npm run build
-npm test
-```
+</details>
 
 ## Contributing
 
-Contributions are welcome. Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist.
+Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist.
 
 ## License
 
-Released under the MIT license.
+MIT. Use it in commercial and open-source projects.
 
 ---
 

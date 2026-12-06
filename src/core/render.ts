@@ -32,7 +32,7 @@ function fence(code: string, lang: string): string {
 
 function renderSection(section: PlanSection, assets: RenderAssets): string {
   const parts: string[] = [`## ${section.title}`];
-  if (section.text) parts.push(section.text);
+  if (section.text && section.kind !== 'details') parts.push(section.text);
 
   switch (section.kind) {
     case 'prose':
@@ -52,6 +52,13 @@ function renderSection(section: PlanSection, assets: RenderAssets): string {
         parts.push(section.items.map((item) => `- ${item}`).join('\n'));
       }
       break;
+    case 'details': {
+      if (section.text) {
+        const body = section.code ?? section.items?.join('\n') ?? '';
+        parts.push(`<details>\n<summary>${section.text}</summary>\n\n${body}\n\n</details>`);
+      }
+      break;
+    }
     case 'asset': {
       const source = section.asset === 'demo' ? assets.demo : section.asset;
       if (source) {
@@ -77,8 +84,11 @@ export function renderReadme(
   options: RenderOptions = {},
 ): string {
   const blocks: string[] = [];
+  const topDemo = plan.hero.assetId === 'demo' && assets.demo ? assets.demo : null;
 
-  if (assets.heroLight || assets.heroDark) {
+  if (topDemo) {
+    blocks.push(`<p align="center"><img src="${topDemo}" alt="${plan.name} — ${plan.tagline}" width="1000"></p>`);
+  } else if (assets.heroLight || assets.heroDark) {
     const light = assets.heroLight ?? assets.heroDark;
     const dark = assets.heroDark ?? assets.heroLight;
     blocks.push(
@@ -105,6 +115,7 @@ export function renderReadme(
   }
 
   for (const section of plan.sections) {
+    if (topDemo && section.kind === 'asset' && section.asset === assets.demo) continue;
     blocks.push(renderSection(section, assets));
   }
 

@@ -1,23 +1,28 @@
 ---
 title: "Docsmith"
-description: "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs."
+description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships."
 ---
 
 # Docsmith
 
-A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.
+READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships.
 
 ## Highlights
 
-- Written in TypeScript.
-- Includes 9 test files.
-- CI configured.
-- MIT licensed.
+- Local-first: hero, social card and badges without network.
+- Verifier: commands, paths, images, versions, env vars and claims.
+- 13 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- Docs for Mintlify, Starlight and Fumadocs.
 
 ## Install
 
 ```bash
-npx -y -p @egytronic/docsmith docsmith --help
+git clone https://github.com/yk445kauod-coder/docsmith.git
+cd docsmith
+npm install
+npm run build
+npm link
+docsmith --help
 ```
 
 ## Next steps

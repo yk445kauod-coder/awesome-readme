@@ -102,6 +102,7 @@ export type SectionKind =
   | 'table'
   | 'asset'
   | 'list'
+  | 'details'
   | 'faq';
 
 export interface PlanSection {

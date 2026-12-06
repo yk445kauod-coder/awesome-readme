@@ -61,4 +61,8 @@ Contributions are welcome. Open an issue before a large change, then run the dev
 
 Released under the MIT license.
 
+---
+
+<p align="center"><a href="https://github.com/yk445kauod-coder/docsmith">github.com/yk445kauod-coder/docsmith</a></p>
+
 <sub>README generated and verified with Docsmith.</sub>

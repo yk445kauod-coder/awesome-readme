@@ -72,7 +72,9 @@ export function scoreReadme(text: string, profile: RepoProfile): ScoreResult {
     'visual',
     'Includes a visual or demo',
     10,
-    has(text, /<picture>/) || has(text, /!\[[^\]]*\]\([^)]*(png|jpg|jpeg|gif|svg|webp)/i),
+    has(text, /<picture>/) ||
+      has(text, /!\[[^\]]*\]\([^)]*(png|jpg|jpeg|gif|svg|webp)/i) ||
+      has(text, /<img\s+src=["'][^"']*\.(png|jpe?g|gif|webp)/i),
     'Add a generated hero image or a real screenshot/GIF of the project.',
   );
 
