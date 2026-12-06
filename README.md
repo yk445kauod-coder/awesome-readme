@@ -58,6 +58,8 @@
 
 <p align="center"><a href="examples/preview/index.html"><strong>Open the motion gallery — four storyboards</strong></a></p>
 
+<p align="center"><a href="https://awesome-readme-gallery.pages.dev"><strong>Open the hosted motion gallery</strong></a></p>
+
 ## Design system
 
 ![Awesome README palette](docs/assets/palette.svg)
@@ -165,7 +167,9 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 ## MCP tools
 
 <details>
-<summary>All 25 tools</summary>
+<summary>All 25 tools
+
+Hosted MCP on Cloudflare Workers: https://awesome-readme-mcp.yk445kauod.workers.dev/mcp — 12 remote-safe tools.</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -194,6 +198,8 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 | `generate_llms_txt` | Write llms.txt and llms-full.txt for agents. |
 | `generate_agent_context` | Write AGENTS.md from repository facts. |
 | `generate_docs_workflow` | Write a GitHub Actions docs workflow. |
+
+Hosted tools: `list_demos`, `get_demo`, `list_motion_templates`, `validate_motion_demo`, `make_motion_demo`, `plan_motion_demo`, `attach_motion_demo`, `get_readme`, `score_repo`, `generate_llms_txt`, `generate_agent_context`, `draft_readme`.
 
 </details>
 

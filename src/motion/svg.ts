@@ -1,4 +1,6 @@
-import { escapeXml } from '../core/fs.js';
+function escapeXml(value: string): string {
+  return value.replace(/[<>&"']/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[char] ?? char));
+}
 import type { MotionScene, MotionTone, NormalizedMotionSpec } from './types.js';
 
 function truncate(value: string, max: number): string {

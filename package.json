@@ -34,7 +34,9 @@
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prepublishOnly": "npm run build && npm test",
-    "demo": "npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify"
+    "demo": "npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify",
+    "worker:build": "esbuild worker/index.ts --bundle --format=esm --platform=neutral --outfile=dist/worker.js",
+    "worker:deploy": "npm run worker:build && wrangler deploy"
   },
   "keywords": [
     "readme",
@@ -71,7 +73,8 @@
     "@types/node": "^22.0.0",
     "@types/pngjs": "^6.0.5",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
   },
   "publishConfig": {
     "access": "public"

@@ -1,0 +1,7 @@
+name = "awesome-readme-mcp"
+main = "dist/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+GALLERY_URL = "https://awesome-readme-gallery.pages.dev"
