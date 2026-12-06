@@ -40,5 +40,6 @@ console.log(result.markdown);
 ```bash
 node dist/cli.js init
 node dist/cli.js verify --ci
+node dist/cli.js score
 node dist/cli.js preview
 ```

@@ -1,7 +1,7 @@
 {
   "name": "@egytronic/docsmith",
   "version": "0.1.0",
-  "description": "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships.",
+  "description": "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.",
   "type": "module",
   "bin": {
     "docsmith": "./dist/cli.js",

@@ -83,7 +83,7 @@
       "title": "What you get",
       "items": [
         "A README that matches the repository, not the last draft.",
-        "A local hero, social card and badges. No network by default.",
+        "A social card and badges; a hero when no demo image is present. No network by default.",
         "A 0–100 score with concrete fixes.",
         "Docs for Mintlify, Starlight or Fumadocs.",
         "13 MCP tools for Claude Code, Cursor, Codex and OpenHands."
@@ -129,7 +129,7 @@
       "id": "safety",
       "kind": "prose",
       "title": "Safety",
-      "text": "Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (`OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY`, `STABILITY_API_KEY`), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository."
+      "text": "Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository."
     },
     {
       "id": "docs",

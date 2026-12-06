@@ -298,6 +298,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
     });
   }
 
+  const mcpTools = docsSection(profile, 'MCP tools');
+  if (mcpTools) sections.push({ id: 'mcp-tools', kind: 'prose', title: 'MCP tools', text: mcpTools });
+
   const verified = docsSection(profile, 'What gets verified');
   if (verified) sections.push({ id: 'verified', kind: 'prose', title: 'What gets verified', text: verified });
 

@@ -1,15 +1,15 @@
 ---
 title: "Docsmith"
-description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships."
+description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship."
 ---
 
 # Docsmith
 
-READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships.
+READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.
 
 ## Why Docsmith
 
-Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies every command before it ships.
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies the commands it can before they ship.
 
 ## Highlights
 
@@ -39,7 +39,25 @@ The render step writes `README.md` and `.docsmith/assets`; commit both.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (`OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY`, `STABILITY_API_KEY`), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+
+## MCP tools
+
+| Tool | What it does |
+| --- | --- |
+| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |
+| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |
+| `render_readme` | README.md plus the local SVG social card and badges. |
+| `preview_readme` | GitHub-like local preview page. |
+| `make_hero` | 1200×320 hero banner. |
+| `make_social_preview` | 1280×640 social card. |
+| `make_badges` | Self-contained SVG badges. |
+| `list_providers` | Keys, privacy, pricing and cost estimates. |
+| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |
+| `verify_docs` | Commands, paths, images, versions, badges and claims. |
+| `score_readme` | 0–100 score with concrete fixes. |
+| `stale_docs` | Docs affected by a git diff. |
+| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
 
 ## Install
 
