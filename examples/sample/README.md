@@ -10,8 +10,8 @@
 <p align="center">
   <img src=".docsmith/assets/badge-version.svg" alt="Version 1.0.0">
   <img src=".docsmith/assets/badge-license.svg" alt="MIT license">
-  <img src=".docsmith/assets/badge-language.svg" alt="Written in JavaScript">
   <img src=".docsmith/assets/badge-deps.svg" alt="Zero runtime dependencies">
+  <img src=".docsmith/assets/badge-score.svg" alt="README score 90/100">
 </p>
 
 ## Why Docsmith Demo

@@ -53,15 +53,47 @@ export function buildReadme(rootInput: string, options: BuildOptions = {}): Buil
     plan.assets = plan.assets.map((asset) => (asset.id === 'hero' ? { ...asset, alt: `${plan.name} — ${options.tagline}` } : asset));
   }
 
+  let scoreBadge = plan.badges.find((badge) => badge.id === 'score');
+  if (!scoreBadge) {
+    scoreBadge = {
+      id: 'score',
+      label: 'README',
+      value: '--/100',
+      color: '#16a34a',
+      mode: 'local',
+      alt: 'README score',
+    };
+    plan.badges.push(scoreBadge);
+  }
+
   const local = options.write === false ? null : buildLocalAssets(root, profile, plan);
-  const assets: RenderAssets = local ? { ...local.paths } : plannedAssetPaths(plan);
+  let assets: RenderAssets = local ? { ...local.paths } : plannedAssetPaths(plan);
   const demo = plan.sections.find((section) => section.kind === 'asset')?.asset;
   if (demo) assets.demo = demo;
 
-  const markdown = renderReadme(plan, getTheme(plan.theme), assets, {
+  let markdown = renderReadme(plan, getTheme(plan.theme), assets, {
     repoUrl: profile.repoUrl,
     footer: config.generatorFooter,
   });
+
+  const scored = scoreReadme(markdown, profile);
+  const value = `${scored.score}/100`;
+  if (scoreBadge.value !== value) {
+    scoreBadge.value = value;
+    scoreBadge.alt = `README score ${value}`;
+    scoreBadge.color = scored.score >= 90 ? '#16a34a' : scored.score >= 70 ? '#f59e0b' : '#dc2626';
+    if (options.write !== false) {
+      const rebuilt = buildLocalAssets(root, profile, plan);
+      assets = { ...rebuilt.paths };
+    } else {
+      assets = plannedAssetPaths(plan);
+    }
+    if (demo) assets.demo = demo;
+    markdown = renderReadme(plan, getTheme(plan.theme), assets, {
+      repoUrl: profile.repoUrl,
+      footer: config.generatorFooter,
+    });
+  }
 
   const readmePath = path.join(root, 'README.md');
   if (options.write !== false) {

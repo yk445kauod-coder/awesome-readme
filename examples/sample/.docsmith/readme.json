@@ -23,20 +23,20 @@
       "alt": "MIT license"
     },
     {
-      "id": "language",
-      "label": "language",
-      "value": "JavaScript",
-      "color": "#0ea5e9",
-      "mode": "local",
-      "alt": "Written in JavaScript"
-    },
-    {
       "id": "deps",
       "label": "deps",
       "value": "0",
       "color": "#111827",
       "mode": "local",
       "alt": "Zero runtime dependencies"
+    },
+    {
+      "id": "score",
+      "label": "README",
+      "value": "90/100",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "README score 90/100"
     }
   ],
   "hero": {

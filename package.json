@@ -1,7 +1,7 @@
 {
   "name": "@egytronic/docsmith",
   "version": "0.1.0",
-  "description": "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
+  "description": "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships.",
   "type": "module",
   "bin": {
     "docsmith": "./dist/cli.js",

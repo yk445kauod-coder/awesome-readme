@@ -43,3 +43,35 @@ test('plans are serializable', (t) => {
   const roundTrip = JSON.parse(JSON.stringify(plan));
   assert.deepEqual(roundTrip, plan);
 });
+
+test('uses a demo image as the top image', (t) => {
+  const root = tempRepo(
+    libraryFiles({
+      'docs/assets/demo.gif': 'GIF89a',
+      'docs/assets/hero.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+    }),
+  );
+  t.after(() => cleanup(root));
+  const plan = planReadme(scanRepo(root));
+  assert.equal(plan.hero.assetId, 'demo');
+  assert.ok(plan.sections.some((section) => section.kind === 'asset' && section.asset === 'docs/assets/demo.gif'));
+});
+
+test('plans an MCP server section for an MCP bin', (t) => {
+  const root = tempRepo({
+    'package.json': JSON.stringify({
+      name: 'tiny-mcp',
+      version: '1.0.0',
+      description: 'A tiny MCP server.',
+      license: 'MIT',
+      bin: { 'tiny-mcp': './mcp.js' },
+      scripts: { build: 'tsc' },
+    }),
+    'mcp.js': '#!/usr/bin/env node\n',
+    'README.md': '# tiny-mcp\n',
+    LICENSE: 'MIT\n',
+  });
+  t.after(() => cleanup(root));
+  const plan = planReadme(scanRepo(root));
+  assert.ok(plan.sections.some((section) => section.id === 'mcp'));
+});

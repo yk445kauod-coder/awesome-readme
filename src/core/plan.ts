@@ -85,16 +85,6 @@ function planBadges(profile: RepoProfile): BadgeSpec[] {
       alt: `${profile.license} license`,
     });
   }
-  if (profile.language !== 'Unknown') {
-    badges.push({
-      id: 'language',
-      label: 'language',
-      value: profile.language,
-      color: '#0ea5e9',
-      mode: 'local',
-      alt: `Written in ${profile.language}`,
-    });
-  }
   if (profile.ci.length > 0 && slug) {
     const workflow = profile.ci[0].file.split('/').pop() ?? 'ci.yml';
     const branch = profile.git.branch ?? 'main';
@@ -176,9 +166,13 @@ function planInstall(profile: RepoProfile): string | null {
   const pm = profile.packageManager;
 
   if (kind === 'library' && !profile.private && profile.name) return pmAdd(pm, profile.name);
-  if (kind === 'cli' && !profile.private && profile.name) {
+  if (kind === 'cli' && profile.bins.length > 0) {
     const bin = profile.bins[0];
-    return bin ? `npx -y -p ${profile.name} ${bin} --help` : `npx ${profile.name} --help`;
+    const build = profile.scripts.some((script) => script.name === 'build') ? pmRun(pm, 'build') : null;
+    const cloned = isRepoRoot(profile) ? cloneInstall(profile) : null;
+    const entry = profile.entryPoints.find((point) => /cli|bin|mcp/i.test(point));
+    const fallback = entry ? `# no global link? node ${entry} --help` : null;
+    return [cloned ?? pmInstall(pm), build, `${pm} link`, `${bin} --help`, fallback].filter(Boolean).join('\n');
   }
 
   const cloned = isRepoRoot(profile) ? cloneInstall(profile) : null;
@@ -210,7 +204,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
 
   sections.push({ id: 'why', kind: 'prose', title: `Why ${profile.displayName}`, text: aboutText(profile) });
 
-  const demoImage = profile.images.find((image) => /screenshot|demo|banner|hero|showcase/i.test(image));
+  const demoImage =
+    profile.images.find((image) => /screenshot|demo|showcase/i.test(image)) ??
+    profile.images.find((image) => /banner|hero/i.test(image));
   if (demoImage) {
     sections.push({ id: 'demo', kind: 'asset', title: 'Demo', asset: demoImage, text: 'A look at the project in use.' });
   }
@@ -248,6 +244,19 @@ function planSections(profile: RepoProfile): PlanSection[] {
       source: example.source,
     });
   });
+
+  const mcpBin = profile.bins.find((bin) => /mcp/i.test(bin));
+  if (mcpBin) {
+    const serverName = profile.name.split('/').pop() || profile.displayName;
+    sections.push({
+      id: 'mcp',
+      kind: 'code',
+      title: 'MCP server',
+      lang: 'bash',
+      text: 'Claude Code example. Any MCP client works.',
+      code: `claude mcp add ${serverName} -- ${mcpBin}`,
+    });
+  }
 
   if (profile.bins.length > 0 && kind !== 'cli') {
     const cli = profile.bins.map((bin) => `${bin} --help`).join('\n');
@@ -313,9 +322,8 @@ function planSections(profile: RepoProfile): PlanSection[] {
 
 export function heroCommand(profile: RepoProfile): string {
   const kind = primaryKind(profile);
-  if (kind === 'cli' && profile.bins.length > 0 && profile.name) {
-    const bin = profile.bins[0];
-    return profile.private ? `${bin} --help` : `npx -y -p ${profile.name} ${bin} --help`;
+  if (kind === 'cli' && profile.bins.length > 0) {
+    return `${profile.bins[0]} --help`;
   }
   if (kind === 'library' && profile.name && !profile.private) return `npm install ${profile.name}`;
   if (kind === 'app' || profile.private) {
