@@ -21,6 +21,7 @@ export type MotionScene =
   | { kind: 'terminal'; title?: string; lines: MotionTerminalLine[]; duration?: number }
   | { kind: 'stats'; title?: string; stats: MotionStat[]; duration?: number }
   | { kind: 'cards'; title?: string; cards: MotionCard[]; duration?: number }
+  | { kind: 'code'; title?: string; language?: string; lines: string[]; duration?: number }
   | { kind: 'score'; title?: string; value: number; grade?: string; notes?: string[]; duration?: number };
 
 export interface MotionPalette {
@@ -164,6 +165,19 @@ function normalizeScene(value: unknown): MotionScene | null {
       : [];
     if (cards.length === 0) return null;
     return { kind, ...(text(raw.title) ? { title: text(raw.title) } : {}), cards, ...(duration ? { duration } : {}) };
+  }
+  if (kind === 'code') {
+    const lines = Array.isArray(raw.lines)
+      ? raw.lines.map((line) => text(line, '', 120)).filter(Boolean).slice(0, 12)
+      : [];
+    if (lines.length === 0) return null;
+    return {
+      kind,
+      ...(text(raw.title) ? { title: text(raw.title) } : {}),
+      ...(text(raw.language, '', 24) ? { language: text(raw.language, '', 24) } : {}),
+      lines,
+      ...(duration ? { duration } : {}),
+    };
   }
   if (kind === 'score') {
     const value = number(raw.value, 100, 0, 100);

@@ -1,60 +1,64 @@
-<h1 align="center">Docsmith</h1>
+<h1 align="center">Awesome README</h1>
 
-<p align="center"><img src="docs/assets/demo.gif" alt="Docsmith — READMEs your coding agent can trust." width="1000"></p>
+<p align="center"><img src="docs/assets/demo.gif" alt="Awesome README — READMEs your coding agent can trust." width="1000"></p>
 
 <p align="center"><sub>Illustrative terminal demo; the commands and numbers are real.</sub></p>
 
 <p align="center"><strong>READMEs your coding agent can trust.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
-  <img src="https://img.shields.io/github/v/release/yk445kauod-coder/docsmith?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
-  <img src="https://img.shields.io/badge/tests-47%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="47 tests passing">
+  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
+  <img src="https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
+  <img src="https://img.shields.io/badge/tests-53%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="53 tests passing">
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
   <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
   <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
   <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
-  <img src="https://img.shields.io/badge/MCP-16%20tools-8b5cf6?style=for-the-badge" alt="16 MCP tools">
+  <img src="https://img.shields.io/badge/MCP-22%20tools-8b5cf6?style=for-the-badge" alt="22 MCP tools">
   <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
 </p>
 
 ## Motion demo
 
-<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Docsmith motion demo" width="1000"></p>
+<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
 
-<p align="center"><sub>Generated with docsmith motion — a storyboard from repository facts.</sub></p>
+<p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
 
 ## Motion
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Docsmith&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16" alt="Docsmith animated wave header" width="100%"></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Awesome README&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16" alt="Awesome README animated wave header" width="100%"></p>
 
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust." alt="Typing SVG"></p>
 
-<p align="center"><img src="docs/assets/hero-animated.svg" alt="Docsmith animated hero" width="900"></p>
+<p align="center"><img src="docs/assets/hero-animated.svg" alt="Awesome README animated hero" width="900"></p>
 
 <p align="center"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>
 
 ## Screenshots
 
-<p align="center"><img src="docs/assets/design-board.png" alt="Docsmith design system" width="1000"></p>
+<p align="center"><img src="docs/assets/design-board.png" alt="Awesome README design system" width="1000"></p>
 
 <p align="center"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>
 
-<p align="center"><img src="docs/assets/preview.png" alt="Docsmith preview" width="820"></p>
+<p align="center"><img src="docs/assets/preview.png" alt="Awesome README preview" width="820"></p>
 
 <p align="center"><sub>Preview, rendered from this repository.</sub></p>
 
-<p align="center"><img src="docs/assets/terminal.png" alt="Docsmith CLI" width="520"></p>
+<p align="center"><img src="docs/assets/terminal.png" alt="Awesome README CLI" width="520"></p>
 
 <p align="center"><sub>The real CLI: init, verify, score.</sub></p>
 
-<p align="center"><img src="docs/assets/github.gif" alt="Docsmith on GitHub" width="900"></p>
+<p align="center"><img src="docs/assets/github.gif" alt="Awesome README on GitHub" width="900"></p>
 
 <p align="center"><sub>Repository page, captured by thum.io.</sub></p>
 
+<p align="center"><img src=".docsmith/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
+
+<p align="center"><sub>Poster from the launch storyboard.</sub></p>
+
 ## Design system
 
-![Docsmith palette](docs/assets/palette.svg)
+![Awesome README palette](docs/assets/palette.svg)
 
 | Token | Hex | Role |
 | --- | --- | --- |
@@ -75,7 +79,7 @@
 
 Full system: [docs/design.md](docs/design.md).
 
-## Why Docsmith
+## Why Awesome README
 
 Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked.
 
@@ -91,15 +95,15 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 - A social card and badges; a hero when no demo image is present. No network by default.
 - A 0–100 score with concrete fixes.
 - Docs for Mintlify, Starlight or Fumadocs.
-- 16 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- 22 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 
 ## Install
 
-`npm install` builds the package. Run `npm link` if you want the shorter `docsmith` and `docsmith-mcp` commands.
+`npm install` builds the package. Run `npm link` if you want the shorter `awesome-readme` and `awesome-readme-mcp` commands.
 
 ```bash
-git clone https://github.com/yk445kauod-coder/docsmith.git
-cd docsmith
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
 npm install
 npm run build
 node dist/cli.js --help
@@ -115,9 +119,9 @@ node dist/cli.js verify
 node dist/cli.js score
 
 # after npm link
-docsmith init
-docsmith verify
-docsmith score
+awesome-readme init
+awesome-readme verify
+awesome-readme score
 ```
 
 ## Connect to your agent
@@ -125,8 +129,8 @@ docsmith score
 Claude Code example. Any MCP client works.
 
 ```bash
-claude mcp add docsmith -- node "$PWD/dist/mcp.js"
-# after npm link: claude mcp add docsmith -- docsmith-mcp
+claude mcp add awesome-readme -- node "$PWD/dist/mcp.js"
+# after npm link: claude mcp add awesome-readme -- awesome-readme-mcp
 ```
 
 ## What gets verified
@@ -136,11 +140,11 @@ claude mcp add docsmith -- node "$PWD/dist/mcp.js"
 - Package version and license.
 - Zero-dependency claims.
 - Environment variables used in the source must appear in the README.
-- The score is Docsmith's local rubric, not an external audit.
+- The score is Awesome README's local rubric, not an external audit.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
 
 ## Docs
 
@@ -150,11 +154,13 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 - [API](docs/api.md)
 - [Design](docs/design.md)
 - [Motion](docs/motion.md)
+- [Doctor](docs/doctor.md)
+- [Changelog](docs/changelog.md)
 
 ## MCP tools
 
 <details>
-<summary>All 16 tools</summary>
+<summary>All 22 tools</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -174,6 +180,12 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 | `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |
 | `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |
 | `attach_motion_demo` | Insert the demo into README.md and re-render. |
+| `list_motion_templates` | List auto and launch storyboard templates. |
+| `validate_motion_demo` | Validate a storyboard before rendering. |
+| `make_motion_poster` | Render a PNG poster for a social card. |
+| `detach_motion_demo` | Remove the motion demo section. |
+| `doctor` | Diagnose README, docs, commands, tests, CI, package and motion. |
+| `generate_changelog` | Release notes from conventional commits. |
 
 </details>
 
@@ -187,6 +199,6 @@ MIT. Use it in commercial and open-source projects.
 
 ---
 
-<p align="center"><a href="https://github.com/yk445kauod-coder/docsmith">github.com/yk445kauod-coder/docsmith</a></p>
+<p align="center"><a href="https://github.com/yk445kauod-coder/awesome-readme">github.com/yk445kauod-coder/awesome-readme</a></p>
 
 <sub>README generated and verified with Docsmith.</sub>

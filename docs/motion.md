@@ -114,3 +114,38 @@ The GIF uses headless Chromium to capture frames from the HTML player and `gifen
 - The HTML player has play/pause and a scrub control.
 - `prefers-reduced-motion` turns off the cursor loop.
 - Every scene has a text equivalent; the GIF is not the only source of the facts.
+
+
+## Templates
+
+- `auto` — title, terminal, stats, cards and score.
+- `launch` — title, terminal, a quick-start code scene, stats and score.
+
+```bash
+awesome-readme motion --template launch --attach
+```
+
+## Code scenes
+
+```json
+{ "kind": "code", "title": "Quick start", "language": "bash", "lines": ["npm install", "npx awesome-readme init"] }
+```
+
+## Poster
+
+```bash
+awesome-readme motion --poster
+awesome-readme motion poster --spec .docsmith/motion.json --time 8
+```
+
+Writes `.docsmith/assets/motion-poster.png` for a social card or a static fallback.
+
+## Validate, detach, list
+
+```bash
+awesome-readme motion validate --spec .docsmith/motion.json
+awesome-readme motion detach
+awesome-readme motion templates
+```
+
+MCP: `list_motion_templates`, `validate_motion_demo`, `make_motion_poster`, `detach_motion_demo`.

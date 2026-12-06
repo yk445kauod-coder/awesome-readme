@@ -6,8 +6,8 @@ import { scanRepo } from '../core/profile.js';
 import { buildReadme, readPlan, scoreProject, verifyProject } from '../core/pipeline.js';
 import { saveAsset } from '../assets/manifest.js';
 import type { PlanSection, ThemeName } from '../core/types.js';
-import { autoStoryboard, type StoryboardOptions } from './storyboard.js';
-import { captureMotionGif } from './gif.js';
+import { autoStoryboard, listMotionTemplates, templateStoryboard, type MotionTemplate, type StoryboardOptions } from './storyboard.js';
+import { captureMotionGif, captureMotionPoster } from './gif.js';
 import { renderMotionHtml } from './html.js';
 import { renderMotionSvg } from './svg.js';
 import {
@@ -17,7 +17,7 @@ import {
   type NormalizedMotionSpec,
 } from './types.js';
 
-export type MotionFormat = 'svg' | 'gif' | 'html';
+export type MotionFormat = 'svg' | 'gif' | 'html' | 'poster';
 
 export interface MotionOptions {
   spec?: unknown;
@@ -26,6 +26,9 @@ export interface MotionOptions {
   attach?: boolean;
   title?: string;
   theme?: ThemeName | string;
+  template?: string;
+  poster?: boolean;
+  posterTime?: number;
   fps?: number;
   duration?: number;
   width?: number;
@@ -48,6 +51,8 @@ export interface MotionResult {
   htmlPath: string;
   svgPath?: string;
   gifPath?: string;
+  posterPath?: string;
+  template?: string;
   formats: MotionFormat[];
   cached: boolean;
   warning?: string;
@@ -60,6 +65,7 @@ interface MotionCache {
   hash: string;
   svg?: string;
   gif?: string;
+  poster?: string;
   html: string;
   createdAt: string;
 }
@@ -72,7 +78,7 @@ function motionDir(root: string): string {
 
 function normalizeFormats(formats: MotionFormat[] | undefined, attach: boolean): MotionFormat[] {
   const values = (formats && formats.length > 0 ? formats : DEFAULT_FORMATS).filter(
-    (value): value is MotionFormat => value === 'svg' || value === 'gif' || value === 'html',
+    (value): value is MotionFormat => value === 'svg' || value === 'gif' || value === 'html' || value === 'poster',
   );
   const unique = [...new Set(values)];
   if (attach && !unique.includes('svg') && !unique.includes('gif')) unique.push('svg');
@@ -83,6 +89,7 @@ function storyboardOptions(profile: ReturnType<typeof scanRepo>, options: Motion
   return {
     title: options.title,
     theme: options.theme,
+    template: options.template,
     score,
     ...(verify ? { verify } : {}),
     testCount: options.testCount,
@@ -100,7 +107,7 @@ export function planMotionDemo(rootInput: string, options: MotionOptions = {}): 
   const root = path.resolve(rootInput);
   const profile = scanRepo(root);
   const score = options.score ?? scoreProject(root).score;
-  const input = options.spec ?? autoStoryboard(profile, storyboardOptions(profile, options, score, options.verify));
+  const input = options.spec ?? templateStoryboard(options.template, profile, storyboardOptions(profile, options, score, options.verify));
   return normalizeMotionSpec(input, {
     title: options.title,
     width: options.width,
@@ -151,7 +158,7 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
   const config = loadConfig(root);
   const score = options.score ?? scoreProject(root).score;
   const verify = options.verify ?? (await verifyProject(root, { config })).summary;
-  const input = options.spec ?? autoStoryboard(profile, storyboardOptions(profile, options, score, verify));
+  const input = options.spec ?? templateStoryboard(options.template, profile, storyboardOptions(profile, options, score, verify));
   const spec = normalizeMotionSpec(input, {
     title: options.title,
     width: options.width,
@@ -160,7 +167,8 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
     duration: options.duration,
     palette: options.palette,
   });
-  const formats = normalizeFormats(options.formats, Boolean(options.attach));
+  const requestedFormats = options.poster ? [...(options.formats ?? DEFAULT_FORMATS), 'poster' as MotionFormat] : options.formats;
+  const formats = normalizeFormats(requestedFormats, Boolean(options.attach));
   const specPath = path.join(motionDir(root), 'motion.json');
   const htmlPath = path.join(motionDir(root), 'motion.html');
   const cachePath = path.join(motionDir(root), 'motion.cache.json');
@@ -172,7 +180,8 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
     exists(specPath) &&
     exists(htmlPath) &&
     (!formats.includes('svg') || (Boolean(cache.svg) && exists(path.join(root, cache.svg!)))) &&
-    (!formats.includes('gif') || (Boolean(cache.gif) && exists(path.join(root, cache.gif!))));
+    (!formats.includes('gif') || (Boolean(cache.gif) && exists(path.join(root, cache.gif!)))) &&
+    (!formats.includes('poster') || (Boolean(cache.poster) && exists(path.join(root, cache.poster!))));
 
   if (cached && cache) {
     let readme: string | undefined;
@@ -196,6 +205,8 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
       htmlPath,
       ...(cache.svg ? { svgPath: cache.svg } : {}),
       ...(cache.gif ? { gifPath: cache.gif } : {}),
+      ...(cache.poster ? { posterPath: cache.poster } : {}),
+      template: options.template ?? 'auto',
       formats,
       cached: true,
       readme,
@@ -210,6 +221,7 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
 
   let svgPath: string | undefined;
   let gifPath: string | undefined;
+  let posterPath: string | undefined;
   let warning: string | undefined;
   let gifFrames: number | undefined;
 
@@ -255,10 +267,36 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
     }
   }
 
+  if (formats.includes('poster')) {
+    const poster = await captureMotionPoster(htmlPath, spec, {
+      time: options.posterTime,
+      width: spec.width,
+      height: spec.height,
+      chromium: options.chromium,
+    });
+    if (poster) {
+      const asset = saveAsset(root, {
+        id: 'motion-poster',
+        kind: 'motion',
+        ext: 'png',
+        content: poster,
+        alt: `${spec.title} motion poster`,
+        width: spec.width,
+        height: spec.height,
+        provider: 'local-motion',
+        license: 'MIT',
+      });
+      posterPath = asset.path;
+    } else if (!warning) {
+      warning = 'Chromium was not found. Generated the animated SVG and HTML player only.';
+    }
+  }
+
   writeJson(cachePath, {
     hash,
     ...(svgPath ? { svg: svgPath } : {}),
     ...(gifPath ? { gif: gifPath } : {}),
+    ...(posterPath ? { poster: posterPath } : {}),
     html: htmlPath,
     createdAt: new Date().toISOString(),
   } satisfies MotionCache);
@@ -287,6 +325,8 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
     htmlPath,
     ...(svgPath ? { svgPath } : {}),
     ...(gifPath ? { gifPath } : {}),
+    ...(posterPath ? { posterPath } : {}),
+    template: options.template ?? 'auto',
     formats,
     cached: false,
     ...(warning ? { warning } : {}),
@@ -295,3 +335,26 @@ export async function makeMotionDemo(rootInput: string, options: MotionOptions =
     ...(section ? { section } : {}),
   };
 }
+
+
+export function detachMotionDemo(rootInput: string): { removed: boolean; readme?: string } {
+  const root = path.resolve(rootInput);
+  const plan = readPlan(root);
+  if (!plan) return { removed: false };
+  const sections = plan.sections.filter((section) => section.id !== 'motion-demo');
+  if (sections.length === plan.sections.length) return { removed: false };
+  plan.sections = sections;
+  writeJson(path.join(motionDir(root), 'readme.json'), plan);
+  const built = buildReadme(root, { existingPlan: plan, write: true });
+  return { removed: true, readme: built.readmePath };
+}
+
+export function validateMotionDemo(input: unknown): { ok: boolean; errors: string[]; spec?: NormalizedMotionSpec } {
+  try {
+    return { ok: true, errors: [], spec: normalizeMotionSpec(input) };
+  } catch (error) {
+    return { ok: false, errors: [error instanceof Error ? error.message : String(error)] };
+  }
+}
+
+export { listMotionTemplates, type MotionTemplate };

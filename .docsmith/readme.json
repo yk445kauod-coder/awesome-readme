@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "name": "Docsmith",
-  "packageName": "@egytronic/docsmith",
+  "name": "Awesome README",
+  "packageName": "@egytronic/awesome-readme",
   "tagline": "READMEs your coding agent can trust.",
   "audience": "developers",
   "theme": "terminal",
@@ -12,7 +12,7 @@
       "value": "passing",
       "color": "#3fb950",
       "mode": "live",
-      "url": "https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/docsmith/ci.yml?style=for-the-badge&label=CI&branch=main",
+      "url": "https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main",
       "alt": "CI passing"
     },
     {
@@ -21,17 +21,17 @@
       "value": "v0.1.0",
       "color": "#0ea5e9",
       "mode": "live",
-      "url": "https://img.shields.io/github/v/release/yk445kauod-coder/docsmith?style=for-the-badge&label=release&color=0ea5e9",
+      "url": "https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9",
       "alt": "Release v0.1.0"
     },
     {
       "id": "tests",
       "label": "tests",
-      "value": "47 passing",
+      "value": "53 passing",
       "color": "#2ea043",
       "mode": "live",
-      "url": "https://img.shields.io/badge/tests-47%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white",
-      "alt": "47 tests passing"
+      "url": "https://img.shields.io/badge/tests-53%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white",
+      "alt": "53 tests passing"
     },
     {
       "id": "typescript",
@@ -72,11 +72,11 @@
     {
       "id": "mcp",
       "label": "MCP",
-      "value": "16 tools",
+      "value": "22 tools",
       "color": "#8b5cf6",
       "mode": "live",
-      "url": "https://img.shields.io/badge/MCP-16%20tools-8b5cf6?style=for-the-badge",
-      "alt": "16 MCP tools"
+      "url": "https://img.shields.io/badge/MCP-22%20tools-8b5cf6?style=for-the-badge",
+      "alt": "22 MCP tools"
     },
     {
       "id": "prs",
@@ -89,7 +89,7 @@
     }
   ],
   "hero": {
-    "headline": "Docsmith",
+    "headline": "Awesome README",
     "tagline": "READMEs your coding agent can trust.",
     "assetId": "demo"
   },
@@ -98,30 +98,30 @@
       "id": "motion-demo",
       "kind": "prose",
       "title": "Motion demo",
-      "text": "<p align=\"center\"><img src=\".docsmith/assets/motion-demo.gif\" alt=\"Docsmith motion demo\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Generated with docsmith motion — a storyboard from repository facts.</sub></p>"
+      "text": "<p align=\"center\"><img src=\".docsmith/assets/motion-demo.gif\" alt=\"Awesome README motion demo\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>"
     },
     {
       "id": "motion",
       "kind": "prose",
       "title": "Motion",
-      "text": "<p align=\"center\"><img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Docsmith&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16\" alt=\"Docsmith animated wave header\" width=\"100%\"></p>\n\n<p align=\"center\"><img src=\"https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust.\" alt=\"Typing SVG\"></p>\n\n<p align=\"center\"><img src=\"docs/assets/hero-animated.svg\" alt=\"Docsmith animated hero\" width=\"900\"></p>\n\n<p align=\"center\"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>"
+      "text": "<p align=\"center\"><img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Awesome README&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16\" alt=\"Awesome README animated wave header\" width=\"100%\"></p>\n\n<p align=\"center\"><img src=\"https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust.\" alt=\"Typing SVG\"></p>\n\n<p align=\"center\"><img src=\"docs/assets/hero-animated.svg\" alt=\"Awesome README animated hero\" width=\"900\"></p>\n\n<p align=\"center\"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>"
     },
     {
       "id": "screenshots",
       "kind": "prose",
       "title": "Screenshots",
-      "text": "<p align=\"center\"><img src=\"docs/assets/design-board.png\" alt=\"Docsmith design system\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/preview.png\" alt=\"Docsmith preview\" width=\"820\"></p>\n\n<p align=\"center\"><sub>Preview, rendered from this repository.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/terminal.png\" alt=\"Docsmith CLI\" width=\"520\"></p>\n\n<p align=\"center\"><sub>The real CLI: init, verify, score.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/github.gif\" alt=\"Docsmith on GitHub\" width=\"900\"></p>\n\n<p align=\"center\"><sub>Repository page, captured by thum.io.</sub></p>"
+      "text": "<p align=\"center\"><img src=\"docs/assets/design-board.png\" alt=\"Awesome README design system\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/preview.png\" alt=\"Awesome README preview\" width=\"820\"></p>\n\n<p align=\"center\"><sub>Preview, rendered from this repository.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/terminal.png\" alt=\"Awesome README CLI\" width=\"520\"></p>\n\n<p align=\"center\"><sub>The real CLI: init, verify, score.</sub></p>\n\n<p align=\"center\"><img src=\"docs/assets/github.gif\" alt=\"Awesome README on GitHub\" width=\"900\"></p>\n\n<p align=\"center\"><sub>Repository page, captured by thum.io.</sub></p>\n\n<p align=\"center\"><img src=\".docsmith/assets/motion-poster.png\" alt=\"Awesome README motion poster\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Poster from the launch storyboard.</sub></p>"
     },
     {
       "id": "design",
       "kind": "prose",
       "title": "Design system",
-      "text": "![Docsmith palette](docs/assets/palette.svg)\n\n| Token | Hex | Role |\n| --- | --- | --- |\n| ink | `#05070D` | canvas |\n| panel | `#0B1220` | surfaces and terminal chrome |\n| line | `#1F2937` | borders and rules |\n| text | `#E5E7EB` | body copy |\n| muted | `#94A3B8` | secondary copy |\n| lime | `#A3E635` | action and success |\n| cyan | `#22D3EE` | signal and links |\n| pink | `#F472B6` | score and highlights |\n\n**Type** · Display 76/0.98 · Heading 34/1.1 · Body 16/1.6 · Mono 13/1.8.\n\n**Motion** · press 120ms · hover 220ms · reveal 600ms · typing 2.8s loop; `prefers-reduced-motion` turns loops off.\n\n**External services** · shields.io badges, readme-typing-svg, capsule-render and thum.io screenshots. OpenAI and ScreenshotOne asset providers are opt-in with keys, `--confirm`, a cost cap and caching.\n\nFull system: [docs/design.md](docs/design.md)."
+      "text": "![Awesome README palette](docs/assets/palette.svg)\n\n| Token | Hex | Role |\n| --- | --- | --- |\n| ink | `#05070D` | canvas |\n| panel | `#0B1220` | surfaces and terminal chrome |\n| line | `#1F2937` | borders and rules |\n| text | `#E5E7EB` | body copy |\n| muted | `#94A3B8` | secondary copy |\n| lime | `#A3E635` | action and success |\n| cyan | `#22D3EE` | signal and links |\n| pink | `#F472B6` | score and highlights |\n\n**Type** · Display 76/0.98 · Heading 34/1.1 · Body 16/1.6 · Mono 13/1.8.\n\n**Motion** · press 120ms · hover 220ms · reveal 600ms · typing 2.8s loop; `prefers-reduced-motion` turns loops off.\n\n**External services** · shields.io badges, readme-typing-svg, capsule-render and thum.io screenshots. OpenAI and ScreenshotOne asset providers are opt-in with keys, `--confirm`, a cost cap and caching.\n\nFull system: [docs/design.md](docs/design.md)."
     },
     {
       "id": "why",
       "kind": "prose",
-      "title": "Why Docsmith",
+      "title": "Why Awesome README",
       "text": "Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked."
     },
     {
@@ -150,7 +150,7 @@
         "A social card and badges; a hero when no demo image is present. No network by default.",
         "A 0–100 score with concrete fixes.",
         "Docs for Mintlify, Starlight or Fumadocs.",
-        "16 MCP tools for Claude Code, Cursor, Codex and OpenHands."
+        "22 MCP tools for Claude Code, Cursor, Codex and OpenHands."
       ]
     },
     {
@@ -158,15 +158,15 @@
       "kind": "code",
       "title": "Install",
       "lang": "bash",
-      "code": "git clone https://github.com/yk445kauod-coder/docsmith.git\ncd docsmith\nnpm install\nnpm run build\nnode dist/cli.js --help\n# optional: npm link",
-      "text": "`npm install` builds the package. Run `npm link` if you want the shorter `docsmith` and `docsmith-mcp` commands."
+      "code": "git clone https://github.com/yk445kauod-coder/awesome-readme.git\ncd awesome-readme\nnpm install\nnpm run build\nnode dist/cli.js --help\n# optional: npm link",
+      "text": "`npm install` builds the package. Run `npm link` if you want the shorter `awesome-readme` and `awesome-readme-mcp` commands."
     },
     {
       "id": "quickstart",
       "kind": "code",
       "title": "Quick start",
       "lang": "bash",
-      "code": "# from the repo root\nnode dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\n\n# after npm link\ndocsmith init\ndocsmith verify\ndocsmith score"
+      "code": "# from the repo root\nnode dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\n\n# after npm link\nawesome-readme init\nawesome-readme verify\nawesome-readme score"
     },
     {
       "id": "agent",
@@ -174,7 +174,7 @@
       "title": "Connect to your agent",
       "lang": "bash",
       "text": "Claude Code example. Any MCP client works.",
-      "code": "claude mcp add docsmith -- node \"$PWD/dist/mcp.js\"\n# after npm link: claude mcp add docsmith -- docsmith-mcp"
+      "code": "claude mcp add awesome-readme -- node \"$PWD/dist/mcp.js\"\n# after npm link: claude mcp add awesome-readme -- awesome-readme-mcp"
     },
     {
       "id": "verified",
@@ -186,14 +186,14 @@
         "Package version and license.",
         "Zero-dependency claims.",
         "Environment variables used in the source must appear in the README.",
-        "The score is Docsmith's local rubric, not an external audit."
+        "The score is Awesome README's local rubric, not an external audit."
       ]
     },
     {
       "id": "safety",
       "kind": "prose",
       "title": "Safety",
-      "text": "Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos."
+      "text": "Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos."
     },
     {
       "id": "docs",
@@ -205,15 +205,17 @@
         "[Providers](docs/providers.md)",
         "[API](docs/api.md)",
         "[Design](docs/design.md)",
-        "[Motion](docs/motion.md)"
+        "[Motion](docs/motion.md)",
+        "[Doctor](docs/doctor.md)",
+        "[Changelog](docs/changelog.md)"
       ]
     },
     {
       "id": "mcp",
       "kind": "details",
       "title": "MCP tools",
-      "text": "All 16 tools",
-      "code": "| Tool | What it does |\n| --- | --- |\n| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |\n| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |\n| `render_readme` | README.md plus the local SVG hero, social card and badges. |\n| `preview_readme` | GitHub-like local preview page. |\n| `make_hero` | 1200×320 hero banner. |\n| `make_social_preview` | 1280×640 social card. |\n| `make_badges` | Self-contained SVG badges. |\n| `list_providers` | Keys, privacy, pricing and cost estimates. |\n| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |\n| `verify_docs` | Commands, paths, images, versions, badges and claims. |\n| `score_readme` | 0–100 score with concrete fixes. |\n| `stale_docs` | Docs affected by a git diff. |\n| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |\n| `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |\n| `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |\n| `attach_motion_demo` | Insert the demo into README.md and re-render. |"
+      "text": "All 22 tools",
+      "code": "| Tool | What it does |\n| --- | --- |\n| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |\n| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |\n| `render_readme` | README.md plus the local SVG hero, social card and badges. |\n| `preview_readme` | GitHub-like local preview page. |\n| `make_hero` | 1200×320 hero banner. |\n| `make_social_preview` | 1280×640 social card. |\n| `make_badges` | Self-contained SVG badges. |\n| `list_providers` | Keys, privacy, pricing and cost estimates. |\n| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |\n| `verify_docs` | Commands, paths, images, versions, badges and claims. |\n| `score_readme` | 0–100 score with concrete fixes. |\n| `stale_docs` | Docs affected by a git diff. |\n| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |\n| `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |\n| `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |\n| `attach_motion_demo` | Insert the demo into README.md and re-render. |\n| `list_motion_templates` | List auto and launch storyboard templates. |\n| `validate_motion_demo` | Validate a storyboard before rendering. |\n| `make_motion_poster` | Render a PNG poster for a social card. |\n| `detach_motion_demo` | Remove the motion demo section. |\n| `doctor` | Diagnose README, docs, commands, tests, CI, package and motion. |\n| `generate_changelog` | Release notes from conventional commits. |"
     },
     {
       "id": "contributing",
@@ -239,12 +241,13 @@
       "id": "hero",
       "kind": "hero",
       "style": "terminal",
-      "alt": "Docsmith — READMEs your coding agent can trust."
+      "alt": "Awesome README — READMEs your coding agent can trust."
     },
     {
       "id": "social",
       "kind": "social",
-      "alt": "Docsmith social preview"
+      "alt": "Awesome README social preview"
     }
-  ]
+  ],
+  "title": "Awesome README"
 }

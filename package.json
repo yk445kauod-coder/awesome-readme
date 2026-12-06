@@ -1,10 +1,12 @@
 {
-  "name": "@egytronic/docsmith",
+  "name": "@egytronic/awesome-readme",
   "version": "0.1.0",
-  "description": "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.",
+  "description": "Awesome READMEs your coding agent can trust. Scan, write, verify, score and add motion demos.",
   "type": "module",
   "bin": {
+    "awesome-readme": "./dist/cli.js",
     "docsmith": "./dist/cli.js",
+    "awesome-readme-mcp": "./dist/mcp.js",
     "docsmith-mcp": "./dist/mcp.js"
   },
   "main": "./dist/index.js",
@@ -42,16 +44,19 @@
     "model-context-protocol",
     "agent",
     "cli",
-    "github"
+    "github",
+    "awesome-readme",
+    "motion",
+    "gif"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yk445kauod-coder/docsmith"
+    "url": "https://github.com/yk445kauod-coder/awesome-readme.git"
   },
-  "homepage": "https://github.com/yk445kauod-coder/docsmith#readme",
+  "homepage": "https://github.com/yk445kauod-coder/awesome-readme",
   "bugs": {
-    "url": "https://github.com/yk445kauod-coder/docsmith/issues"
+    "url": "https://github.com/yk445kauod-coder/awesome-readme/issues"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
@@ -71,5 +76,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "author": "Youssef Khamis Ibrahim (Egytronic)"
+  "author": "Youssef Khamis Ibrahim (Egytronic)",
+  "mcpName": "awesome-readme"
 }

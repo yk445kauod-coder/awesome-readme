@@ -3,14 +3,14 @@
     "id": "social",
     "kind": "social",
     "path": ".docsmith/assets/social.svg",
-    "alt": "Docsmith social preview",
+    "alt": "Awesome README social preview",
     "width": 1280,
     "height": 640,
     "provider": "local-svg",
     "license": "MIT",
     "costUsd": 0,
-    "hash": "2582c0cb745946965e42a6c0d4d97f71c089d2b87dd68b4f85fc98d84f0e0308",
-    "createdAt": "2026-12-06T17:23:38.154Z",
+    "hash": "77682860bcfab8d29a999525075518ef2230717faf147f4084fd6820629e53b3",
+    "createdAt": "2026-12-06T19:13:10.731Z",
     "external": false
   }
 ]

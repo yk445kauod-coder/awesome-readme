@@ -9,11 +9,13 @@ import { scanRepo } from './core/profile.js';
 import { planReadme, type PlanOptions } from './core/plan.js';
 import { buildReadme, previewProject, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
 import { generateAsset, listProviders } from './assets/providers.js';
-import { attachMotionDemo, makeMotionDemo, planMotionDemo } from './motion/index.js';
+import { attachMotionDemo, detachMotionDemo, listMotionTemplates, makeMotionDemo, planMotionDemo, validateMotionDemo } from './motion/index.js';
+import { doctorProject } from './core/doctor.js';
+import { generateChangelog } from './core/changelog.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
 import type { AssetKind, ThemeName } from './core/types.js';
 
-const server = new McpServer({ name: 'docsmith', version });
+const server = new McpServer({ name: 'awesome-readme', version });
 
 function rootOf(root: string | undefined): string {
   return path.resolve(root ?? process.env.DOCSMITH_ROOT ?? process.cwd());
@@ -324,9 +326,10 @@ server.registerTool(
       fps: z.number().optional(),
       width: z.number().optional(),
       height: z.number().optional(),
+      template: z.string().optional(),
     },
   },
-  async ({ root, theme, title, score, testCount, mcpTools, duration, fps, width, height }) => {
+  async ({ root, theme, title, score, testCount, mcpTools, duration, fps, width, height, template }) => {
     try {
       return text(
         planMotionDemo(rootOf(root), {
@@ -339,6 +342,7 @@ server.registerTool(
           fps,
           width,
           height,
+          template,
         }),
       );
     } catch (error) {
@@ -371,9 +375,10 @@ server.registerTool(
       score: z.number().optional(),
       verify: z.object({ pass: z.number(), fail: z.number(), warn: z.number(), skip: z.number() }).optional(),
       position: z.number().optional(),
+      template: z.string().optional(),
     },
   },
-  async ({ root, spec, auto, formats, attach, title, theme, fps, duration, width, height, force, testCount, mcpTools, score, verify, position }) => {
+  async ({ root, spec, auto, formats, attach, title, theme, fps, duration, width, height, force, testCount, mcpTools, score, verify, position, template }) => {
     try {
       const resolved = rootOf(root);
       return text(
@@ -394,6 +399,7 @@ server.registerTool(
           score,
           verify,
           position,
+          template,
         }),
       );
     } catch (error) {
@@ -420,6 +426,110 @@ server.registerTool(
   async ({ root, path: assetPath, title, alt, caption, width, position }) => {
     try {
       return text(attachMotionDemo(rootOf(root), { path: assetPath, title, alt, caption, width, position }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+
+server.registerTool(
+  'list_motion_templates',
+  {
+    title: 'List motion templates',
+    description: 'List the storyboard templates available to agents: auto and launch.',
+    inputSchema: {},
+  },
+  async () => text(listMotionTemplates()),
+);
+
+server.registerTool(
+  'validate_motion_demo',
+  {
+    title: 'Validate motion demo',
+    description: 'Validate a storyboard spec without rendering. Returns ok, errors and the normalized spec.',
+    inputSchema: { spec: z.any() },
+  },
+  async ({ spec }) => text(validateMotionDemo(spec)),
+);
+
+server.registerTool(
+  'make_motion_poster',
+  {
+    title: 'Make motion poster',
+    description: 'Render a PNG poster from a storyboard, for a social card or a static fallback.',
+    inputSchema: {
+      root: z.string().optional(),
+      spec: z.any().optional(),
+      template: z.string().optional(),
+      time: z.number().optional(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+    },
+  },
+  async ({ root, spec, template, time, width, height }) => {
+    try {
+      const resolved = rootOf(root);
+      return text(
+        await makeMotionDemo(resolved, {
+          spec,
+          template,
+          formats: ['html', 'poster'],
+          posterTime: time,
+          width,
+          height,
+          force: true,
+        }),
+      );
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'detach_motion_demo',
+  {
+    title: 'Detach motion demo',
+    description: 'Remove the motion demo section from .docsmith/readme.json and re-render README.md.',
+    inputSchema: { root: z.string().optional() },
+  },
+  async ({ root }) => {
+    try {
+      return text(detachMotionDemo(rootOf(root)));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+
+server.registerTool(
+  'doctor',
+  {
+    title: 'Doctor',
+    description: 'Diagnose README, docs, commands, tests, CI, package and motion readiness. Returns checks and fixes.',
+    inputSchema: { root: z.string().optional(), checkLinks: z.boolean().optional() },
+  },
+  async ({ root, checkLinks }) => {
+    try {
+      return text(await doctorProject(rootOf(root), { checkLinks }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'generate_changelog',
+  {
+    title: 'Generate changelog',
+    description: 'Generate release notes from conventional commits. Optionally write CHANGELOG.md.',
+    inputSchema: { root: z.string().optional(), since: z.string().optional(), write: z.boolean().optional() },
+  },
+  async ({ root, since, write }) => {
+    try {
+      return text(generateChangelog(rootOf(root), { since, write }));
     } catch (error) {
       return fail(error);
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Docsmith",
-  "description": "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
+  "name": "Awesome README",
+  "description": "Awesome READMEs your coding agent can trust. Beautiful, verifiable READMEs, docs and motion demos.",
   "navigation": [
     {
       "group": "Documentation",
@@ -13,7 +13,9 @@
         "docs/configuration",
         "docs/providers",
         "docs/api",
-        "docs/contributing"
+        "docs/contributing",
+        "docs/doctor",
+        "docs/changelog"
       ]
     }
   ]

@@ -17,6 +17,7 @@ export interface StoryboardOptions {
   meta?: string;
   caption?: string;
   theme?: ThemeName | string;
+  template?: string;
   score?: number;
   verify?: { pass: number; fail: number; warn: number; skip: number };
   testCount?: number;
@@ -27,6 +28,21 @@ export interface StoryboardOptions {
   height?: number;
   repoUrl?: string | null;
   palette?: Partial<MotionPalette>;
+}
+
+export interface MotionTemplate {
+  id: string;
+  label: string;
+  description: string;
+}
+
+export const MOTION_TEMPLATES: MotionTemplate[] = [
+  { id: 'auto', label: 'Auto', description: 'Title, terminal, stats, cards and score from repository facts.' },
+  { id: 'launch', label: 'Launch', description: 'Title, terminal, a quick-start code scene, stats and score.' },
+];
+
+export function listMotionTemplates(): MotionTemplate[] {
+  return MOTION_TEMPLATES;
 }
 
 function grade(score: number): string {
@@ -152,6 +168,34 @@ export function autoStoryboard(profile: RepoProfile, options: StoryboardOptions 
     duration: options.duration ?? scenes.reduce((sum, scene) => sum + (scene.duration ?? 0), 0),
     palette: paletteFor(options.theme, options.palette),
     scenes,
-    caption: options.caption ?? 'Generated with docsmith motion — a storyboard from repository facts.',
+    caption: options.caption ?? 'Generated with Awesome README motion — a storyboard from repository facts.',
   };
+}
+
+export function templateStoryboard(
+  template: string | undefined,
+  profile: RepoProfile,
+  options: StoryboardOptions = {},
+): MotionDemoSpec {
+  const base = autoStoryboard(profile, options);
+  if (!template || template === 'auto' || template === 'default') return base;
+  if (template === 'launch') {
+    const example = profile.examples[0];
+    const command = profile.scripts.find((script) => /start|dev|serve/i.test(script.name))?.command ?? profile.scripts[0]?.command;
+    const lines = (example?.code ?? command ?? 'npm install')
+      .split('\n')
+      .map((line) => line.trimEnd())
+      .filter(Boolean)
+      .slice(0, 8);
+    const scenes = base.scenes.filter((scene) => scene.kind !== 'cards');
+    scenes.splice(2, 0, {
+      kind: 'code',
+      title: 'Quick start',
+      language: example?.lang ?? 'bash',
+      lines,
+      duration: 2.2,
+    });
+    return { ...base, scenes, caption: 'Launch storyboard — generated with Awesome README motion.' };
+  }
+  return base;
 }

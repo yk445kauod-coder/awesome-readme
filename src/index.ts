@@ -22,4 +22,6 @@ export * from './assets/build.js';
 export * from './assets/providers.js';
 export * from './assets/external.js';
 export * from './motion/index.js';
+export * from './core/doctor.js';
+export * from './core/changelog.js';
 export * from './docs/scaffold.js';

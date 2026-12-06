@@ -10,15 +10,17 @@ import { buildReadme, initProject, previewProject, readPlan, scoreProject, stale
 import { scanRepo } from './core/profile.js';
 import { readManifest } from './assets/manifest.js';
 import { generateAsset, listProviders } from './assets/providers.js';
-import { makeMotionDemo, planMotionDemo, type MotionFormat } from './motion/index.js';
+import { detachMotionDemo, listMotionTemplates, makeMotionDemo, planMotionDemo, validateMotionDemo, type MotionFormat } from './motion/index.js';
+import { doctorProject } from './core/doctor.js';
+import { generateChangelog } from './core/changelog.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
 import type { AssetKind, DocsmithConfig, ThemeName } from './core/types.js';
 
 const program = new Command();
 
 program
-  .name('docsmith')
-  .description('Beautiful, verifiable READMEs and docs for your repository. Built for coding agents.')
+  .name('awesome-readme')
+  .description('Awesome READMEs your coding agent can trust. Built for coding agents.')
   .version(version)
   .option('--root <dir>', 'repository root', process.cwd())
   .option('--allow-network', 'allow approved external asset providers')
@@ -302,13 +304,16 @@ assetsCommand
     if (result.asset) console.log(`${pc.green('✔')} ${result.asset.id} → ${result.asset.path}`);
   });
 
-program
+const motionCommand = program
   .command('motion')
   .description('Design and render an animated project demo, then optionally attach it to the README')
   .option('--spec <file>', 'storyboard JSON file')
   .option('--auto', 'build the storyboard from repository facts (default)')
   .option('--format <formats>', 'svg,gif,html', 'svg,gif,html')
   .option('--attach', 'insert the demo into .docsmith/readme.json and re-render README.md')
+  .option('--template <template>', 'storyboard template: auto | launch', 'auto')
+  .option('--poster', 'render a PNG poster from the score scene')
+  .option('--open', 'open the HTML player when done')
   .option('--title <title>', 'demo title')
   .option('--theme <theme>', 'palette theme')
   .option('--fps <n>', 'GIF frames per second', '12')
@@ -327,6 +332,9 @@ program
     auto?: boolean;
     format: string;
     attach?: boolean;
+    template?: string;
+    poster?: boolean;
+    open?: boolean;
     title?: string;
     theme?: string;
     fps: string;
@@ -355,12 +363,14 @@ program
     const formats = options.format
       .split(',')
       .map((value) => value.trim())
-      .filter((value): value is MotionFormat => value === 'svg' || value === 'gif' || value === 'html');
+      .filter((value): value is MotionFormat => value === 'svg' || value === 'gif' || value === 'html' || value === 'poster');
     const common = {
       spec,
       auto: options.auto,
       formats,
       attach: Boolean(options.attach),
+      template: options.template,
+      poster: Boolean(options.poster),
       title: options.title,
       theme: options.theme as ThemeName | undefined,
       fps: Number(options.fps),
@@ -394,8 +404,130 @@ program
     console.log(`${pc.green('✔')} Motion demo: ${pc.cyan(path.relative(process.cwd(), target))}${result.cached ? pc.dim(' (cached)') : ''}`);
     console.log(`  ${pc.dim('spec:')} ${path.relative(process.cwd(), result.specPath)}   ${pc.dim('player:')} ${path.relative(process.cwd(), result.htmlPath)}`);
     console.log(`  ${pc.dim('formats:')} ${result.formats.join(', ')}${result.gifFrames ? pc.dim(` · ${result.gifFrames} GIF frames`) : ''}`);
+    if (result.posterPath) console.log(`  ${pc.dim('poster:')} ${path.relative(process.cwd(), result.posterPath)}`);
     if (result.warning) console.log(`${pc.yellow('Note:')} ${result.warning}`);
     if (result.readme) console.log(`${pc.green('✔')} Attached to ${pc.cyan(path.relative(process.cwd(), result.readme))}`);
+    if (options.open) openFile(result.htmlPath);
+  });
+
+motionCommand
+  .command('templates')
+  .description('List storyboard templates')
+  .action((_options: unknown, cmd: Command) => {
+    const templates = listMotionTemplates();
+    if (globals(cmd).json) {
+      printJson(templates);
+      return;
+    }
+    for (const template of templates) console.log(`${pc.cyan(template.id.padEnd(8))} ${template.label} — ${template.description}`);
+  });
+
+motionCommand
+  .command('validate')
+  .description('Validate a storyboard JSON file')
+  .option('--spec <file>', 'storyboard JSON file')
+  .action((options: { spec?: string }, cmd: Command) => {
+    if (!options.spec) throw new Error('Pass --spec <file>.');
+    const root = resolveRoot(undefined, cmd);
+    const raw = readText(path.resolve(root, options.spec));
+    if (raw === null) throw new Error(`Spec not found: ${options.spec}`);
+    let input: unknown;
+    try {
+      input = JSON.parse(raw);
+    } catch {
+      throw new Error(`Spec is not valid JSON: ${options.spec}`);
+    }
+    const result = validateMotionDemo(input);
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    if (result.ok) {
+      console.log(`${pc.green('✔')} Storyboard is valid${result.spec ? ` · ${result.spec.scenes.length} scenes · ${result.spec.duration.toFixed(1)}s` : ''}`);
+    } else {
+      console.log(`${pc.red('✖')} Storyboard is invalid`);
+      for (const error of result.errors) console.log(`  ${error}`);
+      process.exitCode = 1;
+    }
+  });
+
+motionCommand
+  .command('detach')
+  .description('Remove the motion demo section from the README')
+  .action((_options: unknown, cmd: Command) => {
+    const result = detachMotionDemo(resolveRoot(undefined, cmd));
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    console.log(result.removed ? `${pc.green('✔')} Removed the motion demo section` : `${pc.yellow('Note:')} No motion demo section found`);
+  });
+
+motionCommand
+  .command('poster')
+  .description('Render a PNG poster from a storyboard')
+  .option('--spec <file>', 'storyboard JSON file')
+  .option('--template <template>', 'storyboard template: auto | launch', 'auto')
+  .option('--time <seconds>', 'timeline position for the poster')
+  .action(async (options: { spec?: string; template?: string; time?: string }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    let spec: unknown;
+    if (options.spec) {
+      const raw = readText(path.resolve(root, options.spec));
+      if (raw === null) throw new Error(`Spec not found: ${options.spec}`);
+      spec = JSON.parse(raw);
+    }
+    const result = await makeMotionDemo(root, {
+      spec,
+      template: options.template,
+      formats: ['html', 'poster'],
+      posterTime: options.time !== undefined ? Number(options.time) : undefined,
+      force: true,
+    });
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    console.log(result.posterPath ? `${pc.green('✔')} Poster: ${pc.cyan(path.relative(process.cwd(), result.posterPath))}` : `${pc.yellow('Note:')} Chromium is not available`);
+  });
+
+program
+  .command('doctor')
+  .description('Diagnose README, docs, commands, tests, CI, package and motion readiness')
+  .option('--check-links', 'also check external links')
+  .action(async (options: { checkLinks?: boolean }, cmd: Command) => {
+    const result = await doctorProject(resolveRoot(undefined, cmd), { checkLinks: Boolean(options.checkLinks) });
+    if (globals(cmd).json) {
+      printJson(result);
+    } else {
+      for (const check of result.checks) {
+        const mark = check.status === 'pass' ? pc.green('✔') : check.status === 'warn' ? pc.yellow('!') : pc.red('✖');
+        console.log(`${mark} ${check.label.padEnd(20)} ${pc.dim(check.detail)}`);
+      }
+      if (result.fixes.length > 0) {
+        console.log(`\n${pc.bold('Fixes')}`);
+        for (const fix of result.fixes) console.log(`  - ${fix}`);
+      }
+    }
+    if (!result.ok) process.exitCode = 1;
+  });
+
+program
+  .command('changelog')
+  .description('Generate release notes from conventional commits')
+  .option('--since <ref>', 'git range start', 'HEAD~30')
+  .option('--write', 'write CHANGELOG.md')
+  .action((options: { since?: string; write?: boolean }, cmd: Command) => {
+    const result = generateChangelog(resolveRoot(undefined, cmd), {
+      since: options.since,
+      write: Boolean(options.write),
+    });
+    if (globals(cmd).json) {
+      printJson(result);
+    } else {
+      process.stdout.write(result.markdown + '\n');
+      if (result.path) console.log(`${pc.green('✔')} Wrote ${path.relative(process.cwd(), result.path)}`);
+    }
   });
 
 program

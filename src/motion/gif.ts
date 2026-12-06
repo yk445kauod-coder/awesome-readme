@@ -57,6 +57,40 @@ export function findChromium(): string | null {
   return null;
 }
 
+export async function captureMotionPoster(
+  htmlPath: string,
+  spec: NormalizedMotionSpec,
+  options: { time?: number; width?: number; height?: number; chromium?: string | null } = {},
+): Promise<Buffer | null> {
+  const chromium = options.chromium ?? findChromium();
+  if (!chromium) return null;
+  const width = Math.round(options.width ?? spec.width);
+  const height = Math.round(options.height ?? spec.height);
+  const last = spec.scenes[spec.scenes.length - 1];
+  const time = Math.max(0, options.time ?? (last ? last.start + last.duration * 0.62 : spec.duration * 0.62));
+  const dir = await mkdtemp(path.join(tmpdir(), 'docsmith-poster-'));
+  const file = path.join(dir, 'poster.png');
+  try {
+    await run(
+      chromium,
+      [
+        '--headless',
+        '--no-sandbox',
+        '--disable-gpu',
+        '--hide-scrollbars',
+        '--force-device-scale-factor=1',
+        `--window-size=${width},${height}`,
+        `--screenshot=${file}`,
+        `file://${htmlPath}?t=${time.toFixed(3)}`,
+      ],
+      { timeout: 30_000 },
+    );
+    return await readFile(file);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 export async function captureMotionGif(
   htmlPath: string,
   spec: NormalizedMotionSpec,

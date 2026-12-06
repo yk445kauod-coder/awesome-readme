@@ -120,11 +120,38 @@ function scoreScene(scene: Extract<MotionScene, { kind: 'score' }>, spec: Normal
   `;
 }
 
+function codeScene(scene: Extract<MotionScene, { kind: 'code' }>, spec: NormalizedMotionSpec): string {
+  const p = spec.palette;
+  const lines = scene.lines.slice(0, 10);
+  const width = 840;
+  const height = 96 + lines.length * 28;
+  const x = (spec.width - width) / 2;
+  const y = (spec.height - height) / 2 + 18;
+  const rows = lines
+    .map(
+      (line, index) =>
+        `<text x="${x + 28}" y="${y + 76 + index * 28}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="${p.ink}"><tspan fill="${p.muted}">${String(index + 1).padStart(2, '0')}  </tspan>${escapeXml(truncate(line, 82))}</text>`,
+    )
+    .join('');
+  return `
+    ${scene.title ? `<text x="${spec.width / 2}" y="${y - 26}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="2" fill="${p.muted}">${escapeXml(scene.title.toUpperCase())}</text>` : ''}
+    <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="18" fill="#020617" stroke="${p.line}"/>
+    <rect x="${x}" y="${y}" width="${width}" height="40" rx="18" fill="${p.panel}"/>
+    <rect x="${x}" y="${y + 22}" width="${width}" height="18" fill="${p.panel}"/>
+    <circle cx="${x + 26}" cy="${y + 20}" r="5" fill="#fb7185"/>
+    <circle cx="${x + 44}" cy="${y + 20}" r="5" fill="#fbbf24"/>
+    <circle cx="${x + 62}" cy="${y + 20}" r="5" fill="${p.accent}"/>
+    <text x="${x + 84}" y="${y + 25}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="${p.muted}">${escapeXml((scene.language ?? 'code').toUpperCase())} · ${escapeXml(spec.title.toLowerCase().replace(/\s+/g, '-'))}</text>
+    ${rows}
+  `;
+}
+
 function sceneContent(scene: MotionScene, spec: NormalizedMotionSpec): string {
   if (scene.kind === 'title') return titleScene(scene, spec);
   if (scene.kind === 'terminal') return terminalScene(scene, spec);
   if (scene.kind === 'stats') return statsScene(scene, spec);
   if (scene.kind === 'cards') return cardsScene(scene, spec);
+  if (scene.kind === 'code') return codeScene(scene, spec);
   return scoreScene(scene, spec);
 }
 

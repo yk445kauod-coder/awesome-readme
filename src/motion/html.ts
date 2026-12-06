@@ -106,6 +106,10 @@ function sceneHtml(item, t) {
   if (scene.kind === 'cards') {
     return wrap((scene.title ? '<div class="meta" style="margin-bottom:20px">' + esc(scene.title.toUpperCase()) + '</div>' : '') + '<div class="cards">' + scene.cards.map((card) => '<div class="card"><i></i><h3>' + esc(card.title) + '</h3><p>' + esc(card.body) + '</p></div>').join('') + '</div>');
   }
+  if (scene.kind === 'code') {
+    const rows = scene.lines.map((line, index) => '<div><span class="muted">' + String(index + 1).padStart(2, '0') + '  </span>' + esc(line) + '</div>').join('');
+    return wrap((scene.title ? '<div class="meta" style="margin-bottom:14px">' + esc(scene.title.toUpperCase()) + '</div>' : '') + '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + esc((scene.language ?? 'code').toUpperCase()) + ' · ' + esc(spec.title.toLowerCase().replace(/\\s+/g, '-')) + '</span></div><div class="term-body">' + rows + '</div></div>');
+  }
   const value = Math.round(scene.value * Math.min(1, p / 0.6));
   const grade = scene.grade ?? (value >= 90 ? 'A' : value >= 80 ? 'B' : value >= 70 ? 'C' : value >= 60 ? 'D' : 'F');
   return wrap((scene.title ? '<div class="meta" style="margin-bottom:14px">' + esc(scene.title.toUpperCase()) + '</div>' : '') + '<div class="score">' + value + '<small>/100</small></div><div class="grade">grade ' + esc(grade) + '</div><div class="score-bar"><i style="width:' + value + '%"></i></div>' + (scene.notes ? '<div class="notes">' + scene.notes.map(esc).join(' · ') + '</div>' : ''));
