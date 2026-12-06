@@ -70,17 +70,16 @@ claude mcp add docsmith -- node "$PWD/dist/mcp.js"
 
 ## What gets verified
 
-- Commands in fenced blocks: they must exist or be reported as skipped.
+- Commands in fenced blocks: they must be known package scripts, bins or tools; commands that cannot be checked locally are reported as skipped.
 - Paths and images: local references must resolve.
 - Package version and license.
 - Zero-dependency claims.
-- Environment variables: names in the README must appear in the source.
-- Commands that need network, a global install or an interactive shell are reported as skipped, not failed.
+- Environment variables used in the source must appear in the README.
 - The score is Docsmith's local rubric, not an external audit.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required, `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (`OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY`, `STABILITY_API_KEY`), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
 
 ## Docs
 

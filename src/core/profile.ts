@@ -164,6 +164,7 @@ function collectEnvVars(root: string, files: string[], docs: string[]): EnvVarIn
     /import\.meta\.env\.([A-Z_][A-Z0-9_]*)/g,
     /os\.environ\.get\(['"]([A-Z_][A-Z0-9_]*)['"]\)/g,
     /os\.getenv\(['"]([A-Z_][A-Z0-9_]*)['"]\)/g,
+    /requiresKey:\s*['"]([A-Z_][A-Z0-9_]*)['"]/g,
   ];
   const found = new Map<string, Set<string>>();
   const sourceFiles = files
