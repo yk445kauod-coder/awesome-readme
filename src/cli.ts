@@ -1,0 +1,336 @@
+#!/usr/bin/env node
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { Command } from 'commander';
+import pc from 'picocolors';
+import { version } from './index.js';
+import { loadConfig } from './core/config.js';
+import { buildReadme, initProject, previewProject, readPlan, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
+import { scanRepo } from './core/profile.js';
+import { readManifest } from './assets/manifest.js';
+import { generateAsset, listProviders } from './assets/providers.js';
+import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
+import type { AssetKind, DocsmithConfig } from './core/types.js';
+
+const program = new Command();
+
+program
+  .name('docsmith')
+  .description('Beautiful, verifiable READMEs and docs for your repository. Built for coding agents.')
+  .version(version)
+  .option('--root <dir>', 'repository root', process.cwd())
+  .option('--allow-network', 'allow approved external asset providers')
+  .option('--max-cost <usd>', 'maximum spend for external providers', '0')
+  .option('--json', 'print machine-readable JSON');
+
+function globals(cmd: Command): Record<string, unknown> {
+  return cmd.optsWithGlobals() as Record<string, unknown>;
+}
+
+function resolveRoot(dir: string | undefined, cmd: Command): string {
+  const options = globals(cmd);
+  return path.resolve(dir ?? String(options.root ?? process.cwd()));
+}
+
+function configFor(root: string, cmd: Command): DocsmithConfig {
+  const options = globals(cmd);
+  const config = loadConfig(root);
+  if (options.allowNetwork) config.allowNetwork = true;
+  const maxCost = Number(options.maxCost ?? 0);
+  if (Number.isFinite(maxCost)) config.maxCostUsd = Math.max(0, maxCost);
+  return config;
+}
+
+function printJson(value: unknown): void {
+  process.stdout.write(JSON.stringify(value, null, 2) + '\n');
+}
+
+function openFile(file: string): void {
+  const command = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open';
+  const args = process.platform === 'win32' ? ['/c', 'start', '', file] : [file];
+  execFile(command, args, () => undefined);
+}
+
+function collect(value: string, previous: string[]): string[] {
+  return previous.concat([value]);
+}
+
+program
+  .command('init [dir]')
+  .description('Scan the repository, plan, render and preview a README')
+  .option('--theme <theme>', 'minimal | bold | terminal | editorial | playful')
+  .option('--audience <audience>', 'who the README is for')
+  .option('--tagline <tagline>', 'override the tagline')
+  .option('--force', 'replace an existing .docsmith/readme.json')
+  .action((dir: string | undefined, options: { theme?: string; audience?: string; tagline?: string; force?: boolean }, cmd: Command) => {
+    const root = resolveRoot(dir, cmd);
+    const config = configFor(root, cmd);
+    const result = initProject(root, {
+      config,
+      theme: options.theme as DocsmithConfig['theme'] | undefined,
+      audience: options.audience,
+      tagline: options.tagline,
+      existingPlan: options.force ? null : readPlan(root),
+    });
+
+    if (globals(cmd).json) {
+      printJson({
+        root: result.root,
+        readme: result.readmePath,
+        name: result.plan.name,
+        theme: result.plan.theme,
+        sections: result.plan.sections.map((section) => section.id),
+        assets: Object.keys(result.assets.badges ?? {}),
+      });
+      return;
+    }
+
+    console.log(`${pc.green('✔')} README written to ${pc.cyan(path.relative(process.cwd(), result.readmePath) || 'README.md')}`);
+    console.log(
+      `  ${pc.bold(result.plan.name)} · ${result.plan.theme} theme · ${result.plan.sections.length} sections · ${Object.keys(result.assets.badges ?? {}).length} local badges`,
+    );
+    console.log(`  ${pc.dim('preview:')} docsmith preview   ${pc.dim('check:')} docsmith verify`);
+  });
+
+program
+  .command('render')
+  .description('Re-render the README from .docsmith/readme.json')
+  .option('--theme <theme>', 'override the theme')
+  .action((options: { theme?: string }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = buildReadme(root, {
+      config: configFor(root, cmd),
+      theme: options.theme as DocsmithConfig['theme'] | undefined,
+      write: true,
+    });
+
+    if (globals(cmd).json) {
+      printJson({ readme: result.readmePath, theme: result.plan.theme, sections: result.plan.sections.length });
+      return;
+    }
+    console.log(`${pc.green('✔')} Re-rendered ${pc.cyan(path.relative(process.cwd(), result.readmePath) || 'README.md')}`);
+  });
+
+program
+  .command('preview')
+  .description('Write .docsmith/preview.html and print its path')
+  .option('--open', 'open the preview in the default browser')
+  .action((options: { open?: boolean }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = previewProject(root);
+    if (globals(cmd).json) {
+      printJson(result);
+    } else {
+      console.log(`${pc.green('✔')} Preview: ${pc.cyan(path.relative(process.cwd(), result.file))}`);
+    }
+    if (options.open) openFile(result.file);
+  });
+
+program
+  .command('verify')
+  .description('Check every command, path, badge and claim in the docs')
+  .option('--ci', 'exit with code 1 when a check fails')
+  .option('--network', 'check remote links (requires network)')
+  .option('--quiet', 'show only warnings and failures')
+  .action(async (options: { ci?: boolean; network?: boolean; quiet?: boolean }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = await verifyProject(root, {
+      config: configFor(root, cmd),
+      network: Boolean(options.network || globals(cmd).allowNetwork),
+    });
+
+    if (globals(cmd).json) {
+      printJson(result);
+    } else {
+      for (const check of result.checks) {
+        if (options.quiet && check.status === 'pass') continue;
+        const tag =
+          check.status === 'pass'
+            ? pc.green('PASS')
+            : check.status === 'fail'
+              ? pc.red('FAIL')
+              : check.status === 'warn'
+                ? pc.yellow('WARN')
+                : pc.dim('SKIP');
+        const location = check.file ? pc.dim(` ${check.file}${check.line ? ':' + check.line : ''}`) : '';
+        console.log(`${tag} ${check.message}${check.detail ? pc.dim(` — ${check.detail}`) : ''}${location}`);
+      }
+      const summary = result.summary;
+      console.log('');
+      console.log(
+        `${pc.green(`pass ${summary.pass}`)} · ${pc.red(`fail ${summary.fail}`)} · ${pc.yellow(`warn ${summary.warn}`)} · ${pc.dim(`skip ${summary.skip}`)}`,
+      );
+    }
+
+    if (options.ci && !result.ok) process.exitCode = 1;
+  });
+
+program
+  .command('score')
+  .description('Score the current README and list concrete fixes')
+  .action((_options, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = scoreProject(root);
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    console.log(`${pc.bold(String(result.score))}${pc.dim('/100')}  ${pc.bold(`grade ${result.grade}`)}`);
+    for (const check of result.checks) {
+      const mark = check.pass ? pc.green('✔') : pc.red('✘');
+      console.log(`${mark} ${check.label} ${pc.dim(`(${check.points}/${check.max})`)}`);
+      if (check.fix) console.log(`  ${pc.dim(check.fix)}`);
+    }
+  });
+
+program
+  .command('providers')
+  .description('List local and external asset providers')
+  .action((_options, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const providers = listProviders(configFor(root, cmd));
+    if (globals(cmd).json) {
+      printJson(providers);
+      return;
+    }
+    const rows = providers.map((provider) => ({
+      id: provider.id,
+      configured: provider.configured ? 'yes' : 'no',
+      pricing: provider.pricing,
+      privacy: provider.privacy,
+      key: provider.requiresKey ?? '-',
+    }));
+    const widths = {
+      id: Math.max(4, ...rows.map((row) => row.id.length)),
+      configured: 10,
+      pricing: 7,
+      privacy: 14,
+    };
+    for (const row of rows) {
+      const configured = row.configured === 'yes' ? pc.green('yes') : pc.yellow('no ');
+      console.log(
+        `${row.id.padEnd(widths.id)}  ${configured.padEnd(widths.configured)}  ${row.pricing.padEnd(widths.pricing)}  ${row.privacy.padEnd(widths.privacy)}  ${pc.dim(row.key)}`,
+      );
+    }
+    console.log('');
+    console.log(pc.dim('External providers need --allow-network, a key, and --max-cost above their estimate.'));
+  });
+
+const assetsCommand = program.command('assets').description('Inspect or generate visual assets');
+
+assetsCommand
+  .command('list')
+  .description('List assets in .docsmith/assets.json')
+  .action((_options, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const manifest = readManifest(root);
+    if (globals(cmd).json) {
+      printJson(manifest);
+      return;
+    }
+    if (manifest.length === 0) {
+      console.log(pc.dim('No assets yet. Run docsmith init.'));
+      return;
+    }
+    for (const asset of manifest) {
+      console.log(`${pc.bold(asset.id)} ${pc.dim(asset.kind)} ${asset.provider} ${pc.dim(`$${asset.costUsd.toFixed(2)}`)} ${asset.path}`);
+    }
+  });
+
+assetsCommand
+  .command('generate <kind>')
+  .description('Generate one asset: hero, social, badge, illustration, code, chart, diagram, screenshot, icon')
+  .option('--provider <provider>', 'provider id (see docsmith providers)')
+  .option('--prompt <prompt>', 'prompt or description')
+  .option('--url <url>', 'target URL for screenshots')
+  .option('--source <source>', 'diagram, chart or code source')
+  .option('--style <style>', 'theme or style')
+  .option('--meta <key=value>', 'metadata pair (repeatable)', collect, [])
+  .option('--confirm', 'confirm the external provider consent card')
+  .action(async (kind: string, options: { provider?: string; prompt?: string; url?: string; source?: string; style?: string; meta: string[]; confirm?: boolean }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const meta: Record<string, string> = {};
+    for (const pair of options.meta) {
+      const index = pair.indexOf('=');
+      if (index > 0) meta[pair.slice(0, index)] = pair.slice(index + 1);
+    }
+    const result = await generateAsset(
+      root,
+      {
+        kind: kind as AssetKind,
+        provider: options.provider,
+        prompt: options.prompt,
+        url: options.url,
+        source: options.source,
+        style: options.style,
+        confirm: options.confirm,
+        meta,
+      },
+      configFor(root, cmd),
+    );
+
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    if (result.requiresConsent && result.consent) {
+      console.log(pc.yellow('Consent required'));
+      console.log(`  provider: ${result.consent.provider}`);
+      console.log(`  sends: ${result.consent.sends}`);
+      console.log(`  destination: ${result.consent.destination}`);
+      console.log(`  estimated cost: $${result.consent.estimatedUsd.toFixed(2)}`);
+      console.log(`  license: ${result.consent.license}`);
+      console.log(`  ${pc.dim(result.consent.note)}`);
+      console.log(`  ${pc.dim('re-run with --confirm to proceed')}`);
+      return;
+    }
+    if (result.requiresNetwork) {
+      console.log(pc.yellow('Network disabled.'), result.error);
+      return;
+    }
+    if (result.error) console.log(pc.red('Error:'), result.error);
+    if (result.fallbackFrom) console.log(pc.yellow('Fallback:'), `used local asset instead of ${result.fallbackFrom}`);
+    if (result.asset) console.log(`${pc.green('✔')} ${result.asset.id} → ${result.asset.path}`);
+  });
+
+program
+  .command('docs')
+  .description('Scaffold a docs folder (index, quickstart, configuration, api, contributing)')
+  .option('--framework <framework>', 'plain | mintlify | starlight | fumadocs', 'plain')
+  .option('--force', 'overwrite existing files')
+  .action((options: { framework?: string; force?: boolean }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = scaffoldDocs(root, scanRepo(root), {
+      framework: (options.framework ?? 'plain') as DocsFramework,
+      force: options.force,
+    });
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    console.log(`${pc.green('✔')} docs written: ${result.files.length}${result.skipped.length ? pc.dim(` · skipped ${result.skipped.length}`) : ''}`);
+    for (const file of result.files) console.log(`  ${file}`);
+  });
+
+program
+  .command('stale')
+  .description('List docs affected by a git diff')
+  .option('--since <ref>', 'git reference to compare against', 'HEAD~1')
+  .action((options: { since?: string }, cmd: Command) => {
+    const root = resolveRoot(undefined, cmd);
+    const result = staleDocs(root, options.since ?? 'HEAD~1');
+    if (globals(cmd).json) {
+      printJson(result);
+      return;
+    }
+    if (result.docs.length === 0) {
+      console.log(pc.dim('No documentation files changed.'));
+      return;
+    }
+    for (const file of result.docs) console.log(`${pc.yellow('•')} ${file}`);
+  });
+
+await program.parseAsync(process.argv).catch((error: unknown) => {
+  console.error(pc.red('Error:'), error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

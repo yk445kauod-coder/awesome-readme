@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="docsmith-title docsmith-desc"><title id="docsmith-title">Docsmith Demo</title><desc id="docsmith-desc">A tiny sample repository used by the Docsmith demo.</desc>
+<rect width="1200" height="320" fill="#fbf7ef"/>
+<text x="72" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="3" fill="#b45309">PROJECT NOTE</text>
+<text x="1128" y="76" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#6b6257">VOL. 1.0.0</text>
+<text x="1060" y="300" text-anchor="end" font-family="Iowan Old Style, Palatino, &quot;Palatino Linotype&quot;, Georgia, serif" font-size="290" font-weight="700" fill="#b45309" opacity="0.08">D</text>
+<text x="70" y="193" font-family="Iowan Old Style, Palatino, &quot;Palatino Linotype&quot;, Georgia, serif" font-size="70" font-weight="600" letter-spacing="-1.5" fill="#1a1a1a">Docsmith Demo</text>
+<rect x="72" y="196" width="1056" height="1" fill="#d8cdbb"/>
+<text x="72" y="238" font-family="Iowan Old Style, Palatino, &quot;Palatino Linotype&quot;, Georgia, serif" font-size="21" font-style="italic" fill="#6b6257">A tiny sample repository used by the Docsmith demo.</text>
+
+<rect x="72" y="40" width="1056" height="2" fill="#1a1a1a"/>
+<rect x="72" y="276" width="1056" height="1" fill="#d8cdbb"/>
+</svg>

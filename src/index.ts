@@ -1,0 +1,24 @@
+export const version = '0.1.0';
+
+export * from './core/types.js';
+export * from './core/fs.js';
+export * from './core/git.js';
+export * from './core/config.js';
+export * from './core/commands.js';
+export * from './core/profile.js';
+export * from './core/plan.js';
+export * from './core/render.js';
+export * from './core/verify.js';
+export * from './core/score.js';
+export * from './core/preview.js';
+export * from './core/pipeline.js';
+export * from './themes/index.js';
+export * from './assets/hero.js';
+export * from './assets/social.js';
+export * from './assets/badge.js';
+export * from './assets/local.js';
+export * from './assets/manifest.js';
+export * from './assets/build.js';
+export * from './assets/providers.js';
+export * from './assets/external.js';
+export * from './docs/scaffold.js';

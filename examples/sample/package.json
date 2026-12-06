@@ -1,0 +1,13 @@
+{
+  "name": "docsmith-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny sample repository used by the Docsmith demo.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}

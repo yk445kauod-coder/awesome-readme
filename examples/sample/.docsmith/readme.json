@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "Docsmith Demo",
+  "packageName": "docsmith-demo",
+  "tagline": "A tiny sample repository used by the Docsmith demo.",
+  "audience": "developers",
+  "theme": "editorial",
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "MIT license"
+    },
+    {
+      "id": "language",
+      "label": "language",
+      "value": "JavaScript",
+      "color": "#0ea5e9",
+      "mode": "local",
+      "alt": "Written in JavaScript"
+    },
+    {
+      "id": "deps",
+      "label": "deps",
+      "value": "0",
+      "color": "#111827",
+      "mode": "local",
+      "alt": "Zero runtime dependencies"
+    }
+  ],
+  "hero": {
+    "headline": "Docsmith Demo",
+    "tagline": "A tiny sample repository used by the Docsmith demo.",
+    "assetId": "hero"
+  },
+  "sections": [
+    {
+      "id": "why",
+      "kind": "prose",
+      "title": "Why Docsmith Demo",
+      "text": "A tiny sample repository used by the Docsmith demo."
+    },
+    {
+      "id": "features",
+      "kind": "table",
+      "title": "Features",
+      "columns": [
+        "Feature",
+        "Details"
+      ],
+      "rows": [
+        [
+          "Zero runtime dependencies",
+          "No production dependencies to audit or upgrade."
+        ],
+        [
+          "Tests included",
+          "1 test file (node:test)."
+        ],
+        [
+          "MIT licensed",
+          "Permissive license; use it in commercial and open-source projects."
+        ]
+      ]
+    },
+    {
+      "id": "install",
+      "kind": "code",
+      "title": "Install",
+      "lang": "bash",
+      "code": "npm install"
+    },
+    {
+      "id": "quickstart",
+      "kind": "code",
+      "title": "Quick start",
+      "lang": "js",
+      "code": "import { greet } from './src/index.js';\n\nconsole.log(greet('Docsmith'));",
+      "source": "README.md"
+    },
+    {
+      "id": "scripts",
+      "kind": "table",
+      "title": "Scripts",
+      "columns": [
+        "Script",
+        "Command"
+      ],
+      "rows": [
+        [
+          "`start`",
+          "`node src/index.js`"
+        ],
+        [
+          "`test`",
+          "`node --test`"
+        ]
+      ]
+    },
+    {
+      "id": "development",
+      "kind": "code",
+      "title": "Development",
+      "lang": "bash",
+      "code": "npm install\nnpm test"
+    },
+    {
+      "id": "contributing",
+      "kind": "prose",
+      "title": "Contributing",
+      "text": "Contributions are welcome. Open an issue before a large change, then run the development checks above."
+    },
+    {
+      "id": "license",
+      "kind": "prose",
+      "title": "License",
+      "text": "Released under the MIT license."
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "hero",
+      "style": "editorial",
+      "alt": "Docsmith Demo — A tiny sample repository used by the Docsmith demo."
+    },
+    {
+      "id": "social",
+      "kind": "social",
+      "alt": "Docsmith Demo social preview"
+    }
+  ]
+}

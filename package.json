@@ -1,0 +1,70 @@
+{
+  "name": "@egytronic/docsmith",
+  "version": "0.1.0",
+  "description": "A documentation workbench for coding agents. Beautiful, verifiable READMEs and docs.",
+  "type": "module",
+  "bin": {
+    "docsmith": "./dist/cli.js",
+    "docsmith-mcp": "./dist/mcp.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".docsmith/assets",
+    "docs/assets"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "demo": "npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify"
+  },
+  "keywords": [
+    "readme",
+    "documentation",
+    "docs",
+    "mcp",
+    "model-context-protocol",
+    "agent",
+    "cli",
+    "github"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yk445kauod-coder/docsmith"
+  },
+  "homepage": "https://github.com/yk445kauod-coder/docsmith#readme",
+  "bugs": {
+    "url": "https://github.com/yk445kauod-coder/docsmith/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "commander": "^14.0.0",
+    "marked": "^15.0.0",
+    "picocolors": "^1.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

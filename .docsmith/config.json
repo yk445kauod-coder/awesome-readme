@@ -1,0 +1,12 @@
+{
+  "theme": "terminal",
+  "audience": "developers",
+  "allowNetwork": false,
+  "maxCostUsd": 0,
+  "verify": {
+    "ignore": [],
+    "checkLinks": false
+  },
+  "providers": {},
+  "generatorFooter": true
+}

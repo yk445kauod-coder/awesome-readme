@@ -1,0 +1,11 @@
+node_modules
+dist
+.docsmith/cache
+.docsmith/consent.json
+.DS_Store
+*.log
+.docsmith/preview.html
+.openhands/
+**/.docsmith/preview.html
+**/.docsmith/cache/
+**/.docsmith/consent.json
