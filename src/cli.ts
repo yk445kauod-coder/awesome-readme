@@ -13,6 +13,9 @@ import { generateAsset, listProviders } from './assets/providers.js';
 import { detachMotionDemo, listMotionTemplates, makeMotionDemo, planMotionDemo, validateMotionDemo, type MotionFormat } from './motion/index.js';
 import { doctorProject } from './core/doctor.js';
 import { generateChangelog } from './core/changelog.js';
+import { generateLlms } from './core/llms.js';
+import { generateAgentContext } from './core/context.js';
+import { generateDocsWorkflow } from './core/ci.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
 import type { AssetKind, DocsmithConfig, ThemeName } from './core/types.js';
 
@@ -495,14 +498,18 @@ program
   .command('doctor')
   .description('Diagnose README, docs, commands, tests, CI, package and motion readiness')
   .option('--check-links', 'also check external links')
-  .action(async (options: { checkLinks?: boolean }, cmd: Command) => {
-    const result = await doctorProject(resolveRoot(undefined, cmd), { checkLinks: Boolean(options.checkLinks) });
+  .option('--fix', 'apply safe fixes: README, docs, changelog, llms, AGENTS.md, CI and motion')
+  .action(async (options: { checkLinks?: boolean; fix?: boolean }, cmd: Command) => {
+    const result = await doctorProject(resolveRoot(undefined, cmd), { checkLinks: Boolean(options.checkLinks), fix: Boolean(options.fix) });
     if (globals(cmd).json) {
       printJson(result);
     } else {
       for (const check of result.checks) {
         const mark = check.status === 'pass' ? pc.green('✔') : check.status === 'warn' ? pc.yellow('!') : pc.red('✖');
         console.log(`${mark} ${check.label.padEnd(20)} ${pc.dim(check.detail)}`);
+      }
+      if (result.written?.length) {
+        console.log(`\n${pc.green('✔')} Wrote ${result.written.join(', ')}`);
       }
       if (result.fixes.length > 0) {
         console.log(`\n${pc.bold('Fixes')}`);
@@ -528,6 +535,39 @@ program
       process.stdout.write(result.markdown + '\n');
       if (result.path) console.log(`${pc.green('✔')} Wrote ${path.relative(process.cwd(), result.path)}`);
     }
+  });
+
+program
+  .command('llms')
+  .description('Generate llms.txt and llms-full.txt for AI agents')
+  .option('--write', 'write llms.txt and llms-full.txt')
+  .action((options: { write?: boolean }, cmd: Command) => {
+    const result = generateLlms(resolveRoot(undefined, cmd), { write: Boolean(options.write) });
+    if (globals(cmd).json) printJson(result);
+    else if (result.indexPath) console.log(`${pc.green('✔')} Wrote ${path.relative(process.cwd(), result.indexPath)} and llms-full.txt`);
+    else process.stdout.write(result.index + '\n');
+  });
+
+program
+  .command('context')
+  .description('Generate AGENTS.md from repository facts')
+  .option('--write', 'write AGENTS.md')
+  .action((options: { write?: boolean }, cmd: Command) => {
+    const result = generateAgentContext(resolveRoot(undefined, cmd), { write: Boolean(options.write) });
+    if (globals(cmd).json) printJson(result);
+    else if (result.path) console.log(`${pc.green('✔')} Wrote ${path.relative(process.cwd(), result.path)}`);
+    else process.stdout.write(result.markdown + '\n');
+  });
+
+program
+  .command('ci')
+  .description('Generate a GitHub Actions docs workflow')
+  .option('--write', 'write .github/workflows/docs.yml')
+  .action((options: { write?: boolean }, cmd: Command) => {
+    const result = generateDocsWorkflow(resolveRoot(undefined, cmd), { write: Boolean(options.write) });
+    if (globals(cmd).json) printJson(result);
+    else if (result.path) console.log(`${pc.green('✔')} Wrote ${path.relative(process.cwd(), result.path)}`);
+    else process.stdout.write(result.yaml + '\n');
   });
 
 program

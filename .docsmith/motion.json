@@ -44,7 +44,7 @@
             "tone": "ok"
           },
           {
-            "text": "Awesome README · 14 docs · 53 tests",
+            "text": "Awesome README · 17 docs · 57 tests",
             "tone": "muted"
           },
           {
@@ -94,17 +94,17 @@
         "stats": [
           {
             "label": "tests",
-            "value": "53",
+            "value": "57",
             "tone": "info"
           },
           {
             "label": "workflows",
-            "value": "2",
+            "value": "3",
             "tone": "info"
           },
           {
             "label": "MCP tools",
-            "value": "22",
+            "value": "25",
             "tone": "info"
           },
           {
@@ -127,7 +127,7 @@
         "notes": [
           "Local SVG assets",
           "No network calls by default",
-          "22 MCP tools"
+          "25 MCP tools"
         ],
         "duration": 1.7
       },

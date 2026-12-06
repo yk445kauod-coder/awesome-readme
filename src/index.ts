@@ -24,4 +24,7 @@ export * from './assets/external.js';
 export * from './motion/index.js';
 export * from './core/doctor.js';
 export * from './core/changelog.js';
+export * from './core/llms.js';
+export * from './core/context.js';
+export * from './core/ci.js';
 export * from './docs/scaffold.js';

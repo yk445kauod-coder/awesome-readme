@@ -9,12 +9,12 @@
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
   <img src="https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
-  <img src="https://img.shields.io/badge/tests-53%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="53 tests passing">
+  <img src="https://img.shields.io/badge/tests-57%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="57 tests passing">
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
   <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
   <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
   <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
-  <img src="https://img.shields.io/badge/MCP-22%20tools-8b5cf6?style=for-the-badge" alt="22 MCP tools">
+  <img src="https://img.shields.io/badge/MCP-25%20tools-8b5cf6?style=for-the-badge" alt="25 MCP tools">
   <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
 </p>
 
@@ -56,6 +56,8 @@
 
 <p align="center"><sub>Poster from the launch storyboard.</sub></p>
 
+<p align="center"><a href="examples/preview/index.html"><strong>Open the motion gallery — four storyboards</strong></a></p>
+
 ## Design system
 
 ![Awesome README palette](docs/assets/palette.svg)
@@ -95,7 +97,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 - A social card and badges; a hero when no demo image is present. No network by default.
 - A 0–100 score with concrete fixes.
 - Docs for Mintlify, Starlight or Fumadocs.
-- 22 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- 25 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 
 ## Install
 
@@ -156,11 +158,14 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 - [Motion](docs/motion.md)
 - [Doctor](docs/doctor.md)
 - [Changelog](docs/changelog.md)
+- [llms.txt](docs/llms.md)
+- [Agent context](docs/context.md)
+- [Docs CI](docs/ci.md)
 
 ## MCP tools
 
 <details>
-<summary>All 22 tools</summary>
+<summary>All 25 tools</summary>
 
 | Tool | What it does |
 | --- | --- |
@@ -186,6 +191,9 @@ Awesome README is local-first. `init`, `verify` and `score` make no network call
 | `detach_motion_demo` | Remove the motion demo section. |
 | `doctor` | Diagnose README, docs, commands, tests, CI, package and motion. |
 | `generate_changelog` | Release notes from conventional commits. |
+| `generate_llms_txt` | Write llms.txt and llms-full.txt for agents. |
+| `generate_agent_context` | Write AGENTS.md from repository facts. |
+| `generate_docs_workflow` | Write a GitHub Actions docs workflow. |
 
 </details>
 

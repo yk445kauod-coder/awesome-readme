@@ -1,0 +1,10 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "description": "Ship previews in one command.",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo ok",
+    "build": "echo built"
+  }
+}

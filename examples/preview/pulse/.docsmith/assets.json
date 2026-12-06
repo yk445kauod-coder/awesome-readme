@@ -1,0 +1,30 @@
+[
+  {
+    "id": "motion-demo",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-demo.gif",
+    "alt": "Pulse motion demo",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "c914525f31ce6cb1e420220012c6cf9f027c9d7ac6952a8562f2917a2593aad2",
+    "createdAt": "2026-12-06T19:23:07.480Z",
+    "external": false
+  },
+  {
+    "id": "motion-poster",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-poster.png",
+    "alt": "Pulse motion poster",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "585422d6ae5fe3bbd7a5b48be058ce1ccbd011ccf7a4a94b9be449b92ca21557",
+    "createdAt": "2026-12-06T19:23:08.521Z",
+    "external": false
+  }
+]

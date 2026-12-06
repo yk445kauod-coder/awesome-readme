@@ -1,0 +1,10 @@
+{
+  "name": "pulse",
+  "version": "1.0.0",
+  "description": "Ask your product a question.",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo ok",
+    "build": "echo built"
+  }
+}

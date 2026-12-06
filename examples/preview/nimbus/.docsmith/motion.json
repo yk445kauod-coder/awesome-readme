@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "title": "Nimbus",
+  "tagline": "One API for every model.",
+  "meta": "v3.1.0 · MIT · acme/nimbus",
+  "caption": "Nimbus API storyboard — generated with Awesome README motion.",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#8b5cf6",
+    "accent2": "#22d3ee",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "scene": {
+        "kind": "title",
+        "title": "Nimbus",
+        "subtitle": "One API for every model.",
+        "meta": "v3.1.0 · MIT · acme/nimbus"
+      },
+      "start": 0,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "code",
+        "title": "One endpoint",
+        "language": "ts",
+        "lines": [
+          "const reply = await nimbus.chat({",
+          "model: \"auto\",",
+          "messages,",
+          "cache: true,",
+          "});"
+        ]
+      },
+      "start": 1.6,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "cards",
+        "title": "Built in",
+        "cards": [
+          {
+            "title": "Route",
+            "body": "Pick the cheapest model that passes your eval."
+          },
+          {
+            "title": "Cache",
+            "body": "Exact and semantic cache with TTL."
+          },
+          {
+            "title": "Observe",
+            "body": "Every call traced with cost and latency."
+          }
+        ]
+      },
+      "start": 3.2,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "stats",
+        "title": "In production",
+        "stats": [
+          {
+            "label": "models",
+            "value": "24"
+          },
+          {
+            "label": "p95",
+            "value": "640ms"
+          },
+          {
+            "label": "saved",
+            "value": "38%"
+          }
+        ]
+      },
+      "start": 4.800000000000001,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "score",
+        "title": "One API, fewer surprises",
+        "value": 91,
+        "grade": "A",
+        "notes": [
+          "24 models",
+          "38% saved"
+        ]
+      },
+      "start": 6.4,
+      "duration": 1.6
+    }
+  ]
+}

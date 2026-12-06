@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "Pulse",
+  "tagline": "Ask your product a question.",
+  "meta": "v1.8.0 \u00b7 MIT \u00b7 acme/pulse",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#22d3ee",
+    "accent2": "#a3e635",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "title": "Pulse",
+      "subtitle": "Ask your product a question.",
+      "meta": "v1.8.0 \u00b7 MIT \u00b7 acme/pulse"
+    },
+    {
+      "kind": "stats",
+      "title": "Live signal",
+      "stats": [
+        {
+          "label": "events",
+          "value": "2.4M",
+          "tone": "cyan"
+        },
+        {
+          "label": "p95",
+          "value": "180ms",
+          "tone": "accent"
+        },
+        {
+          "label": "sources",
+          "value": "12",
+          "tone": "cyan"
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": "How it works",
+      "cards": [
+        {
+          "title": "Ask",
+          "body": "Type a question in plain language."
+        },
+        {
+          "title": "Trace",
+          "body": "Every answer links to the query and the raw events."
+        },
+        {
+          "title": "Share",
+          "body": "Send a live board, not a screenshot."
+        }
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "One query",
+      "lines": [
+        {
+          "text": "$ pulse ask \"activation by plan\"",
+          "tone": "prompt"
+        },
+        {
+          "text": "\u2714 2.4M events \u00b7 180ms",
+          "tone": "ok"
+        },
+        {
+          "text": "Pro 42% \u00b7 Team 61% \u00b7 Enterprise 74%",
+          "tone": "info"
+        }
+      ]
+    },
+    {
+      "kind": "score",
+      "title": "Answers you can audit",
+      "value": 94,
+      "grade": "A",
+      "notes": [
+        "0 sampled answers",
+        "12 sources"
+      ]
+    }
+  ],
+  "caption": "Pulse analytics storyboard \u2014 generated with Awesome README motion."
+}

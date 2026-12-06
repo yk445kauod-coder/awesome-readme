@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "title": "Pulse",
+  "tagline": "Ask your product a question.",
+  "meta": "v1.8.0 · MIT · acme/pulse",
+  "caption": "Pulse analytics storyboard — generated with Awesome README motion.",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#22d3ee",
+    "accent2": "#a3e635",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "scene": {
+        "kind": "title",
+        "title": "Pulse",
+        "subtitle": "Ask your product a question.",
+        "meta": "v1.8.0 · MIT · acme/pulse"
+      },
+      "start": 0,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "stats",
+        "title": "Live signal",
+        "stats": [
+          {
+            "label": "events",
+            "value": "2.4M"
+          },
+          {
+            "label": "p95",
+            "value": "180ms"
+          },
+          {
+            "label": "sources",
+            "value": "12"
+          }
+        ]
+      },
+      "start": 1.6,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "cards",
+        "title": "How it works",
+        "cards": [
+          {
+            "title": "Ask",
+            "body": "Type a question in plain language."
+          },
+          {
+            "title": "Trace",
+            "body": "Every answer links to the query and the raw events."
+          },
+          {
+            "title": "Share",
+            "body": "Send a live board, not a screenshot."
+          }
+        ]
+      },
+      "start": 3.2,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "terminal",
+        "title": "One query",
+        "lines": [
+          {
+            "text": "$ pulse ask \"activation by plan\"",
+            "tone": "prompt"
+          },
+          {
+            "text": "✔ 2.4M events · 180ms",
+            "tone": "ok"
+          },
+          {
+            "text": "Pro 42% · Team 61% · Enterprise 74%",
+            "tone": "info"
+          }
+        ]
+      },
+      "start": 4.800000000000001,
+      "duration": 1.6
+    },
+    {
+      "scene": {
+        "kind": "score",
+        "title": "Answers you can audit",
+        "value": 94,
+        "grade": "A",
+        "notes": [
+          "0 sampled answers",
+          "12 sources"
+        ]
+      },
+      "start": 6.4,
+      "duration": 1.6
+    }
+  ]
+}

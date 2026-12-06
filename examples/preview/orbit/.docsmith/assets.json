@@ -1,0 +1,30 @@
+[
+  {
+    "id": "motion-demo",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-demo.gif",
+    "alt": "Orbit motion demo",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "c6e84ab62e9c1c3bc9459f97706b1429a57204faa360de6f1585aae9a6304c49",
+    "createdAt": "2026-12-06T19:22:34.061Z",
+    "external": false
+  },
+  {
+    "id": "motion-poster",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-poster.png",
+    "alt": "Orbit motion poster",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "b94efe26cf7419846517690fe8b4d1f3596e1cd084e1ab9a70136b95fdf8758f",
+    "createdAt": "2026-12-06T19:22:35.008Z",
+    "external": false
+  }
+]

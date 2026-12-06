@@ -1,0 +1,10 @@
+{
+  "name": "nimbus",
+  "version": "1.0.0",
+  "description": "One API for every model.",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo ok",
+    "build": "echo built"
+  }
+}

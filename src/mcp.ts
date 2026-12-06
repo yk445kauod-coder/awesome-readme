@@ -12,6 +12,9 @@ import { generateAsset, listProviders } from './assets/providers.js';
 import { attachMotionDemo, detachMotionDemo, listMotionTemplates, makeMotionDemo, planMotionDemo, validateMotionDemo } from './motion/index.js';
 import { doctorProject } from './core/doctor.js';
 import { generateChangelog } from './core/changelog.js';
+import { generateLlms } from './core/llms.js';
+import { generateAgentContext } from './core/context.js';
+import { generateDocsWorkflow } from './core/ci.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
 import type { AssetKind, ThemeName } from './core/types.js';
 
@@ -509,11 +512,11 @@ server.registerTool(
   {
     title: 'Doctor',
     description: 'Diagnose README, docs, commands, tests, CI, package and motion readiness. Returns checks and fixes.',
-    inputSchema: { root: z.string().optional(), checkLinks: z.boolean().optional() },
+    inputSchema: { root: z.string().optional(), checkLinks: z.boolean().optional(), fix: z.boolean().optional() },
   },
-  async ({ root, checkLinks }) => {
+  async ({ root, checkLinks, fix }) => {
     try {
-      return text(await doctorProject(rootOf(root), { checkLinks }));
+      return text(await doctorProject(rootOf(root), { checkLinks, fix }));
     } catch (error) {
       return fail(error);
     }
@@ -530,6 +533,55 @@ server.registerTool(
   async ({ root, since, write }) => {
     try {
       return text(generateChangelog(rootOf(root), { since, write }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+
+server.registerTool(
+  'generate_llms_txt',
+  {
+    title: 'Generate llms.txt',
+    description: 'Generate llms.txt and llms-full.txt for AI agents from README and docs.',
+    inputSchema: { root: z.string().optional(), write: z.boolean().optional() },
+  },
+  async ({ root, write }) => {
+    try {
+      return text(generateLlms(rootOf(root), { write }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'generate_agent_context',
+  {
+    title: 'Generate AGENTS.md',
+    description: 'Generate AGENTS.md from repository facts: commands, structure, conventions, verification, docs and motion.',
+    inputSchema: { root: z.string().optional(), write: z.boolean().optional() },
+  },
+  async ({ root, write }) => {
+    try {
+      return text(generateAgentContext(rootOf(root), { write }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'generate_docs_workflow',
+  {
+    title: 'Generate docs workflow',
+    description: 'Generate a GitHub Actions docs workflow that builds, tests, verifies and scores the README.',
+    inputSchema: { root: z.string().optional(), write: z.boolean().optional() },
+  },
+  async ({ root, write }) => {
+    try {
+      return text(generateDocsWorkflow(rootOf(root), { write }));
     } catch (error) {
       return fail(error);
     }

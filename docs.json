@@ -15,7 +15,10 @@
         "docs/api",
         "docs/contributing",
         "docs/doctor",
-        "docs/changelog"
+        "docs/changelog",
+        "docs/llms",
+        "docs/context",
+        "docs/ci"
       ]
     }
   ]

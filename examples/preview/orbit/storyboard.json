@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "title": "Orbit",
+  "tagline": "Ship previews in one command.",
+  "meta": "v2.4.0 \u00b7 MIT \u00b7 acme/orbit",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 9,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#a3e635",
+    "accent2": "#22d3ee",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "title": "Orbit",
+      "subtitle": "Ship previews in one command.",
+      "meta": "v2.4.0 \u00b7 MIT \u00b7 acme/orbit"
+    },
+    {
+      "kind": "terminal",
+      "title": "Deploy in seconds",
+      "lines": [
+        {
+          "text": "$ orbit deploy --preview",
+          "tone": "prompt"
+        },
+        {
+          "text": "\u2714 build 1.2s \u00b7 upload 0.4s",
+          "tone": "ok"
+        },
+        {
+          "text": "https://orbit-pr-42.acme.dev",
+          "tone": "info"
+        },
+        {
+          "text": "\u2714 6 regions \u00b7 0 errors",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "title": "CI in one step",
+      "language": "yaml",
+      "lines": [
+        "- uses: acme/orbit@v2",
+        "  with:",
+        "    token: ${{ secrets.ORBIT_TOKEN }}",
+        "    preview: true"
+      ]
+    },
+    {
+      "kind": "stats",
+      "title": "What ships",
+      "stats": [
+        {
+          "label": "deploys",
+          "value": "128",
+          "tone": "accent"
+        },
+        {
+          "label": "p95",
+          "value": "1.2s",
+          "tone": "cyan"
+        },
+        {
+          "label": "regions",
+          "value": "6",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "kind": "score",
+      "title": "Ship with confidence",
+      "value": 98,
+      "grade": "A",
+      "notes": [
+        "0 failed deploys",
+        "6 regions"
+      ]
+    }
+  ],
+  "caption": "Orbit launch storyboard \u2014 generated with Awesome README motion."
+}

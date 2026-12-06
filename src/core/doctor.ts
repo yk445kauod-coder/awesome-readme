@@ -5,6 +5,13 @@ import { scoreReadme } from './score.js';
 import { verifyDocs } from './verify.js';
 import { assetsDir } from '../assets/manifest.js';
 import { loadConfig } from './config.js';
+import { initProject } from './pipeline.js';
+import { scaffoldDocs } from '../docs/scaffold.js';
+import { makeMotionDemo } from '../motion/pipeline.js';
+import { generateChangelog } from './changelog.js';
+import { generateLlms } from './llms.js';
+import { generateAgentContext } from './context.js';
+import { generateDocsWorkflow } from './ci.js';
 
 export interface DoctorCheck {
   id: string;
@@ -19,13 +26,46 @@ export interface DoctorResult {
   score: number;
   checks: DoctorCheck[];
   fixes: string[];
+  written?: string[];
 }
 
 export async function doctorProject(
   rootInput: string,
-  options: { checkLinks?: boolean } = {},
+  options: { checkLinks?: boolean; fix?: boolean } = {},
 ): Promise<DoctorResult> {
   const root = path.resolve(rootInput);
+  const written: string[] = [];
+  if (options.fix) {
+    if (!exists(path.join(root, 'README.md'))) {
+      await initProject(root, {});
+      written.push('README.md');
+    }
+    if (scanRepo(root).docs.length === 0) {
+      scaffoldDocs(root, scanRepo(root), { framework: 'plain' });
+      written.push('docs/');
+    }
+    if (!exists(path.join(root, 'CHANGELOG.md'))) {
+      generateChangelog(root, { write: true });
+      written.push('CHANGELOG.md');
+    }
+    if (!exists(path.join(root, 'llms.txt'))) {
+      generateLlms(root, { write: true });
+      written.push('llms.txt', 'llms-full.txt');
+    }
+    if (!exists(path.join(root, 'AGENTS.md'))) {
+      generateAgentContext(root, { write: true });
+      written.push('AGENTS.md');
+    }
+    if (!exists(path.join(root, '.github/workflows/docs.yml'))) {
+      generateDocsWorkflow(root, { write: true });
+      written.push('.github/workflows/docs.yml');
+    }
+    if (!exists(path.join(assetsDir(root), 'motion-demo.gif')) && !exists(path.join(assetsDir(root), 'motion-demo.svg'))) {
+      const profile = scanRepo(root);
+      await makeMotionDemo(root, { formats: ['svg', 'html'], attach: true, title: profile.displayName || profile.name });
+      written.push('.docsmith/assets/motion-demo.svg');
+    }
+  }
   const profile = scanRepo(root);
   const readme = readText(path.join(root, 'README.md')) ?? '';
   const score = scoreReadme(readme, profile);
@@ -98,5 +138,6 @@ export async function doctorProject(
     score: score.score,
     checks,
     fixes: checks.flatMap((check) => (check.fix ? [check.fix] : [])),
+    written,
   };
 }

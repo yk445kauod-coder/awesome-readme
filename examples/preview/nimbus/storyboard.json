@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "title": "Nimbus",
+  "tagline": "One API for every model.",
+  "meta": "v3.1.0 \u00b7 MIT \u00b7 acme/nimbus",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#8b5cf6",
+    "accent2": "#22d3ee",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "title": "Nimbus",
+      "subtitle": "One API for every model.",
+      "meta": "v3.1.0 \u00b7 MIT \u00b7 acme/nimbus"
+    },
+    {
+      "kind": "code",
+      "title": "One endpoint",
+      "language": "ts",
+      "lines": [
+        "const reply = await nimbus.chat({",
+        "  model: \"auto\",",
+        "  messages,",
+        "  cache: true,",
+        "});"
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": "Built in",
+      "cards": [
+        {
+          "title": "Route",
+          "body": "Pick the cheapest model that passes your eval."
+        },
+        {
+          "title": "Cache",
+          "body": "Exact and semantic cache with TTL."
+        },
+        {
+          "title": "Observe",
+          "body": "Every call traced with cost and latency."
+        }
+      ]
+    },
+    {
+      "kind": "stats",
+      "title": "In production",
+      "stats": [
+        {
+          "label": "models",
+          "value": "24",
+          "tone": "violet"
+        },
+        {
+          "label": "p95",
+          "value": "640ms",
+          "tone": "cyan"
+        },
+        {
+          "label": "saved",
+          "value": "38%",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "kind": "score",
+      "title": "One API, fewer surprises",
+      "value": 91,
+      "grade": "A",
+      "notes": [
+        "24 models",
+        "38% saved"
+      ]
+    }
+  ],
+  "caption": "Nimbus API storyboard \u2014 generated with Awesome README motion."
+}

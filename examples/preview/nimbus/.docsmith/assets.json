@@ -1,0 +1,30 @@
+[
+  {
+    "id": "motion-demo",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-demo.gif",
+    "alt": "Nimbus motion demo",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "4fe0777788baf7f29fdf0d54676a1b287657f4aac2b0e3fa0af44ced307eee3f",
+    "createdAt": "2026-12-06T19:23:40.957Z",
+    "external": false
+  },
+  {
+    "id": "motion-poster",
+    "kind": "motion",
+    "path": ".docsmith/assets/motion-poster.png",
+    "alt": "Nimbus motion poster",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "9a9cf812717950fc022c3c3caa08e968fa30bfd468a4d9882095ead063700550",
+    "createdAt": "2026-12-06T19:23:41.906Z",
+    "external": false
+  }
+]

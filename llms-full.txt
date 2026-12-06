@@ -1,0 +1,1159 @@
+# Awesome README
+
+
+
+<h1 align="center">Awesome README</h1>
+
+<p align="center"><img src="docs/assets/demo.gif" alt="Awesome README — READMEs your coding agent can trust." width="1000"></p>
+
+<p align="center"><sub>Illustrative terminal demo; the commands and numbers are real.</sub></p>
+
+<p align="center"><strong>READMEs your coding agent can trust.</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
+  <img src="https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
+  <img src="https://img.shields.io/badge/tests-53%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="53 tests passing">
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
+  <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
+  <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
+  <img src="https://img.shields.io/badge/MCP-22%20tools-8b5cf6?style=for-the-badge" alt="22 MCP tools">
+  <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
+</p>
+
+## Motion demo
+
+<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+
+<p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
+
+## Motion
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Awesome README&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16" alt="Awesome README animated wave header" width="100%"></p>
+
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust." alt="Typing SVG"></p>
+
+<p align="center"><img src="docs/assets/hero-animated.svg" alt="Awesome README animated hero" width="900"></p>
+
+<p align="center"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>
+
+## Screenshots
+
+<p align="center"><img src="docs/assets/design-board.png" alt="Awesome README design system" width="1000"></p>
+
+<p align="center"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>
+
+<p align="center"><img src="docs/assets/preview.png" alt="Awesome README preview" width="820"></p>
+
+<p align="center"><sub>Preview, rendered from this repository.</sub></p>
+
+<p align="center"><img src="docs/assets/terminal.png" alt="Awesome README CLI" width="520"></p>
+
+<p align="center"><sub>The real CLI: init, verify, score.</sub></p>
+
+<p align="center"><img src="docs/assets/github.gif" alt="Awesome README on GitHub" width="900"></p>
+
+<p align="center"><sub>Repository page, captured by thum.io.</sub></p>
+
+<p align="center"><img src=".docsmith/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
+
+<p align="center"><sub>Poster from the launch storyboard.</sub></p>
+
+## Design system
+
+![Awesome README palette](docs/assets/palette.svg)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| ink | `#05070D` | canvas |
+| panel | `#0B1220` | surfaces and terminal chrome |
+| line | `#1F2937` | borders and rules |
+| text | `#E5E7EB` | body copy |
+| muted | `#94A3B8` | secondary copy |
+| lime | `#A3E635` | action and success |
+| cyan | `#22D3EE` | signal and links |
+| pink | `#F472B6` | score and highlights |
+
+**Type** · Display 76/0.98 · Heading 34/1.1 · Body 16/1.6 · Mono 13/1.8.
+
+**Motion** · press 120ms · hover 220ms · reveal 600ms · typing 2.8s loop; `prefers-reduced-motion` turns loops off.
+
+**External services** · shields.io badges, readme-typing-svg, capsule-render and thum.io screenshots. OpenAI and ScreenshotOne asset providers are opt-in with keys, `--confirm`, a cost cap and caching.
+
+Full system: [docs/design.md](docs/design.md).
+
+## Why Awesome README
+
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked.
+
+## How it works
+
+| Scan | Plan | Verify |
+| --- | --- | --- |
+| `package.json`, scripts, bins, env vars, tests, CI and images | theme, sections, badges, hero and social card | commands, paths, images, package version, env vars and zero-dependency claims |
+
+## What you get
+
+- A README that matches the repository, not the last draft.
+- A social card and badges; a hero when no demo image is present. No network by default.
+- A 0–100 score with concrete fixes.
+- Docs for Mintlify, Starlight or Fumadocs.
+- 22 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+
+## Install
+
+`npm install` builds the package. Run `npm link` if you want the shorter `awesome-readme` and `awesome-readme-mcp` commands.
+
+```bash
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
+npm install
+npm run build
+node dist/cli.js --help
+# optional: npm link
+```
+
+## Quick start
+
+```bash
+# from the repo root
+node dist/cli.js init
+node dist/cli.js verify
+node dist/cli.js score
+
+# after npm link
+awesome-readme init
+awesome-readme verify
+awesome-readme score
+```
+
+## Connect to your agent
+
+Claude Code example. Any MCP client works.
+
+```bash
+claude mcp add awesome-readme -- node "$PWD/dist/mcp.js"
+# after npm link: claude mcp add awesome-readme -- awesome-readme-mcp
+```
+
+## What gets verified
+
+- Commands in fenced blocks: they must be known package scripts, bins or tools; commands that cannot be checked locally are reported as skipped.
+- Paths and images: local references must resolve.
+- Package version and license.
+- Zero-dependency claims.
+- Environment variables used in the source must appear in the README.
+- The score is Awesome README's local rubric, not an external audit.
+
+## Safety
+
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
+
+## Docs
+
+- [Quickstart](docs/quickstart.md)
+- [Configuration](docs/configuration.md)
+- [Providers](docs/providers.md)
+- [API](docs/api.md)
+- [Design](docs/design.md)
+- [Motion](docs/motion.md)
+- [Doctor](docs/doctor.md)
+- [Changelog](docs/changelog.md)
+
+## MCP tools
+
+<details>
+<summary>All 22 tools</summary>
+
+| Tool | What it does |
+| --- | --- |
+| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |
+| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |
+| `render_readme` | README.md plus the local SVG hero, social card and badges. |
+| `preview_readme` | GitHub-like local preview page. |
+| `make_hero` | 1200×320 hero banner. |
+| `make_social_preview` | 1280×640 social card. |
+| `make_badges` | Self-contained SVG badges. |
+| `list_providers` | Keys, privacy, pricing and cost estimates. |
+| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |
+| `verify_docs` | Commands, paths, images, versions, badges and claims. |
+| `score_readme` | 0–100 score with concrete fixes. |
+| `stale_docs` | Docs affected by a git diff. |
+| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
+| `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |
+| `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |
+| `attach_motion_demo` | Insert the demo into README.md and re-render. |
+| `list_motion_templates` | List auto and launch storyboard templates. |
+| `validate_motion_demo` | Validate a storyboard before rendering. |
+| `make_motion_poster` | Render a PNG poster for a social card. |
+| `detach_motion_demo` | Remove the motion demo section. |
+| `doctor` | Diagnose README, docs, commands, tests, CI, package and motion. |
+| `generate_changelog` | Release notes from conventional commits. |
+
+</details>
+
+## Contributing
+
+Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist.
+
+## License
+
+MIT. Use it in commercial and open-source projects.
+
+---
+
+<p align="center"><a href="https://github.com/yk445kauod-coder/awesome-readme">github.com/yk445kauod-coder/awesome-readme</a></p>
+
+<sub>README generated and verified with Docsmith.</sub>
+
+
+
+---
+
+# Changelog
+
+# Changelog
+
+Generated from HEAD~30..HEAD.
+
+No commits in this range.
+
+
+
+---
+
+# Contributing
+
+# Contributing
+
+Thanks for helping. This project is small on purpose.
+
+## Setup
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+## Before a pull request
+
+```bash
+npm run typecheck
+npm test
+node dist/cli.js verify --ci
+```
+
+## What makes a good change
+
+- One focused change per pull request.
+- A test for every new verifier rule, provider or MCP tool.
+- No invented metrics. Every number in a README must be checkable.
+- Keep the CLI and the MCP tools in sync. A feature that only exists in one surface is incomplete.
+- Update `README.md` or `docs/` when behaviour changes.
+
+## Adding a provider
+
+1. Add the adapter to `src/assets/external.ts`.
+2. Register it in `src/assets/providers.ts` with privacy, pricing and an estimate.
+3. Add a test for consent, the cost cap and the key check.
+4. Document it in `docs/providers.md`.
+
+## Release
+
+The `Release` workflow publishes to npm. Add an `NPM_TOKEN` repository secret, then run the workflow from the Actions tab.
+
+## Style
+
+- Sentence case in documentation.
+- Short active sentences.
+- Prefer real examples over descriptions of examples.
+- No marketing adjectives.
+
+
+
+---
+
+# API reference
+
+---
+title: "API reference"
+description: "Programmatic and command-line interfaces for Docsmith."
+---
+
+# API reference
+
+## CLI
+
+```bash
+node dist/cli.js --help
+# MCP server over stdio
+node dist/mcp.js
+```
+
+After `npm link`, the same commands are available as `docsmith` and `docsmith-mcp`.
+
+## Entry points
+
+- `./dist/index.js`
+- `./dist/index.d.ts`
+- `./dist/cli.js`
+- `./dist/mcp.js`
+- `src/index.ts`
+
+## Example
+
+```ts
+import { buildReadme } from '@egytronic/docsmith';
+
+const result = buildReadme(process.cwd(), { write: true });
+console.log(result.markdown);
+```
+
+
+
+---
+
+# Changelog
+
+---
+title: "Changelog"
+description: "Generate release notes from conventional commits."
+---
+
+# Changelog
+
+```bash
+awesome-readme changelog
+awesome-readme changelog --since v0.1.0 --write
+```
+
+Groups commits into Features, Fixes, Performance, Docs, Refactor, Tests, Build, CI, Chores and Other. `--write` writes `CHANGELOG.md`.
+
+MCP: `generate_changelog`.
+
+
+
+---
+
+# Docs CI
+
+---
+title: "Docs CI"
+description: "Generate a GitHub Actions workflow that builds, tests, verifies and scores the README."
+---
+
+# Docs CI
+
+```bash
+awesome-readme ci
+awesome-readme ci --write
+```
+
+Writes `.github/workflows/docs.yml` with checkout, Node 20, `npm ci`, build, tests, `verify` and `score`.
+
+MCP: `generate_docs_workflow`. `awesome-readme doctor --fix` also writes this workflow.
+
+
+
+---
+
+# Configuration
+
+---
+title: "Configuration"
+description: "Settings and environment variables for Docsmith."
+---
+
+# Configuration
+
+## Environment variables
+
+| Variable | Used in | Documented |
+| --- | --- | --- |
+| `DOCSMITH_ALLOW_NETWORK` | `src/assets/providers.ts` | Yes |
+| `DOCSMITH_ROOT` | `src/mcp.ts` | Yes |
+
+## Scripts
+
+| Script | Command |
+| --- | --- |
+| `build` | `tsc -p tsconfig.json` |
+| `demo` | `npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify` |
+| `dev` | `tsx src/cli.ts` |
+| `prepublishOnly` | `npm run build && npm test` |
+| `test` | `tsx --test tests/*.test.ts` |
+| `typecheck` | `tsc -p tsconfig.json --noEmit` |
+
+
+
+---
+
+# Agent context
+
+---
+title: "Agent context"
+description: "Generate AGENTS.md from repository facts."
+---
+
+# Agent context
+
+```bash
+awesome-readme context
+awesome-readme context --write
+```
+
+`AGENTS.md` gives coding agents the project summary, commands, structure, conventions, verification steps, docs, motion commands and MCP notes.
+
+MCP: `generate_agent_context`.
+
+
+
+---
+
+# Contributing
+
+---
+title: "Contributing"
+description: "How to contribute to Docsmith."
+---
+
+# Contributing
+
+Contributions are welcome. Open an issue before a large change.
+
+## Development
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+## Repository
+
+https://github.com/yk445kauod-coder/docsmith
+
+
+
+---
+
+# Design
+
+---
+title: "Design"
+description: "The Docsmith design system: palette, type, motion, screenshots and external badges."
+---
+
+# Design
+
+Docsmith looks like the thing it produces: a terminal-native, high-contrast README with a lime action color, a cyan signal color, and a pink score. The system is built for GitHub, Mintlify, Starlight and Fumadocs.
+
+## Palette
+
+![Docsmith palette](./assets/palette.svg)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| ink | `#05070D` | canvas |
+| panel | `#0B1220` | surfaces and terminal chrome |
+| line | `#1F2937` | borders and rules |
+| text | `#E5E7EB` | body copy |
+| muted | `#94A3B8` | secondary copy |
+| lime | `#A3E635` | action, success and the primary accent |
+| cyan | `#22D3EE` | signal, links and the secondary accent |
+| pink | `#F472B6` | score and highlights |
+
+## Type
+
+- Display: 76/0.98, -0.045em, 750.
+- Heading: 34/1.1, -0.03em, 650.
+- Body: 16/1.6, regular.
+- Mono: 13/1.8 for commands and numbers.
+
+## Motion
+
+Motion is part of the product, not decoration. The README opens with a terminal GIF, an animated wave header and a typing line. The preview and docs use the same timings.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| press | 120ms | buttons and links |
+| hover | 220ms | cards and rows |
+| reveal | 600ms | screenshots and sections |
+| typing | 2.8s loop | the hero line |
+
+Every animation respects `prefers-reduced-motion: reduce`.
+
+## Screenshots
+
+![Docsmith design system](./assets/design-board.png)
+
+![Docsmith preview](./assets/preview.png)
+
+![Docsmith CLI](./assets/terminal.png)
+
+## External services
+
+- [shields.io](https://shields.io) for CI, release, tests, TypeScript, score, MCP and PR badges.
+- [readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg) for the animated hero line.
+- [capsule-render](https://github.com/kyechan99/capsule-render) for the animated wave header.
+- [thum.io](https://thum.io) for the repository screenshot.
+- OpenAI and ScreenshotOne asset providers for generated heroes and screenshots, opt-in with keys, `--confirm`, a cost cap and caching.
+
+## Accessibility
+
+- One real `<h1>` per README.
+- Text alternatives on every badge and screenshot.
+- Contrast checked on the dark palette; lime on ink is AA for large text, body copy uses text/muted.
+- Reduced motion disables the wave, typing, scan and cursor loops.
+
+
+
+---
+
+# Doctor
+
+---
+title: "Doctor"
+description: "Diagnose README, docs, commands, tests, CI, package and motion readiness."
+---
+
+# Doctor
+
+```bash
+awesome-readme doctor
+awesome-readme doctor --check-links
+```
+
+The doctor runs the score, the verifier, the scanner and the motion check. It returns one row per area and a list of fixes. It exits 1 when any check fails.
+
+MCP: `doctor`.
+
+
+
+---
+
+# Docsmith
+
+---
+title: "Docsmith"
+description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship."
+---
+
+# Docsmith
+
+READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.
+
+## Why Docsmith
+
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies the commands it can before they ship.
+
+## Highlights
+
+- Local-first: hero, social card and badges without network.
+- Verifier: commands, paths, images, versions, env vars and claims.
+- 16 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+- Docs for Mintlify, Starlight and Fumadocs.
+
+## How it works
+
+| Step | What it does |
+| --- | --- |
+| Scan | Reads `package.json`, scripts, bins, env vars, tests, CI and images. |
+| Plan | Chooses the theme, sections, badges, hero and social card. |
+| Verify | Checks commands, paths, images, package version, env vars and zero-dependency claims. |
+
+The render step writes `README.md` and `.docsmith/assets`; commit both.
+
+## What gets verified
+
+- Commands in fenced blocks: they must be known package scripts, bins or tools; commands that cannot be checked locally are reported as skipped.
+- Paths and images: local references must resolve.
+- Package version and license.
+- Zero-dependency claims.
+- Environment variables used in the source must appear in the README.
+- The score is Docsmith's local rubric, not an external audit.
+
+## Safety
+
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+
+## MCP tools
+
+| Tool | What it does |
+| --- | --- |
+| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |
+| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |
+| `render_readme` | README.md plus the local SVG social card and badges. |
+| `preview_readme` | GitHub-like local preview page. |
+| `make_hero` | 1200×320 hero banner. |
+| `make_social_preview` | 1280×640 social card. |
+| `make_badges` | Self-contained SVG badges. |
+| `list_providers` | Keys, privacy, pricing and cost estimates. |
+| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |
+| `verify_docs` | Commands, paths, images, versions, badges and claims. |
+| `score_readme` | 0–100 score with concrete fixes. |
+| `stale_docs` | Docs affected by a git diff. |
+| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
+
+## Install
+
+```bash
+git clone https://github.com/yk445kauod-coder/docsmith.git
+cd docsmith
+npm install
+npm run build
+node dist/cli.js --help
+# optional: npm link
+```
+
+The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+
+## Next steps
+
+- [Quick start](./quickstart.md)
+- [Configuration](./configuration.md)
+- [Asset providers](./providers.md)
+- [API reference](./api.md)
+- [Contributing](./contributing.md)
+
+
+
+---
+
+# llms.txt
+
+---
+title: "llms.txt"
+description: "Generate llms.txt and llms-full.txt so coding agents can read your docs."
+---
+
+# llms.txt
+
+```bash
+awesome-readme llms
+awesome-readme llms --write
+```
+
+Writes `llms.txt` (title, summary, docs links, commands, agent notes) and `llms-full.txt` (README plus every docs page). The format follows the llms.txt convention for LLM-friendly documentation.
+
+MCP: `generate_llms_txt`.
+
+
+
+---
+
+# Motion demos
+
+---
+title: "Motion demos"
+description: "Design an animated project demo from repository facts, render it as SVG, HTML and GIF, and attach it to the README."
+---
+
+# Motion demos
+
+Docsmith turns a storyboard into a motion demo: an animated SVG, a self-contained HTML player with play/pause/scrub, and a GIF for GitHub. Everything is local and offline. The agent designs the scenes; the tool renders and attaches them.
+
+## Quick start
+
+```bash
+node dist/cli.js motion --auto --format svg,gif,html --attach
+```
+
+The command writes:
+
+- `.docsmith/motion.json` — the editable storyboard.
+- `.docsmith/assets/motion-demo.svg` — the animated SVG.
+- `.docsmith/assets/motion-demo.gif` — the GIF, when Chromium is available.
+- `.docsmith/motion.html` — the player.
+- a `Motion demo` section in `.docsmith/readme.json`, then re-renders `README.md`.
+
+## Storyboard
+
+```json
+{
+  "version": 1,
+  "title": "Docsmith",
+  "tagline": "READMEs your coding agent can trust.",
+  "width": 1200,
+  "height": 630,
+  "fps": 8,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#a3e635",
+    "accent2": "#22d3ee",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    { "kind": "title", "title": "Docsmith", "subtitle": "READMEs your coding agent can trust." },
+    { "kind": "terminal", "title": "One command, real checks", "lines": [
+      { "text": "$ docsmith init", "tone": "prompt" },
+      { "text": "✔ README written to README.md", "tone": "ok" },
+      { "text": "$ docsmith verify", "tone": "prompt" },
+      { "text": "pass 50 · fail 0", "tone": "info" },
+      { "text": "$ docsmith score", "tone": "prompt" },
+      { "text": "100/100  grade A", "tone": "score" }
+    ] },
+    { "kind": "stats", "title": "What ships", "stats": [
+      { "label": "tests", "value": "41" },
+      { "label": "MCP tools", "value": "16" }
+    ] },
+    { "kind": "cards", "title": "How it works", "cards": [
+      { "title": "Scan", "body": "Manifests, scripts, bins, env vars, tests, CI and images." }
+    ] },
+    { "kind": "score", "title": "Ship docs your agent can trust", "value": 100, "grade": "A" }
+  ]
+}
+```
+
+## Scenes
+
+| Scene | What it shows |
+| --- | --- |
+| `title` | Name, tagline and meta line. |
+| `terminal` | A terminal window with prompt, success, info and score tones. |
+| `stats` | Up to four big numbers. |
+| `cards` | Up to four feature cards. |
+| `score` | A count-up score, grade, bar and notes. |
+
+Scenes accept an optional `duration` in seconds. `duration` on the spec scales the timeline to the requested total.
+
+## CLI
+
+```bash
+# print the auto storyboard without rendering
+node dist/cli.js motion --dry-run
+
+# use a storyboard designed by an agent
+node dist/cli.js motion --spec .docsmith/motion.json --format svg,gif,html --attach
+
+# attach at the top and override the storyboard facts
+node dist/cli.js motion --auto --attach --position 0 \
+  --score 100 --tests 41 --mcp-tools 16 --verify 50,0,0,7
+```
+
+Options: `--spec`, `--auto`, `--format`, `--attach`, `--title`, `--theme`, `--fps`, `--duration`, `--width`, `--height`, `--score`, `--tests`, `--mcp-tools`, `--verify`, `--position`, `--force`, `--dry-run`.
+
+## MCP
+
+Agents get three tools:
+
+- `plan_motion_demo` — build the auto storyboard from repository facts.
+- `make_motion_demo` — render the spec, attach it, and return paths.
+- `attach_motion_demo` — insert an existing render into README.md.
+
+## Auto storyboard
+
+The auto storyboard reads the repository: the entry point and bins for terminal commands, the docs and test counts, the workflows, the score and the verify summary. It never invents a command. Pass `score`, `testCount`, `mcpTools` and `verify` when the caller already knows them.
+
+## GIF
+
+The GIF uses headless Chromium to capture frames from the HTML player and `gifenc` to encode them. Set `CHROME_PATH` or `CHROMIUM_PATH` if Chromium is not on `PATH`. Without Chromium, Docsmith still writes the animated SVG and the HTML player and returns a warning.
+
+## Accessibility
+
+- The SVG has a title, a description and a text caption.
+- The HTML player has play/pause and a scrub control.
+- `prefers-reduced-motion` turns off the cursor loop.
+- Every scene has a text equivalent; the GIF is not the only source of the facts.
+
+
+## Templates
+
+- `auto` — title, terminal, stats, cards and score.
+- `launch` — title, terminal, a quick-start code scene, stats and score.
+
+```bash
+awesome-readme motion --template launch --attach
+```
+
+## Code scenes
+
+```json
+{ "kind": "code", "title": "Quick start", "language": "bash", "lines": ["npm install", "npx awesome-readme init"] }
+```
+
+## Poster
+
+```bash
+awesome-readme motion --poster
+awesome-readme motion poster --spec .docsmith/motion.json --time 8
+```
+
+Writes `.docsmith/assets/motion-poster.png` for a social card or a static fallback.
+
+## Validate, detach, list
+
+```bash
+awesome-readme motion validate --spec .docsmith/motion.json
+awesome-readme motion detach
+awesome-readme motion templates
+```
+
+MCP: `list_motion_templates`, `validate_motion_demo`, `make_motion_poster`, `detach_motion_demo`.
+
+
+
+---
+
+# Asset providers
+
+---
+title: "Asset providers"
+description: "Local and external providers, consent, cost caps and caching."
+---
+
+# Asset providers
+
+Docsmith generates assets locally by default. External providers are opt-in and never run on their own.
+
+## Local providers
+
+| Provider | Kinds | Cost | Network |
+| --- | --- | --- | --- |
+| `local-svg` | hero, social, badge, illustration | free | none |
+| `local-code` | code card | free | none |
+| `local-chart` | bar chart | free | none |
+
+Local assets are deterministic SVGs. The same request produces the same file, so a rebuild does not create diff noise.
+
+## External providers
+
+| Provider | Kinds | Key | Estimate | What leaves the machine |
+| --- | --- | --- | --- | --- |
+| `openai-image` | hero, illustration | `OPENAI_API_KEY` | about $0.04 per image | the prompt |
+| `screenshotone` | screenshot | `SCREENSHOTONE_ACCESS_KEY` | about $0.01 per shot | the target URL |
+| `kroki` | diagram | none | free public service | the diagram source |
+| `iconify` | icon | none | free public service | the icon name |
+| `quickchart` | chart | none | free tier | the chart source |
+| `shields` | badge | none | free | the badge text |
+
+`replicate-image`, `fal-image` and `stability-image` are declared in the registry but not implemented in v1. `docsmith providers` marks them accordingly.
+
+Estimates are estimates. Check the provider's current pricing before a large batch.
+
+## Consent, cost and cache
+
+External calls are gated by four checks:
+
+1. Network is off unless you pass `--allow-network` or set `DOCSMITH_ALLOW_NETWORK=1`.
+2. The first call returns a consent card. Nothing is sent until you pass `--confirm`.
+3. The estimate must be at or below `--max-cost` (default `0`).
+4. The provider key must be set in the environment.
+
+Successful responses are cached in `.docsmith/cache/assets/` by a hash of the request. Delete that folder to refresh. If an external call fails and the kind has a local equivalent, Docsmith uses the local asset and returns the provider error.
+
+## Commands
+
+```bash
+docsmith providers
+```
+
+```bash
+docsmith --allow-network --max-cost 0.10 assets generate hero \
+  --provider openai-image \
+  --prompt "a calm terminal gradient, no text" \
+  --style terminal \
+  --confirm
+```
+
+```bash
+docsmith assets list
+```
+
+The same operations are exposed as MCP tools: `list_providers`, `generate_asset`, `make_hero`, `make_social_preview` and `make_badges`.
+
+
+
+---
+
+# Quick start
+
+---
+title: "Quick start"
+description: "Get Docsmith running from source."
+---
+
+# Quick start
+
+## Install
+
+```bash
+git clone https://github.com/yk445kauod-coder/docsmith.git
+cd docsmith
+npm install
+npm run build
+node dist/cli.js --help
+# optional: npm link
+```
+
+The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+
+## Run
+
+```bash
+npm run build
+npm run dev
+npm test
+```
+
+## Example
+
+```ts
+import { buildReadme } from '@egytronic/docsmith';
+
+const result = buildReadme(process.cwd(), { write: true });
+console.log(result.markdown);
+```
+
+## More examples
+
+```bash
+node dist/cli.js init
+node dist/cli.js verify --ci
+node dist/cli.js score
+node dist/cli.js preview
+```
+
+
+
+---
+
+# Documentation
+
+---
+title: "Documentation"
+description: "How this docs folder is organised."
+---
+
+# Documentation
+
+This folder is plain Markdown.
+
+- `index.md` — overview
+- `quickstart.md` — install and first run
+- `configuration.md` — environment variables and scripts
+- `api.md` — CLI and entry points
+- `providers.md` — asset providers, consent, cost and cache
+- `contributing.md` — development workflow
+
+## Framework
+
+`docs.json` at the repository root is the Mintlify navigation config.
+
+
+
+---
+
+# Awesome README
+
+<h1 align="center">Awesome README</h1>
+
+<p align="center"><img src="docs/assets/demo.gif" alt="Awesome README — READMEs your coding agent can trust." width="1000"></p>
+
+<p align="center"><sub>Illustrative terminal demo; the commands and numbers are real.</sub></p>
+
+<p align="center"><strong>READMEs your coding agent can trust.</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
+  <img src="https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
+  <img src="https://img.shields.io/badge/tests-53%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="53 tests passing">
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
+  <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-22d3ee?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node >=20">
+  <img src="https://img.shields.io/badge/README%20score-100%2F100-f472b6?style=for-the-badge" alt="README score 100/100">
+  <img src="https://img.shields.io/badge/MCP-22%20tools-8b5cf6?style=for-the-badge" alt="22 MCP tools">
+  <img src="https://img.shields.io/badge/PRs-welcome-fbbf24?style=for-the-badge" alt="PRs welcome">
+</p>
+
+## Motion demo
+
+<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+
+<p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
+
+## Motion
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:05070d,45:0b1220,100:111827&height=200&section=header&text=Awesome README&fontSize=56&fontColor=a3e635&animation=fadeIn&desc=READMEs%20your%20coding%20agent%20can%20trust&descAlignY=70&descSize=16" alt="Awesome README animated wave header" width="100%"></p>
+
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=700&color=A3E635&center=true&vCenter=true&width=900&lines=Scan+a+repo.;Write+the+README+from+facts.;Verify+the+commands+it+can.;Score+it+0-100.;Ship+docs+your+agent+can+trust." alt="Typing SVG"></p>
+
+<p align="center"><img src="docs/assets/hero-animated.svg" alt="Awesome README animated hero" width="900"></p>
+
+<p align="center"><sub>Motion: the terminal demo, the wave header, the typing line and the animated hero. Reduced motion turns the loops off.</sub></p>
+
+## Screenshots
+
+<p align="center"><img src="docs/assets/design-board.png" alt="Awesome README design system" width="1000"></p>
+
+<p align="center"><sub>Design system: palette, type, motion and the real terminal output.</sub></p>
+
+<p align="center"><img src="docs/assets/preview.png" alt="Awesome README preview" width="820"></p>
+
+<p align="center"><sub>Preview, rendered from this repository.</sub></p>
+
+<p align="center"><img src="docs/assets/terminal.png" alt="Awesome README CLI" width="520"></p>
+
+<p align="center"><sub>The real CLI: init, verify, score.</sub></p>
+
+<p align="center"><img src="docs/assets/github.gif" alt="Awesome README on GitHub" width="900"></p>
+
+<p align="center"><sub>Repository page, captured by thum.io.</sub></p>
+
+<p align="center"><img src=".docsmith/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
+
+<p align="center"><sub>Poster from the launch storyboard.</sub></p>
+
+## Design system
+
+![Awesome README palette](docs/assets/palette.svg)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| ink | `#05070D` | canvas |
+| panel | `#0B1220` | surfaces and terminal chrome |
+| line | `#1F2937` | borders and rules |
+| text | `#E5E7EB` | body copy |
+| muted | `#94A3B8` | secondary copy |
+| lime | `#A3E635` | action and success |
+| cyan | `#22D3EE` | signal and links |
+| pink | `#F472B6` | score and highlights |
+
+**Type** · Display 76/0.98 · Heading 34/1.1 · Body 16/1.6 · Mono 13/1.8.
+
+**Motion** · press 120ms · hover 220ms · reveal 600ms · typing 2.8s loop; `prefers-reduced-motion` turns loops off.
+
+**External services** · shields.io badges, readme-typing-svg, capsule-render and thum.io screenshots. OpenAI and ScreenshotOne asset providers are opt-in with keys, `--confirm`, a cost cap and caching.
+
+Full system: [docs/design.md](docs/design.md).
+
+## Why Awesome README
+
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked.
+
+## How it works
+
+| Scan | Plan | Verify |
+| --- | --- | --- |
+| `package.json`, scripts, bins, env vars, tests, CI and images | theme, sections, badges, hero and social card | commands, paths, images, package version, env vars and zero-dependency claims |
+
+## What you get
+
+- A README that matches the repository, not the last draft.
+- A social card and badges; a hero when no demo image is present. No network by default.
+- A 0–100 score with concrete fixes.
+- Docs for Mintlify, Starlight or Fumadocs.
+- 22 MCP tools for Claude Code, Cursor, Codex and OpenHands.
+
+## Install
+
+`npm install` builds the package. Run `npm link` if you want the shorter `awesome-readme` and `awesome-readme-mcp` commands.
+
+```bash
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
+npm install
+npm run build
+node dist/cli.js --help
+# optional: npm link
+```
+
+## Quick start
+
+```bash
+# from the repo root
+node dist/cli.js init
+node dist/cli.js verify
+node dist/cli.js score
+
+# after npm link
+awesome-readme init
+awesome-readme verify
+awesome-readme score
+```
+
+## Connect to your agent
+
+Claude Code example. Any MCP client works.
+
+```bash
+claude mcp add awesome-readme -- node "$PWD/dist/mcp.js"
+# after npm link: claude mcp add awesome-readme -- awesome-readme-mcp
+```
+
+## What gets verified
+
+- Commands in fenced blocks: they must be known package scripts, bins or tools; commands that cannot be checked locally are reported as skipped.
+- Paths and images: local references must resolve.
+- Package version and license.
+- Zero-dependency claims.
+- Environment variables used in the source must appear in the README.
+- The score is Awesome README's local rubric, not an external audit.
+
+## Safety
+
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
+
+## Docs
+
+- [Quickstart](docs/quickstart.md)
+- [Configuration](docs/configuration.md)
+- [Providers](docs/providers.md)
+- [API](docs/api.md)
+- [Design](docs/design.md)
+- [Motion](docs/motion.md)
+- [Doctor](docs/doctor.md)
+- [Changelog](docs/changelog.md)
+
+## MCP tools
+
+<details>
+<summary>All 22 tools</summary>
+
+| Tool | What it does |
+| --- | --- |
+| `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |
+| `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |
+| `render_readme` | README.md plus the local SVG hero, social card and badges. |
+| `preview_readme` | GitHub-like local preview page. |
+| `make_hero` | 1200×320 hero banner. |
+| `make_social_preview` | 1280×640 social card. |
+| `make_badges` | Self-contained SVG badges. |
+| `list_providers` | Keys, privacy, pricing and cost estimates. |
+| `generate_asset` | Hero, social, badge, illustration, code, chart, diagram, screenshot or icon. |
+| `verify_docs` | Commands, paths, images, versions, badges and claims. |
+| `score_readme` | 0–100 score with concrete fixes. |
+| `stale_docs` | Docs affected by a git diff. |
+| `write_docs` | docs/index, quickstart, configuration, api, contributing and nav config. |
+| `plan_motion_demo` | Storyboard from repo facts: title, terminal, stats, cards, score. |
+| `make_motion_demo` | Render an animated SVG, HTML player and GIF, optionally attach. |
+| `attach_motion_demo` | Insert the demo into README.md and re-render. |
+| `list_motion_templates` | List auto and launch storyboard templates. |
+| `validate_motion_demo` | Validate a storyboard before rendering. |
+| `make_motion_poster` | Render a PNG poster for a social card. |
+| `detach_motion_demo` | Remove the motion demo section. |
+| `doctor` | Diagnose README, docs, commands, tests, CI, package and motion. |
+| `generate_changelog` | Release notes from conventional commits. |
+
+</details>
+
+## Contributing
+
+Open an issue before a large change. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the pull request checklist.
+
+## License
+
+MIT. Use it in commercial and open-source projects.
+
+---
+
+<p align="center"><a href="https://github.com/yk445kauod-coder/awesome-readme">github.com/yk445kauod-coder/awesome-readme</a></p>
+
+<sub>README generated and verified with Docsmith.</sub>

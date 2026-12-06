@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "title": "Mosaic",
+  "tagline": "Tokens, components, motion.",
+  "meta": "v0.9.0 · MIT · acme/mosaic",
+  "caption": "Mosaic design system storyboard — generated with Awesome README motion.",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 8,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#fb923c",
+    "accent2": "#f472b6",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "scene": {
+        "kind": "title",
+        "title": "Mosaic",
+        "subtitle": "Tokens, components, motion.",
+        "meta": "v0.9.0 · MIT · acme/mosaic"
+      },
+      "start": 0,
+      "duration": 2
+    },
+    {
+      "scene": {
+        "kind": "cards",
+        "title": "The system",
+        "cards": [
+          {
+            "title": "Tokens",
+            "body": "Color, type, spacing and motion in one JSON."
+          },
+          {
+            "title": "Components",
+            "body": "Accessible by default, themeable by design."
+          },
+          {
+            "title": "Motion",
+            "body": "Press, hover, reveal and typing curves."
+          },
+          {
+            "title": "Docs",
+            "body": "Every component has a live example."
+          }
+        ]
+      },
+      "start": 2,
+      "duration": 2
+    },
+    {
+      "scene": {
+        "kind": "terminal",
+        "title": "Install",
+        "lines": [
+          {
+            "text": "$ npm i @acme/mosaic",
+            "tone": "prompt"
+          },
+          {
+            "text": "✔ 48 components · 9 tokens",
+            "tone": "ok"
+          },
+          {
+            "text": "mosaic.dev/docs",
+            "tone": "info"
+          }
+        ]
+      },
+      "start": 4,
+      "duration": 2
+    },
+    {
+      "scene": {
+        "kind": "score",
+        "title": "A system you can trust",
+        "value": 99,
+        "grade": "A",
+        "notes": [
+          "48 components",
+          "0 a11y errors"
+        ]
+      },
+      "start": 6,
+      "duration": 2
+    }
+  ]
+}

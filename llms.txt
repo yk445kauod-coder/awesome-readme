@@ -1,0 +1,36 @@
+# Awesome README
+
+> Awesome READMEs your coding agent can trust. Scan, write, verify, score and add motion demos.
+
+## Docs
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [API reference](docs/api.md)
+- [Changelog](docs/changelog.md)
+- [Docs CI](docs/ci.md)
+- [Configuration](docs/configuration.md)
+- [Agent context](docs/context.md)
+- [Contributing](docs/contributing.md)
+- [Design](docs/design.md)
+- [Doctor](docs/doctor.md)
+- [Docsmith](docs/index.md)
+- [llms.txt](docs/llms.md)
+- [Motion demos](docs/motion.md)
+- [Asset providers](docs/providers.md)
+- [Quick start](docs/quickstart.md)
+- [Documentation](docs/README.md)
+- [Awesome README](README.md)
+
+## Commands
+- `tsc -p tsconfig.json` — build
+- `npm run build && node dist/cli.js init examples/sample && node dist/cli.js --root examples/sample verify` — demo
+- `tsx src/cli.ts` — dev
+- `npm run build` — prepare
+- `npm run build && npm test` — prepublishOnly
+- `tsx --test tests/*.test.ts` — test
+- `tsc -p tsconfig.json --noEmit` — typecheck
+
+## Agent notes
+- Run `awesome-readme verify` before shipping.
+- Run `awesome-readme score` and aim for 100/100.
+- Repository: https://github.com/yk445kauod-coder/awesome-readme
