@@ -1,9 +1,11 @@
-<h1 align="center">
+<h1 align="center">Docsmith Demo</h1>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".docsmith/assets/hero-dark.svg">
     <img src=".docsmith/assets/hero-light.svg" alt="Docsmith Demo — A tiny sample repository used by the Docsmith demo." width="1200">
   </picture>
-</h1>
+</p>
 
 <p align="center"><strong>A tiny sample repository used by the Docsmith demo.</strong></p>
 

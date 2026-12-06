@@ -72,8 +72,11 @@ function classifyCommand(command: string, profile: RepoProfile): CommandResult {
 
   if (first === 'node' || first === 'tsx' || first === 'ts-node') {
     const file = cleaned.split(/\s+/)[1];
-    if (file && (file.startsWith('.') || file.includes('/')) && !exists(path.join(profile.root, file))) {
-      return { command: cleaned, status: 'missing', detail: `File "${file}" does not exist.` };
+    if (file && (file.startsWith('.') || file.includes('/'))) {
+      if (!exists(path.join(profile.root, file))) {
+        return { command: cleaned, status: 'missing', detail: `File "${file}" does not exist.` };
+      }
+      return { command: cleaned, status: 'ok' };
     }
     return { command: cleaned, status: 'unverifiable' };
   }

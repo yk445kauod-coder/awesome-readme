@@ -1,4 +1,8 @@
+<h1 align="center">Docsmith</h1>
+
 <p align="center"><img src="docs/assets/demo.gif" alt="Docsmith — READMEs your coding agent can trust." width="1000"></p>
+
+<p align="center"><sub>Illustrative terminal demo; the commands and numbers are real.</sub></p>
 
 <p align="center"><strong>READMEs your coding agent can trust.</strong></p>
 
@@ -18,7 +22,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 
 | Scan | Plan | Verify |
 | --- | --- | --- |
-| `package.json`, scripts, bins, env vars, tests, CI and images | theme, sections, badges, hero and social card | commands, paths, images, versions, env vars and claims |
+| `package.json`, scripts, bins, env vars, tests, CI and images | theme, sections, badges, hero and social card | commands, paths, images, package version, env vars and zero-dependency claims |
 
 ## What you get
 
@@ -66,15 +70,17 @@ claude mcp add docsmith -- node "$PWD/dist/mcp.js"
 
 ## What gets verified
 
-- Commands, scripts and package bins.
-- Local paths and images.
-- Package version, license and Node range.
-- Environment variables used in source.
-- Dependency and version claims.
+- Commands in fenced blocks: they must exist or be reported as skipped.
+- Paths and images: local references must resolve.
+- Package version and license.
+- Zero-dependency claims.
+- Environment variables: names in the README must appear in the source.
+- Commands that need network, a global install or an interactive shell are reported as skipped, not failed.
+- The score is Docsmith's local rubric, not an external audit.
 
 ## Safety
 
-Local by default. Set `DOCSMITH_ALLOW_NETWORK=1` to enable external providers, and use `DOCSMITH_ROOT` to point MCP at another repository. External calls also need `--confirm`, a provider key and a cost cap. The consent card says exactly what leaves the machine and what it costs.
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required, `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
 
 ## Docs
 

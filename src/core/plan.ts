@@ -161,7 +161,7 @@ function planHighlights(profile: RepoProfile): string[] {
     items.push(`${profile.tests.files} test file${profile.tests.files === 1 ? '' : 's'}${framework}.`);
   }
   if (profile.facts.hasCi) {
-    items.push(`CI: ${profile.ci.length} workflow${profile.ci.length === 1 ? '' : 's'}.`);
+    items.push(`Workflows: ${profile.ci.length}.`);
   }
   if (profile.facts.hasDocker) items.push('Dockerfile included.');
   if (profile.license) items.push(`${profile.license} licensed.`);
@@ -189,8 +189,8 @@ function planInstall(profile: RepoProfile): string | null {
     const build = profile.scripts.some((script) => script.name === 'build') ? pmRun(pm, 'build') : null;
     const cloned = isRepoRoot(profile) ? cloneInstall(profile) : null;
     const entry = profile.entryPoints.find((point) => /cli|bin|mcp/i.test(point));
-    const fallback = entry ? `# no global link? node ${entry} --help` : null;
-    return [cloned ?? pmInstall(pm), build, `${pm} link`, `${bin} --help`, fallback].filter(Boolean).join('\n');
+    const run = entry ? `node ${entry} --help` : `${bin} --help`;
+    return [cloned ?? pmInstall(pm), build, run, '# optional: npm link'].filter(Boolean).join('\n');
   }
 
   const cloned = isRepoRoot(profile) ? cloneInstall(profile) : null;
@@ -267,6 +267,11 @@ function planSections(profile: RepoProfile): PlanSection[] {
     .filter((example) => !isInstallExample(example.code))
     .slice(0, 2);
   usage.forEach((example, index) => {
+    const importsPackage = profile.name ? example.code.includes(profile.name) : false;
+    const text =
+      index === 0 && importsPackage
+        ? `After \`npm link\` in the clone, run \`npm link ${profile.name}\` in your project so the import resolves.`
+        : undefined;
     sections.push({
       id: `usage-${index + 1}`,
       kind: 'code',
@@ -274,19 +279,22 @@ function planSections(profile: RepoProfile): PlanSection[] {
       lang: example.lang,
       code: example.code,
       source: example.source,
+      text,
     });
   });
 
   const mcpBin = profile.bins.find((bin) => /mcp/i.test(bin));
   if (mcpBin) {
     const serverName = profile.name.split('/').pop() || profile.displayName;
+    const mcpEntry = profile.entryPoints.find((point) => /mcp/i.test(point));
+    const mcpCommand = mcpEntry ? `node ${mcpEntry}` : mcpBin;
     sections.push({
       id: 'mcp',
       kind: 'code',
       title: 'MCP server',
       lang: 'bash',
       text: 'Claude Code example. Any MCP client works.',
-      code: `claude mcp add ${serverName} -- ${mcpBin}`,
+      code: `claude mcp add ${serverName} -- ${mcpCommand}`,
     });
   }
 
@@ -332,7 +340,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
     });
   }
 
-  const docs = profile.docs.filter((doc) => !/^README/i.test(doc.path));
+  const docs = profile.docs.filter(
+    (doc) => !/^README/i.test(doc.path) && !/^docs\/README\.md$/i.test(doc.path),
+  );
   if (docs.length > 0) {
     sections.push({
       id: 'docs',
@@ -361,7 +371,8 @@ function planSections(profile: RepoProfile): PlanSection[] {
 export function heroCommand(profile: RepoProfile): string {
   const kind = primaryKind(profile);
   if (kind === 'cli' && profile.bins.length > 0) {
-    return `${profile.bins[0]} --help`;
+    const entry = profile.entryPoints.find((point) => /cli|bin|mcp/i.test(point));
+    return entry ? `node ${entry} --help` : `${profile.bins[0]} --help`;
   }
   if (kind === 'library' && profile.name && !profile.private) return `npm install ${profile.name}`;
   if (kind === 'app' || profile.private) {

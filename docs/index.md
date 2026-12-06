@@ -24,23 +24,23 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 | --- | --- |
 | Scan | Reads `package.json`, scripts, bins, env vars, tests, CI and images. |
 | Plan | Chooses the theme, sections, badges, hero and social card. |
-| Verify | Checks commands, paths, images, versions, env vars and claims. |
+| Verify | Checks commands, paths, images, package version, env vars and zero-dependency claims. |
 
 The render step writes `README.md` and `.docsmith/assets`; commit both.
 
 ## What gets verified
 
-- Commands in fenced blocks: they must exist or be explicitly skipped.
+- Commands in fenced blocks: they must exist or be reported as skipped.
 - Paths and images: local references must resolve.
-- Package version, license and Node range.
-- Dependency and version claims.
-- Environment variables: names must appear in the source.
+- Package version and license.
+- Zero-dependency claims.
+- Environment variables: names in the README must appear in the source.
 - Commands that need network, a global install or an interactive shell are reported as skipped, not failed.
 - The score is Docsmith's local rubric, not an external audit.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, a provider key, `--confirm` and a cost cap.
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required, `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
 
 ## Install
 

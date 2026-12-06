@@ -87,12 +87,15 @@ export function renderReadme(
   const topDemo = plan.hero.assetId === 'demo' && assets.demo ? assets.demo : null;
 
   if (topDemo) {
+    blocks.push(`<h1 align="center">${plan.name}</h1>`);
     blocks.push(`<p align="center"><img src="${topDemo}" alt="${plan.name} — ${plan.tagline}" width="1000"></p>`);
+    blocks.push('<p align="center"><sub>Illustrative terminal demo; the commands and numbers are real.</sub></p>');
   } else if (assets.heroLight || assets.heroDark) {
     const light = assets.heroLight ?? assets.heroDark;
     const dark = assets.heroDark ?? assets.heroLight;
+    blocks.push(`<h1 align="center">${plan.name}</h1>`);
     blocks.push(
-      `<h1 align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${dark}">\n    <img src="${light}" alt="${plan.name} — ${plan.tagline}" width="1200">\n  </picture>\n</h1>`,
+      `<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${dark}">\n    <img src="${light}" alt="${plan.name} — ${plan.tagline}" width="1200">\n  </picture>\n</p>`,
     );
   } else {
     blocks.push(`# ${plan.name}`);
