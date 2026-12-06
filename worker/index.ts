@@ -91,12 +91,25 @@ async function raw(env: Env, repo: string, branch: string, file: string): Promis
 
 async function repoFacts(env: Env, repo: string): Promise<{ info: any; pkg: any; readme: string; docs: string[]; branch: string }> {
   if (!/^[^/]+\/[^/]+$/.test(repo)) throw new Error('Pass repo as owner/name.');
-  const info = await gh(env, `/repos/${repo}`);
-  const branch = info.default_branch ?? 'main';
-  const pkgText = await raw(env, repo, branch, 'package.json');
+  let info: any = { default_branch: 'main', html_url: `https://github.com/${repo}` };
+  try { info = await gh(env, `/repos/${repo}`); } catch { /* API rate limit: use raw files */ }
+  let branch = info.default_branch ?? 'main';
+  let pkgText = await raw(env, repo, branch, 'package.json');
+  if (!pkgText) {
+    for (const candidate of ['main', 'master']) {
+      pkgText = await raw(env, repo, candidate, 'package.json');
+      if (pkgText) { branch = candidate; break; }
+    }
+  }
   let pkg: any = {};
   try { pkg = pkgText ? JSON.parse(pkgText) : {}; } catch { pkg = {}; }
-  const readme = (await raw(env, repo, branch, 'README.md')) || (await raw(env, repo, branch, 'readme.md'));
+  let readme = (await raw(env, repo, branch, 'README.md')) || (await raw(env, repo, branch, 'readme.md'));
+  if (!readme) {
+    for (const candidate of ['main', 'master']) {
+      readme = (await raw(env, repo, candidate, 'README.md')) || (await raw(env, repo, candidate, 'readme.md'));
+      if (readme) { branch = candidate; break; }
+    }
+  }
   const docs = await gh(env, `/repos/${repo}/contents/docs?ref=${branch}`)
     .then((items: any[]) => items.filter((item) => item.type === 'file' && /\.mdx?$/.test(item.name)).map((item) => item.path))
     .catch(() => []);
@@ -346,7 +359,8 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
       return { ok: score.score >= 90, ...score, fixes: score.checks.filter((check) => !check.pass).map((check) => `Improve ${check.id}`) };
     }
     case 'generate_changelog': {
-      const commits = await gh(env, `/repos/${args.repo}/commits?per_page=30`);
+      let commits: any[] = [];
+      try { commits = await gh(env, `/repos/${args.repo}/commits?per_page=30`); } catch { return { commits: 0, sections: {}, note: 'GitHub API is rate-limited or unavailable. Retry later or run the local CLI with a token.' }; }
       const groups: Record<string, string[]> = {};
       for (const commit of commits) {
         const message = String(commit.commit?.message ?? '').split('\n')[0];
