@@ -188,7 +188,10 @@ function planInstall(profile: RepoProfile): string | null {
   const pm = profile.packageManager;
 
   if (kind === 'library' && !profile.private && profile.name) return pmAdd(pm, profile.name);
-  if (kind === 'cli' && !profile.private && profile.name) return `npx ${profile.name} --help`;
+  if (kind === 'cli' && !profile.private && profile.name) {
+    const bin = profile.bins[0];
+    return bin ? `npx -y -p ${profile.name} ${bin} --help` : `npx ${profile.name} --help`;
+  }
 
   const cloned = cloneInstall(profile);
   if (cloned) {
@@ -317,11 +320,17 @@ function planSections(profile: RepoProfile): PlanSection[] {
   return sections;
 }
 
-function heroCommand(profile: RepoProfile): string {
+export function heroCommand(profile: RepoProfile): string {
   const kind = primaryKind(profile);
-  if (kind === 'cli' && profile.bins.length > 0) return `npx ${profile.name} --help`;
-  if (kind === 'library' && profile.name) return `npm install ${profile.name}`;
-  if (kind === 'app') return pmRun(profile.packageManager, 'dev');
+  if (kind === 'cli' && profile.bins.length > 0 && profile.name) {
+    const bin = profile.bins[0];
+    return profile.private ? `${bin} --help` : `npx -y -p ${profile.name} ${bin} --help`;
+  }
+  if (kind === 'library' && profile.name && !profile.private) return `npm install ${profile.name}`;
+  if (kind === 'app' || profile.private) {
+    const runnable = profile.scripts.find((script) => script.name === 'dev' || script.name === 'start');
+    if (runnable) return `${profile.packageManager} run ${runnable.name}`;
+  }
   return 'whoami';
 }
 

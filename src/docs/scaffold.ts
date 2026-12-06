@@ -62,7 +62,9 @@ function installLine(profile: RepoProfile): string | null {
         return `npm install ${profile.name}`;
     }
   }
-  if (kind === 'cli' && profile.bins.length > 0 && !profile.private) return `npx ${profile.name} --help`;
+  if (kind === 'cli' && profile.bins.length > 0 && !profile.private && profile.name) {
+    return `npx -y -p ${profile.name} ${profile.bins[0]} --help`;
+  }
   return pmInstall(profile.packageManager);
 }
 

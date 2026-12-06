@@ -8,7 +8,7 @@ description: "Get Docsmith running."
 ## Install
 
 ```bash
-npx @egytronic/docsmith --help
+npx -y -p @egytronic/docsmith docsmith --help
 ```
 
 ## Run
@@ -31,7 +31,7 @@ console.log(result.markdown);
 ## More examples
 
 ```bash
-npx @egytronic/docsmith init
-npx @egytronic/docsmith verify --ci
-npx @egytronic/docsmith preview
+npx -y -p @egytronic/docsmith docsmith init
+npx -y -p @egytronic/docsmith docsmith verify --ci
+npx -y -p @egytronic/docsmith docsmith preview
 ```

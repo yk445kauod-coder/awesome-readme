@@ -42,7 +42,7 @@ The README Docsmith writes for this repository, rendered from `.docsmith/readme.
 ## Install
 
 ```bash
-npx @egytronic/docsmith --help
+npx -y -p @egytronic/docsmith docsmith --help
 ```
 
 ## Quick start
@@ -57,15 +57,15 @@ console.log(result.markdown);
 ## Usage
 
 ```bash
-npx @egytronic/docsmith init
-npx @egytronic/docsmith verify --ci
-npx @egytronic/docsmith preview
+npx -y -p @egytronic/docsmith docsmith init
+npx -y -p @egytronic/docsmith docsmith verify --ci
+npx -y -p @egytronic/docsmith docsmith preview
 ```
 
 ## Connect to your agent
 
 ```bash
-claude mcp add docsmith -- npx -y @egytronic/docsmith-mcp
+claude mcp add docsmith -- npx -y -p @egytronic/docsmith docsmith-mcp
 ```
 
 ## Try the sample

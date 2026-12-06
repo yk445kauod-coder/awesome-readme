@@ -1,6 +1,6 @@
 import type { Asset, ReadmePlan, RepoProfile } from '../core/types.js';
 import type { RenderAssets } from '../core/render.js';
-import { primaryKind } from '../core/profile.js';
+import { heroCommand } from '../core/plan.js';
 import { getTheme } from '../themes/index.js';
 import { renderHero } from './hero.js';
 import { renderSocial } from './social.js';
@@ -10,14 +10,6 @@ import { saveAsset } from './manifest.js';
 export interface LocalBuildResult {
   assets: Asset[];
   paths: RenderAssets;
-}
-
-function heroCommand(profile: RepoProfile): string {
-  const kind = primaryKind(profile);
-  if (kind === 'cli' && profile.bins.length > 0) return `npx ${profile.name} --help`;
-  if (kind === 'library' && profile.name) return `npm install ${profile.name}`;
-  if (kind === 'app') return `${profile.packageManager} run dev`;
-  return 'whoami';
 }
 
 export function plannedAssetPaths(plan: ReadmePlan): RenderAssets {

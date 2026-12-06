@@ -17,7 +17,7 @@ A documentation workbench for coding agents. Beautiful, verifiable READMEs and d
 ## Install
 
 ```bash
-npx @egytronic/docsmith --help
+npx -y -p @egytronic/docsmith docsmith --help
 ```
 
 ## Next steps

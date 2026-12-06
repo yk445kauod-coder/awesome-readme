@@ -120,7 +120,7 @@
       "kind": "code",
       "title": "Install",
       "lang": "bash",
-      "code": "npx @egytronic/docsmith --help"
+      "code": "npx -y -p @egytronic/docsmith docsmith --help"
     },
     {
       "id": "quickstart",
@@ -135,7 +135,7 @@
       "kind": "code",
       "title": "Usage",
       "lang": "bash",
-      "code": "npx @egytronic/docsmith init\nnpx @egytronic/docsmith verify --ci\nnpx @egytronic/docsmith preview",
+      "code": "npx -y -p @egytronic/docsmith docsmith init\nnpx -y -p @egytronic/docsmith docsmith verify --ci\nnpx -y -p @egytronic/docsmith docsmith preview",
       "source": "README.md"
     },
     {
@@ -143,7 +143,7 @@
       "kind": "code",
       "title": "Connect to your agent",
       "lang": "bash",
-      "code": "claude mcp add docsmith -- npx -y @egytronic/docsmith-mcp",
+      "code": "claude mcp add docsmith -- npx -y -p @egytronic/docsmith docsmith-mcp",
       "source": "README.md"
     },
     {
