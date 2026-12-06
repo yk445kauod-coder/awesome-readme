@@ -93,7 +93,7 @@ Local by default. Set `DOCSMITH_ALLOW_NETWORK=1` to enable external providers, a
 | `scan_repo` | Manifests, scripts, entry points, env vars, CI, tests, docs and images. |
 | `plan_readme` | Theme, narrative, sections, badges and asset list from facts. |
 | `render_readme` | README.md plus the local SVG hero, social card and badges. |
-| `preview_readme` | GitHub-like `.docsmith/preview.html`. |
+| `preview_readme` | GitHub-like local preview page. |
 | `make_hero` | 1200×320 hero banner. |
 | `make_social_preview` | 1280×640 social card. |
 | `make_badges` | Self-contained SVG badges. |
