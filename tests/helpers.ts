@@ -43,7 +43,7 @@ export function libraryFiles(extra: Record<string, string> = {}): Record<string,
   };
 }
 
-export function cliFiles(): Record<string, string> {
+export function cliFiles(extra: Record<string, string> = {}): Record<string, string> {
   return {
     'package.json': JSON.stringify(
       {
@@ -60,6 +60,7 @@ export function cliFiles(): Record<string, string> {
     'bin/cli.js': '#!/usr/bin/env node\nconsole.log("hi");\n',
     'README.md': '# tiny-cli\n',
     LICENSE: 'MIT License\n',
+    ...extra,
   };
 }
 

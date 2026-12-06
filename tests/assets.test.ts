@@ -54,3 +54,15 @@ test('buildLocalAssets writes hero, social, badges and a manifest', (t) => {
   const manifest = readManifest(root);
   assert.ok(manifest.length >= 3);
 });
+
+test('skips hero art when the demo image is the top', (t) => {
+  const root = tempRepo(libraryFiles({ 'docs/assets/demo.gif': 'GIF89a' }));
+  t.after(() => cleanup(root));
+  const profile = scanRepo(root);
+  const plan = planReadme(profile);
+  assert.equal(plan.hero.assetId, 'demo');
+  const result = buildLocalAssets(root, profile, plan);
+  assert.equal(result.paths.heroLight, undefined);
+  assert.ok(result.assets.every((asset) => asset.kind !== 'hero'));
+  assert.ok(result.assets.some((asset) => asset.kind === 'social'));
+});

@@ -287,7 +287,13 @@ function collectImages(files: string[]): string[] {
 function collectExamples(root: string, docs: string[]): CodeExample[] {
   const out: CodeExample[] = [];
   const seen = new Set<string>();
-  const ordered = [...docs].sort((a, b) => (a === 'README.md' ? -1 : b === 'README.md' ? 1 : a.localeCompare(b)));
+  const priority = (doc: string) => {
+    if (doc === 'README.md') return 0;
+    if (/quickstart/i.test(doc)) return 1;
+    if (/^docs\/index\.md$/i.test(doc)) return 2;
+    return 3;
+  };
+  const ordered = [...docs].sort((a, b) => priority(a) - priority(b) || a.localeCompare(b));
   for (const doc of ordered) {
     const text = readText(path.join(root, doc));
     if (!text) continue;
@@ -302,7 +308,7 @@ function collectExamples(root: string, docs: string[]): CodeExample[] {
       if (seen.has(key)) continue;
       seen.add(key);
       out.push({ lang, code, source: doc });
-      if (out.length >= 6) return out;
+      if (out.length >= 12) return out;
     }
   }
   return out;

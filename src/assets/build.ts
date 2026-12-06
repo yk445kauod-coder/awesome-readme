@@ -5,7 +5,7 @@ import { getTheme } from '../themes/index.js';
 import { renderHero } from './hero.js';
 import { renderSocial } from './social.js';
 import { badgeDimensions, renderBadge } from './badge.js';
-import { saveAsset } from './manifest.js';
+import { readManifest, saveAsset, writeManifest } from './manifest.js';
 
 export interface LocalBuildResult {
   assets: Asset[];
@@ -17,9 +17,10 @@ export function plannedAssetPaths(plan: ReadmePlan): RenderAssets {
   for (const badge of plan.badges.filter((item) => item.mode === 'local')) {
     badges[badge.id] = `.docsmith/assets/badge-${badge.id}.svg`;
   }
+  const needsHero = plan.hero.assetId !== 'demo';
   return {
-    heroLight: '.docsmith/assets/hero-light.svg',
-    heroDark: '.docsmith/assets/hero-dark.svg',
+    heroLight: needsHero ? '.docsmith/assets/hero-light.svg' : undefined,
+    heroDark: needsHero ? '.docsmith/assets/hero-dark.svg' : undefined,
     social: '.docsmith/assets/social.svg',
     badges,
   };
@@ -28,42 +29,46 @@ export function plannedAssetPaths(plan: ReadmePlan): RenderAssets {
 export function buildLocalAssets(root: string, profile: RepoProfile, plan: ReadmePlan): LocalBuildResult {
   const theme = getTheme(plan.theme);
   const assets: Asset[] = [];
-  const heroOptions = {
-    name: plan.hero.headline,
-    tagline: plan.hero.tagline,
-    version: profile.version,
-    repoUrl: profile.repoUrl,
-    command: heroCommand(profile),
-  };
+  const needsHero = plan.hero.assetId !== 'demo';
 
-  const heroLight = renderHero(theme, heroOptions, 'light');
-  const heroDark = renderHero(theme, heroOptions, 'dark');
-  assets.push(
-    saveAsset(root, {
-      id: 'hero-light',
-      kind: 'hero',
-      ext: 'svg',
-      content: heroLight,
-      alt: `${plan.name} — ${plan.tagline}`,
-      width: 1200,
-      height: 320,
-      provider: 'local-svg',
-      license: 'MIT',
-    }),
-  );
-  assets.push(
-    saveAsset(root, {
-      id: 'hero-dark',
-      kind: 'hero',
-      ext: 'svg',
-      content: heroDark,
-      alt: `${plan.name} — ${plan.tagline} (dark)`,
-      width: 1200,
-      height: 320,
-      provider: 'local-svg',
-      license: 'MIT',
-    }),
-  );
+  if (needsHero) {
+    const heroOptions = {
+      name: plan.hero.headline,
+      tagline: plan.hero.tagline,
+      version: profile.version,
+      repoUrl: profile.repoUrl,
+      command: heroCommand(profile),
+    };
+
+    const heroLight = renderHero(theme, heroOptions, 'light');
+    const heroDark = renderHero(theme, heroOptions, 'dark');
+    assets.push(
+      saveAsset(root, {
+        id: 'hero-light',
+        kind: 'hero',
+        ext: 'svg',
+        content: heroLight,
+        alt: `${plan.name} — ${plan.tagline}`,
+        width: 1200,
+        height: 320,
+        provider: 'local-svg',
+        license: 'MIT',
+      }),
+    );
+    assets.push(
+      saveAsset(root, {
+        id: 'hero-dark',
+        kind: 'hero',
+        ext: 'svg',
+        content: heroDark,
+        alt: `${plan.name} — ${plan.tagline} (dark)`,
+        width: 1200,
+        height: 320,
+        provider: 'local-svg',
+        license: 'MIT',
+      }),
+    );
+  }
 
   const social = renderSocial(
     theme,
@@ -115,11 +120,14 @@ export function buildLocalAssets(root: string, profile: RepoProfile, plan: Readm
     assets.push(asset);
   }
 
+  const external = readManifest(root).filter((asset) => asset.external);
+  writeManifest(root, [...external, ...assets]);
+
   return {
     assets,
     paths: {
-      heroLight: '.docsmith/assets/hero-light.svg',
-      heroDark: '.docsmith/assets/hero-dark.svg',
+      heroLight: needsHero ? '.docsmith/assets/hero-light.svg' : undefined,
+      heroDark: needsHero ? '.docsmith/assets/hero-dark.svg' : undefined,
       social: '.docsmith/assets/social.svg',
       badges,
     },

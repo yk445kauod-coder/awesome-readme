@@ -1,19 +1,5 @@
 [
   {
-    "id": "badge-language",
-    "kind": "badge",
-    "path": ".docsmith/assets/badge-language.svg",
-    "alt": "Written in TypeScript",
-    "width": 163,
-    "height": 20,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "4e8727fac69435deaba520024388be076c708e494023aa703349bad03485b237",
-    "createdAt": "2026-12-06T14:54:38.778Z",
-    "external": false
-  },
-  {
     "id": "badge-license",
     "kind": "badge",
     "path": ".docsmith/assets/badge-license.svg",
@@ -24,7 +10,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "5d6788aa4b441f7de82b6e146a9b78e72268132f96e324c514572f0eeeb861f7",
-    "createdAt": "2026-12-06T15:28:01.875Z",
+    "createdAt": "2026-12-06T15:40:58.930Z",
     "external": false
   },
   {
@@ -38,7 +24,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "2f1c08d37d1d4b7d52280579740dcac25897988c876db5978ce83b0d0114bbd1",
-    "createdAt": "2026-12-06T15:28:01.876Z",
+    "createdAt": "2026-12-06T15:40:58.932Z",
     "external": false
   },
   {
@@ -52,7 +38,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "881ff6f7ab1b4145594088309b2e45e126c5a961cc245af83558ef27d055ce21",
-    "createdAt": "2026-12-06T15:28:01.875Z",
+    "createdAt": "2026-12-06T15:40:58.931Z",
     "external": false
   },
   {
@@ -66,35 +52,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "42a19f9e6bf2614abf518c32803ea93e58639a2ea32783f349ccb2f2cb80730c",
-    "createdAt": "2026-12-06T15:28:01.875Z",
-    "external": false
-  },
-  {
-    "id": "hero-dark",
-    "kind": "hero",
-    "path": ".docsmith/assets/hero-dark.svg",
-    "alt": "Docsmith — READMEs your coding agent can trust. (dark)",
-    "width": 1200,
-    "height": 320,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "6f661104d04d5bac160eb342d5706a53971787e450cdadb372c2d70e4a6fdf83",
-    "createdAt": "2026-12-06T15:28:01.873Z",
-    "external": false
-  },
-  {
-    "id": "hero-light",
-    "kind": "hero",
-    "path": ".docsmith/assets/hero-light.svg",
-    "alt": "Docsmith — READMEs your coding agent can trust.",
-    "width": 1200,
-    "height": 320,
-    "provider": "local-svg",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "0112c423377c71d5fe4a4d675a4b3d9fd70ebf866c18466b1ef9d1e30b48e683",
-    "createdAt": "2026-12-06T15:28:01.872Z",
+    "createdAt": "2026-12-06T15:40:58.931Z",
     "external": false
   },
   {
@@ -108,7 +66,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "2582c0cb745946965e42a6c0d4d97f71c089d2b87dd68b4f85fc98d84f0e0308",
-    "createdAt": "2026-12-06T15:28:01.874Z",
+    "createdAt": "2026-12-06T15:40:58.929Z",
     "external": false
   }
 ]

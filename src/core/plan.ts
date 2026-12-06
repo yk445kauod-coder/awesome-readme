@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { primaryKind } from './profile.js';
+import { readText } from './fs.js';
 import { runGit } from './git.js';
 import { pmAdd, pmInstall, pmRun, pmTest } from './commands.js';
 import type {
@@ -127,6 +128,23 @@ function aboutText(profile: RepoProfile): string {
   return `${profile.displayName} is a ${profile.language} ${kindWord(primaryKind(profile))}.`;
 }
 
+function docsSection(profile: RepoProfile, title: string): string | null {
+  const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const heading = new RegExp(`^##\\s+${escaped}\\s*$`, 'i');
+  for (const doc of profile.docs) {
+    const text = readText(path.join(profile.root, doc.path));
+    if (!text) continue;
+    const lines = text.split('\n');
+    const start = lines.findIndex((line) => heading.test(line));
+    if (start === -1) continue;
+    const end = lines.findIndex((line, index) => index > start && /^##\s+/.test(line));
+    const body = lines.slice(start + 1, end === -1 ? undefined : end).join('\n').trim();
+    if (!body) continue;
+    return body.length > 1600 ? body.slice(0, 1600).trimEnd() + '\n\n…' : body;
+  }
+  return null;
+}
+
 function planHighlights(profile: RepoProfile): string[] {
   const items: string[] = [];
   if (profile.facts.typescript) {
@@ -202,7 +220,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
   const sections: PlanSection[] = [];
   const kind = primaryKind(profile);
 
-  sections.push({ id: 'why', kind: 'prose', title: `Why ${profile.displayName}`, text: aboutText(profile) });
+  const why =
+    docsSection(profile, `Why ${profile.displayName}`) ?? docsSection(profile, 'Why') ?? aboutText(profile);
+  sections.push({ id: 'why', kind: 'prose', title: `Why ${profile.displayName}`, text: why });
 
   const demoImage =
     profile.images.find((image) => /screenshot|demo|showcase/i.test(image)) ??
@@ -210,6 +230,9 @@ function planSections(profile: RepoProfile): PlanSection[] {
   if (demoImage) {
     sections.push({ id: 'demo', kind: 'asset', title: 'Demo', asset: demoImage, text: 'A look at the project in use.' });
   }
+
+  const how = docsSection(profile, 'How it works');
+  if (how) sections.push({ id: 'how', kind: 'prose', title: 'How it works', text: how });
 
   const highlights = planHighlights(profile);
   if (highlights.length > 0) {
@@ -219,20 +242,29 @@ function planSections(profile: RepoProfile): PlanSection[] {
   const install = planInstall(profile);
   if (install) sections.push({ id: 'install', kind: 'code', title: 'Install', lang: 'bash', code: install });
 
+  const installStem = install ? install.replace(/\s+--help$/, '').trim() : null;
+  const isSetupCommand = (code: string) =>
+    /^(npm|pnpm|yarn|bun)\s+(install|i|ci|test|run|build|start|dev)\b/m.test(code.trim());
+  const isInstallExample = (code: string) => {
+    if (!install) return false;
+    return code.trim() === install.trim() || code.trim() === installStem;
+  };
   const jsExample = profile.examples.find((example) => /^(js|jsx|ts|tsx|javascript|typescript)$/i.test(example.lang));
-  const bashExample = profile.examples.find((example) => /^(bash|sh|shell|console)$/i.test(example.lang));
-  const quickstart = jsExample ?? (kind === 'cli' ? bashExample : undefined);
+  const bashExample = profile.examples.find(
+    (example) =>
+      /^(bash|sh|shell|console)$/i.test(example.lang) &&
+      !isSetupCommand(example.code) &&
+      !isInstallExample(example.code),
+  );
+  const quickstart = kind === 'cli' ? (bashExample ?? jsExample) : (jsExample ?? bashExample);
   if (quickstart) {
     sections.push({ id: 'quickstart', kind: 'code', title: 'Quick start', lang: quickstart.lang, code: quickstart.code, source: quickstart.source });
   }
 
-  const installStem = install ? install.replace(/\s+--help$/, '').trim() : null;
-  const isSetupCommand = (code: string) =>
-    /^(npm|pnpm|yarn|bun)\s+(install|i|ci|test|run|build|start|dev)\b/m.test(code.trim());
   const usage = profile.examples
     .filter((example) => example !== quickstart)
     .filter((example) => !isSetupCommand(example.code))
-    .filter((example) => !install || (example.code.trim() !== install.trim() && example.code.trim() !== installStem))
+    .filter((example) => !isInstallExample(example.code))
     .slice(0, 2);
   usage.forEach((example, index) => {
     sections.push({
@@ -257,6 +289,12 @@ function planSections(profile: RepoProfile): PlanSection[] {
       code: `claude mcp add ${serverName} -- ${mcpBin}`,
     });
   }
+
+  const verified = docsSection(profile, 'What gets verified');
+  if (verified) sections.push({ id: 'verified', kind: 'prose', title: 'What gets verified', text: verified });
+
+  const safety = docsSection(profile, 'Safety');
+  if (safety) sections.push({ id: 'safety', kind: 'prose', title: 'Safety', text: safety });
 
   if (profile.bins.length > 0 && kind !== 'cli') {
     const cli = profile.bins.map((bin) => `${bin} --help`).join('\n');

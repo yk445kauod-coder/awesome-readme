@@ -7,12 +7,40 @@ description: "READMEs your coding agent can trust. Scan a repo, write the README
 
 READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify every command before it ships.
 
+## Why Docsmith
+
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies every command before it ships.
+
 ## Highlights
 
 - Local-first: hero, social card and badges without network.
 - Verifier: commands, paths, images, versions, env vars and claims.
 - 13 MCP tools for Claude Code, Cursor, Codex and OpenHands.
 - Docs for Mintlify, Starlight and Fumadocs.
+
+## How it works
+
+| Step | What it does |
+| --- | --- |
+| Scan | Reads `package.json`, scripts, bins, env vars, tests, CI and images. |
+| Plan | Chooses the theme, sections, badges, hero and social card. |
+| Verify | Checks commands, paths, images, versions, env vars and claims. |
+
+The render step writes `README.md` and `.docsmith/assets`; commit both.
+
+## What gets verified
+
+- Commands in fenced blocks: they must exist or be explicitly skipped.
+- Paths and images: local references must resolve.
+- Package version, license and Node range.
+- Dependency and version claims.
+- Environment variables: names must appear in the source.
+- Commands that need network, a global install or an interactive shell are reported as skipped, not failed.
+- The score is Docsmith's local rubric, not an external audit.
+
+## Safety
+
+Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, a provider key, `--confirm` and a cost cap.
 
 ## Install
 

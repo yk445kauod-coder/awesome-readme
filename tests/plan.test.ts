@@ -75,3 +75,24 @@ test('plans an MCP server section for an MCP bin', (t) => {
   const plan = planReadme(scanRepo(root));
   assert.ok(plan.sections.some((section) => section.id === 'mcp'));
 });
+
+test('pulls a How it works section from the docs', (t) => {
+  const root = tempRepo(libraryFiles({ 'docs/index.md': '# docs\n\n## How it works\n\nScan, plan, verify.\n' }));
+  t.after(() => cleanup(root));
+  const plan = planReadme(scanRepo(root));
+  const how = plan.sections.find((section) => section.id === 'how');
+  assert.ok(how && how.kind === 'prose' && /Scan, plan, verify/.test(how.text ?? ''));
+});
+
+test('uses a CLI example for a CLI quick start', (t) => {
+  const root = tempRepo(
+    cliFiles({
+      'docs/quickstart.md':
+        '# Quick start\n\n## Install\n\n```bash\nnpm install\n```\n\n## Run\n\n```bash\nnode cli.js init\nnode cli.js verify\n```\n',
+    }),
+  );
+  t.after(() => cleanup(root));
+  const plan = planReadme(scanRepo(root));
+  const quickstart = plan.sections.find((section) => section.id === 'quickstart');
+  assert.ok(quickstart && /init/.test(quickstart.code ?? ''));
+});
