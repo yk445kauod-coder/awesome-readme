@@ -33,6 +33,10 @@ node dist/cli.js verify --ci
 3. Add a test for consent, the cost cap and the key check.
 4. Document it in `docs/providers.md`.
 
+## Release
+
+The `Release` workflow publishes to npm. Add an `NPM_TOKEN` repository secret, then run the workflow from the Actions tab.
+
 ## Style
 
 - Sentence case in documentation.
