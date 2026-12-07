@@ -8,9 +8,6 @@ export function renderMotionHtml(spec: NormalizedMotionSpec): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${spec.title.replace(/[<>&]/g, '')} — motion demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root { --bg:${spec.palette.bg}; --panel:${spec.palette.panel}; --ink:${spec.palette.ink}; --muted:${spec.palette.muted}; --line:${spec.palette.line}; --accent:${spec.palette.accent}; --accent2:${spec.palette.accent2}; --score:${spec.palette.score}; --paper:#f7f3ea; --paper-ink:#171512; --paper-muted:#6d655a; --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Inter",ui-sans-serif,system-ui,sans-serif; }
   * { box-sizing:border-box; }
