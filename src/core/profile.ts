@@ -271,7 +271,7 @@ function collectDocs(files: string[]): { path: string; brokenLinks: string[] }[]
 
 function collectImages(files: string[]): string[] {
   const images = files.filter(
-    (f) => IMAGE_EXT.test(f) && !f.startsWith('.docsmith/') && !f.includes('/.docsmith/') && !f.startsWith('examples/'),
+    (f) => IMAGE_EXT.test(f) && !f.startsWith('.awesome-readme/') && !f.includes('/.awesome-readme/') && !f.startsWith('examples/'),
   );
   const score = (f: string): number => {
     let value = 0;

@@ -1,15 +1,15 @@
 ---
 title: "Design"
-description: "The Docsmith design system: palette, type, motion, screenshots and external badges."
+description: "The Awesome README design system: palette, type, motion, screenshots and external badges."
 ---
 
 # Design
 
-Docsmith looks like the thing it produces: a terminal-native, high-contrast README with a lime action color, a cyan signal color, and a pink score. The system is built for GitHub, Mintlify, Starlight and Fumadocs.
+Awesome README looks like the thing it produces: a terminal-native, high-contrast README with a lime action color, a cyan signal color, and a pink score. The system is built for GitHub, Mintlify, Starlight and Fumadocs.
 
 ## Palette
 
-![Docsmith palette](./assets/palette.svg)
+![Awesome README palette](./assets/palette.svg)
 
 | Token | Hex | Role |
 | --- | --- | --- |
@@ -44,11 +44,11 @@ Every animation respects `prefers-reduced-motion: reduce`.
 
 ## Screenshots
 
-![Docsmith design system](./assets/design-board.png)
+![Awesome README design system](./assets/design-board.png)
 
-![Docsmith preview](./assets/preview.png)
+![Awesome README preview](./assets/preview.png)
 
-![Docsmith CLI](./assets/terminal.png)
+![Awesome README CLI](./assets/terminal.png)
 
 ## External services
 

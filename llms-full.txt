@@ -24,7 +24,7 @@
 
 ## Motion demo
 
-<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+<p align="center"><img src=".awesome-readme/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
 
 <p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
 
@@ -56,7 +56,7 @@
 
 <p align="center"><sub>Repository page, captured by thum.io.</sub></p>
 
-<p align="center"><img src=".docsmith/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
+<p align="center"><img src=".awesome-readme/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
 
 <p align="center"><sub>Poster from the launch storyboard.</sub></p>
 
@@ -148,7 +148,7 @@ claude mcp add awesome-readme -- node "$PWD/dist/mcp.js"
 
 ## Safety
 
-Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `AWESOME_README_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `AWESOME_README_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
 
 ## Docs
 
@@ -205,7 +205,7 @@ MIT. Use it in commercial and open-source projects.
 
 <p align="center"><a href="https://github.com/yk445kauod-coder/awesome-readme">github.com/yk445kauod-coder/awesome-readme</a></p>
 
-<sub>README generated and verified with Docsmith.</sub>
+<sub>README generated and verified with Awesome README.</sub>
 
 
 
@@ -279,7 +279,7 @@ The `Release` workflow publishes to npm. Add an `NPM_TOKEN` repository secret, t
 
 ---
 title: "API reference"
-description: "Programmatic and command-line interfaces for Docsmith."
+description: "Programmatic and command-line interfaces for Awesome README."
 ---
 
 # API reference
@@ -292,7 +292,7 @@ node dist/cli.js --help
 node dist/mcp.js
 ```
 
-After `npm link`, the same commands are available as `docsmith` and `docsmith-mcp`.
+After `npm link`, the same commands are available as `awesome-readme` and `awesome-readme-mcp`.
 
 ## Entry points
 
@@ -305,7 +305,7 @@ After `npm link`, the same commands are available as `docsmith` and `docsmith-mc
 ## Example
 
 ```ts
-import { buildReadme } from '@egytronic/docsmith';
+import { buildReadme } from '@egytronic/awesome-readme';
 
 const result = buildReadme(process.cwd(), { write: true });
 console.log(result.markdown);
@@ -363,7 +363,7 @@ MCP: `generate_docs_workflow`. `awesome-readme doctor --fix` also writes this wo
 
 ---
 title: "Configuration"
-description: "Settings and environment variables for Docsmith."
+description: "Settings and environment variables for Awesome README."
 ---
 
 # Configuration
@@ -372,8 +372,8 @@ description: "Settings and environment variables for Docsmith."
 
 | Variable | Used in | Documented |
 | --- | --- | --- |
-| `DOCSMITH_ALLOW_NETWORK` | `src/assets/providers.ts` | Yes |
-| `DOCSMITH_ROOT` | `src/mcp.ts` | Yes |
+| `AWESOME_README_ALLOW_NETWORK` | `src/assets/providers.ts` | Yes |
+| `AWESOME_README_ROOT` | `src/mcp.ts` | Yes |
 
 ## Scripts
 
@@ -416,7 +416,7 @@ MCP: `generate_agent_context`.
 
 ---
 title: "Contributing"
-description: "How to contribute to Docsmith."
+description: "How to contribute to Awesome README."
 ---
 
 # Contributing
@@ -433,7 +433,7 @@ npm test
 
 ## Repository
 
-https://github.com/yk445kauod-coder/docsmith
+https://github.com/yk445kauod-coder/awesome-readme
 
 
 
@@ -443,16 +443,16 @@ https://github.com/yk445kauod-coder/docsmith
 
 ---
 title: "Design"
-description: "The Docsmith design system: palette, type, motion, screenshots and external badges."
+description: "The Awesome README design system: palette, type, motion, screenshots and external badges."
 ---
 
 # Design
 
-Docsmith looks like the thing it produces: a terminal-native, high-contrast README with a lime action color, a cyan signal color, and a pink score. The system is built for GitHub, Mintlify, Starlight and Fumadocs.
+Awesome README looks like the thing it produces: a terminal-native, high-contrast README with a lime action color, a cyan signal color, and a pink score. The system is built for GitHub, Mintlify, Starlight and Fumadocs.
 
 ## Palette
 
-![Docsmith palette](./assets/palette.svg)
+![Awesome README palette](./assets/palette.svg)
 
 | Token | Hex | Role |
 | --- | --- | --- |
@@ -487,11 +487,11 @@ Every animation respects `prefers-reduced-motion: reduce`.
 
 ## Screenshots
 
-![Docsmith design system](./assets/design-board.png)
+![Awesome README design system](./assets/design-board.png)
 
-![Docsmith preview](./assets/preview.png)
+![Awesome README preview](./assets/preview.png)
 
-![Docsmith CLI](./assets/terminal.png)
+![Awesome README CLI](./assets/terminal.png)
 
 ## External services
 
@@ -534,20 +534,20 @@ MCP: `doctor`.
 
 ---
 
-# Docsmith
+# Awesome README
 
 ---
-title: "Docsmith"
+title: "Awesome README"
 description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship."
 ---
 
-# Docsmith
+# Awesome README
 
 READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.
 
-## Why Docsmith
+## Why Awesome README
 
-Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies the commands it can before they ship.
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Awesome README scans the repository, writes the README from facts, and verifies the commands it can before they ship.
 
 ## Highlights
 
@@ -564,7 +564,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 | Plan | Chooses the theme, sections, badges, hero and social card. |
 | Verify | Checks commands, paths, images, package version, env vars and zero-dependency claims. |
 
-The render step writes `README.md` and `.docsmith/assets`; commit both.
+The render step writes `README.md` and `.awesome-readme/assets`; commit both.
 
 ## What gets verified
 
@@ -573,11 +573,11 @@ The render step writes `README.md` and `.docsmith/assets`; commit both.
 - Package version and license.
 - Zero-dependency claims.
 - Environment variables used in the source must appear in the README.
-- The score is Docsmith's local rubric, not an external audit.
+- The score is Awesome README's local rubric, not an external audit.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `AWESOME_README_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `AWESOME_README_ROOT` to point MCP at another repository.
 
 ## MCP tools
 
@@ -600,15 +600,15 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 ## Install
 
 ```bash
-git clone https://github.com/yk445kauod-coder/docsmith.git
-cd docsmith
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
 npm install
 npm run build
 node dist/cli.js --help
 # optional: npm link
 ```
 
-The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+The docs use `awesome-readme` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Next steps
 
@@ -653,7 +653,7 @@ description: "Design an animated project demo from repository facts, render it a
 
 # Motion demos
 
-Docsmith turns a storyboard into a motion demo: an animated SVG, a self-contained HTML player with play/pause/scrub, and a GIF for GitHub. Everything is local and offline. The agent designs the scenes; the tool renders and attaches them.
+Awesome README turns a storyboard into a motion demo: an animated SVG, a self-contained HTML player with play/pause/scrub, and a GIF for GitHub. Everything is local and offline. The agent designs the scenes; the tool renders and attaches them.
 
 ## Quick start
 
@@ -663,18 +663,18 @@ node dist/cli.js motion --auto --format svg,gif,html --attach
 
 The command writes:
 
-- `.docsmith/motion.json` — the editable storyboard.
-- `.docsmith/assets/motion-demo.svg` — the animated SVG.
-- `.docsmith/assets/motion-demo.gif` — the GIF, when Chromium is available.
-- `.docsmith/motion.html` — the player.
-- a `Motion demo` section in `.docsmith/readme.json`, then re-renders `README.md`.
+- `.awesome-readme/motion.json` — the editable storyboard.
+- `.awesome-readme/assets/motion-demo.svg` — the animated SVG.
+- `.awesome-readme/assets/motion-demo.gif` — the GIF, when Chromium is available.
+- `.awesome-readme/motion.html` — the player.
+- a `Motion demo` section in `.awesome-readme/readme.json`, then re-renders `README.md`.
 
 ## Storyboard
 
 ```json
 {
   "version": 1,
-  "title": "Docsmith",
+  "title": "Awesome README",
   "tagline": "READMEs your coding agent can trust.",
   "width": 1200,
   "height": 630,
@@ -691,13 +691,13 @@ The command writes:
     "score": "#f472b6"
   },
   "scenes": [
-    { "kind": "title", "title": "Docsmith", "subtitle": "READMEs your coding agent can trust." },
+    { "kind": "title", "title": "Awesome README", "subtitle": "READMEs your coding agent can trust." },
     { "kind": "terminal", "title": "One command, real checks", "lines": [
-      { "text": "$ docsmith init", "tone": "prompt" },
+      { "text": "$ awesome-readme init", "tone": "prompt" },
       { "text": "✔ README written to README.md", "tone": "ok" },
-      { "text": "$ docsmith verify", "tone": "prompt" },
+      { "text": "$ awesome-readme verify", "tone": "prompt" },
       { "text": "pass 50 · fail 0", "tone": "info" },
-      { "text": "$ docsmith score", "tone": "prompt" },
+      { "text": "$ awesome-readme score", "tone": "prompt" },
       { "text": "100/100  grade A", "tone": "score" }
     ] },
     { "kind": "stats", "title": "What ships", "stats": [
@@ -731,7 +731,7 @@ Scenes accept an optional `duration` in seconds. `duration` on the spec scales t
 node dist/cli.js motion --dry-run
 
 # use a storyboard designed by an agent
-node dist/cli.js motion --spec .docsmith/motion.json --format svg,gif,html --attach
+node dist/cli.js motion --spec .awesome-readme/motion.json --format svg,gif,html --attach
 
 # attach at the top and override the storyboard facts
 node dist/cli.js motion --auto --attach --position 0 \
@@ -754,7 +754,7 @@ The auto storyboard reads the repository: the entry point and bins for terminal 
 
 ## GIF
 
-The GIF uses headless Chromium to capture frames from the HTML player and `gifenc` to encode them. Set `CHROME_PATH` or `CHROMIUM_PATH` if Chromium is not on `PATH`. Without Chromium, Docsmith still writes the animated SVG and the HTML player and returns a warning.
+The GIF uses headless Chromium to capture frames from the HTML player and `gifenc` to encode them. Set `CHROME_PATH` or `CHROMIUM_PATH` if Chromium is not on `PATH`. Without Chromium, Awesome README still writes the animated SVG and the HTML player and returns a warning.
 
 ## Accessibility
 
@@ -783,15 +783,15 @@ awesome-readme motion --template launch --attach
 
 ```bash
 awesome-readme motion --poster
-awesome-readme motion poster --spec .docsmith/motion.json --time 8
+awesome-readme motion poster --spec .awesome-readme/motion.json --time 8
 ```
 
-Writes `.docsmith/assets/motion-poster.png` for a social card or a static fallback.
+Writes `.awesome-readme/assets/motion-poster.png` for a social card or a static fallback.
 
 ## Validate, detach, list
 
 ```bash
-awesome-readme motion validate --spec .docsmith/motion.json
+awesome-readme motion validate --spec .awesome-readme/motion.json
 awesome-readme motion detach
 awesome-readme motion templates
 ```
@@ -811,7 +811,7 @@ description: "Local and external providers, consent, cost caps and caching."
 
 # Asset providers
 
-Docsmith generates assets locally by default. External providers are opt-in and never run on their own.
+Awesome README generates assets locally by default. External providers are opt-in and never run on their own.
 
 ## Local providers
 
@@ -834,7 +834,7 @@ Local assets are deterministic SVGs. The same request produces the same file, so
 | `quickchart` | chart | none | free tier | the chart source |
 | `shields` | badge | none | free | the badge text |
 
-`replicate-image`, `fal-image` and `stability-image` are declared in the registry but not implemented in v1. `docsmith providers` marks them accordingly.
+`replicate-image`, `fal-image` and `stability-image` are declared in the registry but not implemented in v1. `awesome-readme providers` marks them accordingly.
 
 Estimates are estimates. Check the provider's current pricing before a large batch.
 
@@ -842,21 +842,21 @@ Estimates are estimates. Check the provider's current pricing before a large bat
 
 External calls are gated by four checks:
 
-1. Network is off unless you pass `--allow-network` or set `DOCSMITH_ALLOW_NETWORK=1`.
+1. Network is off unless you pass `--allow-network` or set `AWESOME_README_ALLOW_NETWORK=1`.
 2. The first call returns a consent card. Nothing is sent until you pass `--confirm`.
 3. The estimate must be at or below `--max-cost` (default `0`).
 4. The provider key must be set in the environment.
 
-Successful responses are cached in `.docsmith/cache/assets/` by a hash of the request. Delete that folder to refresh. If an external call fails and the kind has a local equivalent, Docsmith uses the local asset and returns the provider error.
+Successful responses are cached in `.awesome-readme/cache/assets/` by a hash of the request. Delete that folder to refresh. If an external call fails and the kind has a local equivalent, Awesome README uses the local asset and returns the provider error.
 
 ## Commands
 
 ```bash
-docsmith providers
+awesome-readme providers
 ```
 
 ```bash
-docsmith --allow-network --max-cost 0.10 assets generate hero \
+awesome-readme --allow-network --max-cost 0.10 assets generate hero \
   --provider openai-image \
   --prompt "a calm terminal gradient, no text" \
   --style terminal \
@@ -864,7 +864,7 @@ docsmith --allow-network --max-cost 0.10 assets generate hero \
 ```
 
 ```bash
-docsmith assets list
+awesome-readme assets list
 ```
 
 The same operations are exposed as MCP tools: `list_providers`, `generate_asset`, `make_hero`, `make_social_preview` and `make_badges`.
@@ -877,7 +877,7 @@ The same operations are exposed as MCP tools: `list_providers`, `generate_asset`
 
 ---
 title: "Quick start"
-description: "Get Docsmith running from source."
+description: "Get Awesome README running from source."
 ---
 
 # Quick start
@@ -885,15 +885,15 @@ description: "Get Docsmith running from source."
 ## Install
 
 ```bash
-git clone https://github.com/yk445kauod-coder/docsmith.git
-cd docsmith
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
 npm install
 npm run build
 node dist/cli.js --help
 # optional: npm link
 ```
 
-The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+The docs use `awesome-readme` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Run
 
@@ -906,7 +906,7 @@ npm test
 ## Example
 
 ```ts
-import { buildReadme } from '@egytronic/docsmith';
+import { buildReadme } from '@egytronic/awesome-readme';
 
 const result = buildReadme(process.cwd(), { write: true });
 console.log(result.markdown);
@@ -975,7 +975,7 @@ This folder is plain Markdown.
 
 ## Motion demo
 
-<p align="center"><img src=".docsmith/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+<p align="center"><img src=".awesome-readme/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
 
 <p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
 
@@ -1007,7 +1007,7 @@ This folder is plain Markdown.
 
 <p align="center"><sub>Repository page, captured by thum.io.</sub></p>
 
-<p align="center"><img src=".docsmith/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
+<p align="center"><img src=".awesome-readme/assets/motion-poster.png" alt="Awesome README motion poster" width="1000"></p>
 
 <p align="center"><sub>Poster from the launch storyboard.</sub></p>
 
@@ -1099,7 +1099,7 @@ claude mcp add awesome-readme -- node "$PWD/dist/mcp.js"
 
 ## Safety
 
-Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `AWESOME_README_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `AWESOME_README_ROOT` to point MCP at another repository. Set `CHROME_PATH` or `CHROMIUM_PATH` to use a non-default Chromium for GIF motion demos.
 
 ## Docs
 
@@ -1156,4 +1156,4 @@ MIT. Use it in commercial and open-source projects.
 
 <p align="center"><a href="https://github.com/yk445kauod-coder/awesome-readme">github.com/yk445kauod-coder/awesome-readme</a></p>
 
-<sub>README generated and verified with Docsmith.</sub>
+<sub>README generated and verified with Awesome README.</sub>

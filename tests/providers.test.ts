@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { generateAsset, listProviders } from '../src/assets/providers.js';
 import { DEFAULT_CONFIG } from '../src/core/config.js';
-import type { DocsmithConfig } from '../src/core/types.js';
+import type { AwesomeReadmeConfig } from '../src/core/types.js';
 import { cleanup, tempRepo } from './helpers.js';
 
-function config(overrides: Partial<DocsmithConfig> = {}): DocsmithConfig {
+function config(overrides: Partial<AwesomeReadmeConfig> = {}): AwesomeReadmeConfig {
   return { ...structuredClone(DEFAULT_CONFIG), ...overrides };
 }
 

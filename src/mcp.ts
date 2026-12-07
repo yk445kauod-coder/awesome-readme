@@ -21,7 +21,7 @@ import type { AssetKind, ThemeName } from './core/types.js';
 const server = new McpServer({ name: 'awesome-readme', version });
 
 function rootOf(root: string | undefined): string {
-  return path.resolve(root ?? process.env.DOCSMITH_ROOT ?? process.cwd());
+  return path.resolve(root ?? process.env.AWESOME_README_ROOT ?? process.cwd());
 }
 
 function text(value: unknown, isError = false) {
@@ -86,7 +86,7 @@ server.registerTool(
   {
     title: 'Render README',
     description:
-      'Render README.md from .docsmith/readme.json (or a fresh plan), generate the local SVG hero, social card and badges, and write .docsmith/. Pass write=false to preview without touching files.',
+      'Render README.md from .awesome-readme/readme.json (or a fresh plan), generate the local SVG hero, social card and badges, and write .awesome-readme/. Pass write=false to preview without touching files.',
     inputSchema: {
       root: z.string().optional(),
       theme: z.enum(['minimal', 'bold', 'terminal', 'editorial', 'playful']).optional(),
@@ -118,7 +118,7 @@ server.registerTool(
   'preview_readme',
   {
     title: 'Preview README',
-    description: 'Write .docsmith/preview.html that approximates GitHub rendering, and return its path.',
+    description: 'Write .awesome-readme/preview.html that approximates GitHub rendering, and return its path.',
     inputSchema: { root: z.string().optional() },
   },
   async ({ root }) => {
@@ -415,7 +415,7 @@ server.registerTool(
   'attach_motion_demo',
   {
     title: 'Attach motion demo',
-    description: 'Insert a rendered motion demo into .docsmith/readme.json and re-render README.md.',
+    description: 'Insert a rendered motion demo into .awesome-readme/readme.json and re-render README.md.',
     inputSchema: {
       root: z.string().optional(),
       path: z.string(),
@@ -494,7 +494,7 @@ server.registerTool(
   'detach_motion_demo',
   {
     title: 'Detach motion demo',
-    description: 'Remove the motion demo section from .docsmith/readme.json and re-render README.md.',
+    description: 'Remove the motion demo section from .awesome-readme/readme.json and re-render README.md.',
     inputSchema: { root: z.string().optional() },
   },
   async ({ root }) => {
@@ -670,6 +670,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error('docsmith-mcp failed:', error);
+  console.error('awesome-readme-mcp failed:', error);
   process.exit(1);
 });

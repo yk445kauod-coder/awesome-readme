@@ -1,0 +1,30 @@
+[
+  {
+    "id": "motion-demo",
+    "kind": "motion",
+    "path": ".awesome-readme/assets/motion-demo.gif",
+    "alt": "Brag motion demo",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "f837a3fd5ce022ed478e3299005ca492025b234d40036865083e9463bf09fb8f",
+    "createdAt": "2026-12-06T22:04:15.123Z",
+    "external": false
+  },
+  {
+    "id": "motion-poster",
+    "kind": "motion",
+    "path": ".awesome-readme/assets/motion-poster.png",
+    "alt": "Brag motion poster",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "14f8ca738d89bf5e2ed91b72e42e404f118663a53787520b5294d8d21841b1ba",
+    "createdAt": "2026-12-06T22:04:16.221Z",
+    "external": false
+  }
+]

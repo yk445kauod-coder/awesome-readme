@@ -27,7 +27,7 @@ function nameSize(name: string): number {
 }
 
 function svg(width: number, height: number, title: string, desc: string, body: string): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="docsmith-title docsmith-desc"><title id="docsmith-title">${escapeXml(title)}</title><desc id="docsmith-desc">${escapeXml(desc)}</desc>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="awesome-readme-title awesome-readme-desc"><title id="awesome-readme-title">${escapeXml(title)}</title><desc id="awesome-readme-desc">${escapeXml(desc)}</desc>${body}</svg>`;
 }
 
 function minimal(theme: Theme, opts: HeroOptions, mode: 'light' | 'dark'): string {
@@ -80,13 +80,13 @@ function terminal(theme: Theme, opts: HeroOptions, mode: 'light' | 'dark'): stri
   const tagline = truncate(opts.tagline, 78);
   const version = opts.version ?? '0.0.0';
   const command = opts.command ?? `whoami`;
-  const anim = `<style>@keyframes docsmith-blink{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes docsmith-pulse{0%,100%{opacity:1}50%{opacity:.25}}.docsmith-cursor{animation:docsmith-blink 1.1s step-end infinite}.docsmith-dot{animation:docsmith-pulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.docsmith-cursor,.docsmith-dot{animation:none}}</style>`;
+  const anim = `<style>@keyframes awesome-readme-blink{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes awesome-readme-pulse{0%,100%{opacity:1}50%{opacity:.25}}.awesome-readme-cursor{animation:awesome-readme-blink 1.1s step-end infinite}.awesome-readme-dot{animation:awesome-readme-pulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.awesome-readme-cursor,.awesome-readme-dot{animation:none}}</style>`;
   return svg(1200, 320, opts.name, opts.tagline, `
 ${anim}
 <rect width="1200" height="320" fill="${bg}"/>
 <rect width="1200" height="44" fill="#161b22"/>
 <circle cx="28" cy="22" r="6" fill="#ff5f56"/><circle cx="48" cy="22" r="6" fill="#ffbd2e"/><circle cx="68" cy="22" r="6" fill="#27c93f"/>
-<circle class="docsmith-dot" cx="1140" cy="22" r="5" fill="${accent}"/>
+<circle class="awesome-readme-dot" cx="1140" cy="22" r="5" fill="${accent}"/>
 <text x="600" y="27" text-anchor="middle" font-family="${escapeXml(theme.font.mono)}" font-size="14" fill="${muted}">${escapeXml(title)} \u2014 bash</text>
 <text x="40" y="104" font-family="${escapeXml(theme.font.mono)}" font-size="22" fill="${accent}">$ ${escapeXml(command)}</text>
 <text x="40" y="140" font-family="${escapeXml(theme.font.mono)}" font-size="22" fill="${ink}">&gt; ${escapeXml(title)}</text>
@@ -94,7 +94,7 @@ ${anim}
 <text x="40" y="224" font-family="${escapeXml(theme.font.mono)}" font-size="18" fill="${ink}">&gt; ${escapeXml(tagline)}</text>
 <text x="40" y="278" font-family="${escapeXml(theme.font.mono)}" font-size="18" fill="${accent}">$ version</text>
 <text x="40" y="304" font-family="${escapeXml(theme.font.mono)}" font-size="16" fill="${muted}">&gt; v${escapeXml(version)}</text>
-<rect class="docsmith-cursor" x="1180" y="196" width="10" height="22" fill="${accent}"/>
+<rect class="awesome-readme-cursor" x="1180" y="196" width="10" height="22" fill="${accent}"/>
 <g stroke="${line}" stroke-width="1" opacity="0.4"><line x1="0" y1="284" x2="1180" y2="284"/></g>
 `);
 }

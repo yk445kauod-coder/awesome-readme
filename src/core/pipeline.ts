@@ -10,10 +10,10 @@ import { writePreview } from './preview.js';
 import { scanRepo } from './profile.js';
 import { getTheme } from '../themes/index.js';
 import { buildLocalAssets, plannedAssetPaths } from '../assets/build.js';
-import type { DocsmithConfig, ReadmePlan, RepoProfile, VerifyResult } from './types.js';
+import type { AwesomeReadmeConfig, ReadmePlan, RepoProfile, VerifyResult } from './types.js';
 
 export interface BuildOptions extends PlanOptions {
-  config?: DocsmithConfig;
+  config?: AwesomeReadmeConfig;
   existingPlan?: ReadmePlan | null;
   write?: boolean;
 }
@@ -24,12 +24,12 @@ export interface BuildResult {
   plan: ReadmePlan;
   markdown: string;
   readmePath: string;
-  config: DocsmithConfig;
+  config: AwesomeReadmeConfig;
   assets: RenderAssets;
 }
 
 export function readPlan(root: string): ReadmePlan | null {
-  return readJson<ReadmePlan>(path.join(root, '.docsmith', 'readme.json'));
+  return readJson<ReadmePlan>(path.join(root, '.awesome-readme', 'readme.json'));
 }
 
 export function buildReadme(rootInput: string, options: BuildOptions = {}): BuildResult {
@@ -99,8 +99,8 @@ export function buildReadme(rootInput: string, options: BuildOptions = {}): Buil
   const readmePath = path.join(root, 'README.md');
   if (options.write !== false) {
     writeText(readmePath, markdown);
-    writeJson(path.join(root, '.docsmith', 'readme.json'), plan);
-    if (!exists(path.join(root, '.docsmith', 'config.json'))) {
+    writeJson(path.join(root, '.awesome-readme', 'readme.json'), plan);
+    if (!exists(path.join(root, '.awesome-readme', 'config.json'))) {
       const defaults = loadConfig(root);
       saveConfig(root, { ...defaults, theme: plan.theme, audience: plan.audience });
     }

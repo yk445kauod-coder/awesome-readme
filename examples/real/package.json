@@ -1,0 +1,17 @@
+{
+  "name": "hello-awesome",
+  "version": "1.0.0",
+  "description": "A tiny CLI that greets you by name.",
+  "type": "module",
+  "bin": {
+    "hello-awesome": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

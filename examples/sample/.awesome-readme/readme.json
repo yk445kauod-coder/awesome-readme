@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "name": "Awesome README Demo",
+  "packageName": "awesome-readme-demo",
+  "tagline": "A tiny sample repository used by the Awesome README demo.",
+  "audience": "developers",
+  "theme": "editorial",
+  "badges": [
+    {
+      "id": "version",
+      "label": "version",
+      "value": "v1.0.0",
+      "color": "#2563eb",
+      "mode": "local",
+      "alt": "Version 1.0.0"
+    },
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "MIT license"
+    },
+    {
+      "id": "deps",
+      "label": "deps",
+      "value": "0",
+      "color": "#111827",
+      "mode": "local",
+      "alt": "Zero runtime dependencies"
+    },
+    {
+      "id": "score",
+      "label": "README",
+      "value": "90/100",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "README score 90/100"
+    }
+  ],
+  "hero": {
+    "headline": "Awesome README Demo",
+    "tagline": "A tiny sample repository used by the Awesome README demo.",
+    "assetId": "hero"
+  },
+  "sections": [
+    {
+      "id": "why",
+      "kind": "prose",
+      "title": "Why Awesome README Demo",
+      "text": "A tiny sample repository used by the Awesome README demo."
+    },
+    {
+      "id": "highlights",
+      "kind": "list",
+      "title": "Highlights",
+      "items": [
+        "JavaScript source.",
+        "No runtime dependencies.",
+        "1 test file (node:test).",
+        "MIT licensed."
+      ]
+    },
+    {
+      "id": "install",
+      "kind": "code",
+      "title": "Install",
+      "lang": "bash",
+      "code": "npm install"
+    },
+    {
+      "id": "quickstart",
+      "kind": "code",
+      "title": "Quick start",
+      "lang": "js",
+      "code": "import { greet } from './src/index.js';\n\nconsole.log(greet('Awesome README'));",
+      "source": "README.md"
+    },
+    {
+      "id": "development",
+      "kind": "details",
+      "title": "Development",
+      "text": "Scripts and commands",
+      "code": "| Script | Command |\n| --- | --- |\n| `start` | `node src/index.js` |\n| `test` | `node --test` |\n\n```bash\nnpm install\nnpm test\n```"
+    },
+    {
+      "id": "contributing",
+      "kind": "prose",
+      "title": "Contributing",
+      "text": "Contributions are welcome. Open an issue before a large change, then run the development checks above."
+    },
+    {
+      "id": "license",
+      "kind": "prose",
+      "title": "License",
+      "text": "Released under the MIT license."
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "hero",
+      "style": "editorial",
+      "alt": "Awesome README Demo — A tiny sample repository used by the Awesome README demo."
+    },
+    {
+      "id": "social",
+      "kind": "social",
+      "alt": "Awesome README Demo social preview"
+    }
+  ]
+}

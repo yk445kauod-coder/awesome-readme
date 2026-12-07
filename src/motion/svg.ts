@@ -222,7 +222,7 @@ export function renderMotionSvg(spec: NormalizedMotionSpec): string {
   <ellipse cx="${spec.width * 0.86}" cy="120" rx="260" ry="180" fill="${p.accent2}" opacity=".08" filter="blur(30px)"/>
   <g>
     <circle cx="42" cy="38" r="6" fill="${p.accent}"/>
-    <text x="58" y="43" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600" letter-spacing="2" fill="${p.muted}">DOCSMITH · MOTION</text>
+    <text x="58" y="43" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600" letter-spacing="2" fill="${p.muted}">AWESOME README · MOTION</text>
     <text x="${spec.width - 42}" y="43" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="${p.muted}">${escapeXml(truncate(spec.meta ?? `${spec.width}×${spec.height} · ${spec.fps}fps`, 60))}</text>
   </g>
   ${groups}

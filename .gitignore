@@ -1,11 +1,11 @@
 node_modules
 dist
-.docsmith/cache
-.docsmith/consent.json
+.awesome-readme/cache
+.awesome-readme/consent.json
 .DS_Store
 *.log
-.docsmith/preview.html
+.awesome-readme/preview.html
 .openhands/
-**/.docsmith/preview.html
-**/.docsmith/cache/
-**/.docsmith/consent.json
+**/.awesome-readme/preview.html
+**/.awesome-readme/cache/
+**/.awesome-readme/consent.json

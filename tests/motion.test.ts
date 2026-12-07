@@ -67,7 +67,7 @@ test('renders an animated SVG and a player', () => {
 });
 
 test('renders and attaches a motion demo', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'docsmith-motion-'));
+  const root = await mkdtemp(path.join(tmpdir(), 'awesome-readme-motion-'));
   await writeFile(
     path.join(root, 'package.json'),
     JSON.stringify(
@@ -101,7 +101,7 @@ test('renders and attaches a motion demo', async () => {
   const readme = await readFile(path.join(root, 'README.md'), 'utf8');
   assert.match(readme, /## Motion demo/);
   assert.match(readme, /motion-demo\.svg/);
-  const plan = JSON.parse(await readFile(path.join(root, '.docsmith', 'readme.json'), 'utf8')) as {
+  const plan = JSON.parse(await readFile(path.join(root, '.awesome-readme', 'readme.json'), 'utf8')) as {
     sections: { id: string }[];
   };
   assert.ok(plan.sections.some((section) => section.id === 'motion-demo'));
@@ -112,7 +112,7 @@ test('encodes a GIF when Chromium is available', async (t) => {
     t.skip('Chromium is not available');
     return;
   }
-  const root = await mkdtemp(path.join(tmpdir(), 'docsmith-motion-gif-'));
+  const root = await mkdtemp(path.join(tmpdir(), 'awesome-readme-motion-gif-'));
   await writeFile(
     path.join(root, 'package.json'),
     JSON.stringify({ name: 'motion-gif-fixture', version: '1.0.0', description: 'A GIF fixture.', license: 'MIT' }, null, 2),
@@ -149,7 +149,7 @@ test('validates storyboards', () => {
 });
 
 test('detaches the motion demo section', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'docsmith-detach-'));
+  const root = await mkdtemp(path.join(tmpdir(), 'awesome-readme-detach-'));
   await writeFile(
     path.join(root, 'package.json'),
     JSON.stringify({ name: 'detach-fixture', version: '1.0.0', description: 'A detach fixture.', license: 'MIT' }, null, 2),
@@ -167,7 +167,7 @@ test('renders a poster when Chromium is available', async (t) => {
     t.skip('Chromium is not available');
     return;
   }
-  const root = await mkdtemp(path.join(tmpdir(), 'docsmith-poster-'));
+  const root = await mkdtemp(path.join(tmpdir(), 'awesome-readme-poster-'));
   await writeFile(
     path.join(root, 'package.json'),
     JSON.stringify({ name: 'poster-fixture', version: '1.0.0', description: 'A poster fixture.', license: 'MIT' }, null, 2),

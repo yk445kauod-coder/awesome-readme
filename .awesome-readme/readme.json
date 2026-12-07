@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "name": "Awesome README",
+  "packageName": "@egytronic/awesome-readme",
+  "tagline": "READMEs your coding agent can trust.",
+  "audience": "developers",
+  "theme": "terminal",
+  "badges": [
+    {
+      "id": "ci",
+      "label": "CI",
+      "value": "passing",
+      "color": "#3fb950",
+      "mode": "live",
+      "url": "https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main",
+      "alt": "CI passing"
+    },
+    {
+      "id": "release",
+      "label": "release",
+      "value": "v0.1.0",
+      "color": "#0ea5e9",
+      "mode": "live",
+      "url": "https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9",
+      "alt": "Release v0.1.0"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "63 passing",
+      "color": "#2ea043",
+      "mode": "live",
+      "url": "https://img.shields.io/badge/tests-63%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white",
+      "alt": "63 tests passing"
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "value": "5.7",
+      "color": "#3178c6",
+      "mode": "live",
+      "url": "https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white",
+      "alt": "TypeScript 5.7"
+    },
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "#a3e635",
+      "mode": "live",
+      "url": "https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge",
+      "alt": "MIT license"
+    },
+    {
+      "id": "score",
+      "label": "README",
+      "value": "100/100",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "README score 100/100"
+    }
+  ],
+  "hero": {
+    "headline": "Awesome README",
+    "tagline": "READMEs your coding agent can trust.",
+    "assetId": "demo"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": "What it does",
+      "text": "Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 29-tool hosted MCP.",
+      "code": "node dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\nnode dist/cli.js motion --template brag",
+      "kind": "code",
+      "lang": "bash"
+    },
+    {
+      "id": "why",
+      "title": "Why it exists",
+      "text": "READMEs rot. Commands break. Numbers get invented. Agents repeat all of it with confidence. Awesome README treats docs like a test suite: deterministic, inspectable and honest about what it does not know.",
+      "kind": "prose"
+    },
+    {
+      "id": "how",
+      "title": "How it works",
+      "text": "| Step | What it does |\n| --- | --- |\n| Scan | Manifest, scripts, bins, env, CI, tests, docs and images. |\n| Plan | Sections, badges and commands from the facts. |\n| Render | Markdown, preview, hero, social card and badges. |\n| Verify | Safe commands, local links, images and claims. |\n| Score | 0–100 with concrete fixes. |\n| Motion | Storyboard to SVG, HTML player, GIF and poster. |",
+      "kind": "prose"
+    },
+    {
+      "id": "motion",
+      "title": "Motion studio",
+      "text": "<p align=\"center\"><img src=\".awesome-readme/assets/motion-demo.gif\" alt=\"Awesome README motion demo\" width=\"1000\"></p>\n<p align=\"center\"><sub>Launch storyboard — generated from this repository.</sub></p>\n<p align=\"center\"><a href=\"https://awesome-readme-gallery.pages.dev\"><strong>Open the landing page</strong></a> · <a href=\"https://awesome-readme-gallery.pages.dev/brag/player.html\"><strong>Watch the brag launch cut</strong></a></p>",
+      "kind": "prose"
+    },
+    {
+      "id": "mcp",
+      "title": "MCP",
+      "text": "The hosted MCP is on Cloudflare Workers. 29 tools: scan, plan, render, verify, score, motion, doctor, llms.txt, AGENTS.md and docs. No AI keys are used by default; external launch-video providers are opt-in.",
+      "code": "{\n  \"mcpServers\": {\n    \"awesome-readme\": {\n      \"type\": \"http\",\n      \"url\": \"https://awesome-readme-mcp.yk445kauod.workers.dev/mcp\"\n    }\n  }\n}",
+      "kind": "code",
+      "lang": "json"
+    },
+    {
+      "id": "examples",
+      "title": "Real examples",
+      "text": "These are runnable, not screenshots:\n\n- [examples/real](examples/real) — a real CLI that the tool scans, verifies and scores. Run `bash examples/real/run.sh`.\n- [examples/mcp-client](examples/mcp-client) — a real JSON-RPC client for the hosted MCP. Run `node examples/mcp-client/client.mjs`.\n- [examples/preview](examples/preview) — the landing page and five motion demos.",
+      "kind": "prose"
+    },
+    {
+      "id": "install",
+      "title": "Install",
+      "text": "From source:",
+      "code": "git clone https://github.com/yk445kauod-coder/awesome-readme\ncd awesome-readme\nnpm install\nnpm run build\nnode dist/cli.js --help",
+      "language": "bash",
+      "kind": "code",
+      "lang": "bash"
+    },
+    {
+      "id": "docs",
+      "title": "Docs",
+      "text": "[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)",
+      "kind": "prose"
+    },
+    {
+      "id": "usage",
+      "title": "Usage",
+      "text": "Run the CLI from the repository root:",
+      "code": "node dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\nnode dist/cli.js motion --template brag",
+      "language": "bash",
+      "kind": "code",
+      "lang": "bash"
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "text": "`npm test` runs 63 tests. `node dist/cli.js verify` checks the README and commands; `score` returns 100/100.",
+      "kind": "prose"
+    },
+    {
+      "id": "env",
+      "title": "Environment",
+      "text": "`AWESOME_README_ROOT` points the MCP at another repository. `AWESOME_README_ALLOW_NETWORK=1` enables opt-in external asset providers. `CHROME_PATH` or `CHROMIUM_PATH` selects Chromium for GIF motion. `OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are optional external asset providers. No AI keys are used by default.",
+      "kind": "prose"
+    },
+    {
+      "id": "license",
+      "title": "License",
+      "text": "MIT. See [LICENSE](LICENSE).",
+      "kind": "prose"
+    },
+    {
+      "id": "status",
+      "title": "Status",
+      "text": "63 tests · 74 pass · 0 fail · 0 warn · 6 skip · 100/100 · 29 MCP tools · MIT.",
+      "kind": "prose"
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "hero",
+      "style": "terminal",
+      "alt": "Awesome README — READMEs your coding agent can trust."
+    },
+    {
+      "id": "social",
+      "kind": "social",
+      "alt": "Awesome README social preview"
+    }
+  ],
+  "title": "Awesome README"
+}

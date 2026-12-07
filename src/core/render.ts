@@ -127,7 +127,7 @@ export function renderReadme(
   }
 
   if (options.footer !== false) {
-    blocks.push(`<sub>README generated and verified with Docsmith.</sub>`);
+    blocks.push(`<sub>README generated and verified with Awesome README.</sub>`);
   }
 
   return blocks.filter(Boolean).join('\n\n') + '\n';

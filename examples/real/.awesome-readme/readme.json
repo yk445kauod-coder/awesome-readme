@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "Hello Awesome",
+  "packageName": "hello-awesome",
+  "tagline": "A tiny CLI that greets you by name.",
+  "audience": "developers",
+  "theme": "terminal",
+  "badges": [
+    {
+      "id": "version",
+      "label": "version",
+      "value": "v1.0.0",
+      "color": "#2563eb",
+      "mode": "local",
+      "alt": "Version 1.0.0"
+    },
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "#16a34a",
+      "mode": "local",
+      "alt": "MIT license"
+    },
+    {
+      "id": "node",
+      "label": "node",
+      "value": ">=20",
+      "color": "#339933",
+      "mode": "local",
+      "alt": "Node >=20"
+    },
+    {
+      "id": "deps",
+      "label": "deps",
+      "value": "0",
+      "color": "#111827",
+      "mode": "local",
+      "alt": "Zero runtime dependencies"
+    },
+    {
+      "id": "score",
+      "label": "README",
+      "value": "85/100",
+      "color": "#f59e0b",
+      "mode": "local",
+      "alt": "README score 85/100"
+    }
+  ],
+  "hero": {
+    "headline": "Hello Awesome",
+    "tagline": "A tiny CLI that greets you by name.",
+    "assetId": "hero"
+  },
+  "sections": [
+    {
+      "id": "why",
+      "kind": "prose",
+      "title": "Why Hello Awesome",
+      "text": "A tiny CLI that greets you by name."
+    },
+    {
+      "id": "highlights",
+      "kind": "list",
+      "title": "Highlights",
+      "items": [
+        "JavaScript source.",
+        "No runtime dependencies.",
+        "CLI: `hello-awesome`.",
+        "1 test file (node:test).",
+        "MIT licensed."
+      ]
+    },
+    {
+      "id": "install",
+      "kind": "code",
+      "title": "Install",
+      "lang": "bash",
+      "code": "npm install\nnode src/cli.js --help\n# optional: npm link"
+    },
+    {
+      "id": "development",
+      "kind": "details",
+      "title": "Development",
+      "text": "Scripts and commands",
+      "code": "| Script | Command |\n| --- | --- |\n| `start` | `node src/cli.js` |\n| `test` | `node --test` |\n\n```bash\nnpm install\nnpm test\n```"
+    },
+    {
+      "id": "docs",
+      "kind": "list",
+      "title": "Documentation",
+      "items": [
+        "[`docs/quickstart.md`](docs/quickstart.md)"
+      ]
+    },
+    {
+      "id": "contributing",
+      "kind": "prose",
+      "title": "Contributing",
+      "text": "Contributions are welcome. Open an issue before a large change, then run the development checks above."
+    },
+    {
+      "id": "license",
+      "kind": "prose",
+      "title": "License",
+      "text": "Released under the MIT license."
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "hero",
+      "style": "terminal",
+      "alt": "Hello Awesome — A tiny CLI that greets you by name."
+    },
+    {
+      "id": "social",
+      "kind": "social",
+      "alt": "Hello Awesome social preview"
+    }
+  ]
+}

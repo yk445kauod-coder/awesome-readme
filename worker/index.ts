@@ -292,7 +292,7 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
       });
     }
     case 'attach_motion_demo': {
-      const path = String(args.path ?? '.docsmith/assets/motion-demo.gif');
+      const path = String(args.path ?? '.awesome-readme/assets/motion-demo.gif');
       const alt = String(args.alt ?? 'Motion demo');
       return `<p align="center"><img src="${path}" alt="${alt}" width="1000"></p>\n`;
     }

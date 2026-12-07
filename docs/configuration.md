@@ -1,6 +1,6 @@
 ---
 title: "Configuration"
-description: "Settings and environment variables for Docsmith."
+description: "Settings and environment variables for Awesome README."
 ---
 
 # Configuration
@@ -9,8 +9,8 @@ description: "Settings and environment variables for Docsmith."
 
 | Variable | Used in | Documented |
 | --- | --- | --- |
-| `DOCSMITH_ALLOW_NETWORK` | `src/assets/providers.ts` | Yes |
-| `DOCSMITH_ROOT` | `src/mcp.ts` | Yes |
+| `AWESOME_README_ALLOW_NETWORK` | `src/assets/providers.ts` | Yes |
+| `AWESOME_README_ROOT` | `src/mcp.ts` | Yes |
 
 ## Scripts
 

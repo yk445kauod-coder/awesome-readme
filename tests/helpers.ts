@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export function tempRepo(files: Record<string, string>): string {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'docsmith-test-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'awesome-readme-test-'));
   for (const [file, content] of Object.entries(files)) {
     const absolute = path.join(root, file);
     fs.mkdirSync(path.dirname(absolute), { recursive: true });

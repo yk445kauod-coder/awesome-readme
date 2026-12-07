@@ -63,7 +63,7 @@ export async function doctorProject(
     if (!exists(path.join(assetsDir(root), 'motion-demo.gif')) && !exists(path.join(assetsDir(root), 'motion-demo.svg'))) {
       const profile = scanRepo(root);
       await makeMotionDemo(root, { formats: ['svg', 'html'], attach: true, title: profile.displayName || profile.name });
-      written.push('.docsmith/assets/motion-demo.svg');
+      written.push('.awesome-readme/assets/motion-demo.svg');
     }
   }
   const profile = scanRepo(root);
@@ -81,7 +81,7 @@ export async function doctorProject(
       label: 'README',
       status: readme ? 'pass' : 'fail',
       detail: readme ? `${readme.split('\n').length} lines` : 'missing README.md',
-      ...(readme ? {} : { fix: 'Create README.md or run docsmith init.' }),
+      ...(readme ? {} : { fix: 'Create README.md or run awesome-readme init.' }),
     },
     {
       id: 'score',
@@ -95,14 +95,14 @@ export async function doctorProject(
       label: 'Commands and links',
       status: verify.summary.fail > 0 ? 'fail' : verify.summary.warn > 0 ? 'warn' : 'pass',
       detail: `${verify.summary.pass} pass · ${verify.summary.fail} fail · ${verify.summary.warn} warn · ${verify.summary.skip} skip`,
-      ...(verify.summary.fail > 0 ? { fix: 'Run docsmith verify and fix the failures.' } : {}),
+      ...(verify.summary.fail > 0 ? { fix: 'Run awesome-readme verify and fix the failures.' } : {}),
     },
     {
       id: 'docs',
       label: 'Docs',
       status: profile.docs.length > 0 ? 'pass' : 'warn',
       detail: `${profile.docs.length} docs`,
-      ...(profile.docs.length > 0 ? {} : { fix: 'Create a docs folder or run docsmith docs.' }),
+      ...(profile.docs.length > 0 ? {} : { fix: 'Create a docs folder or run awesome-readme docs.' }),
     },
     {
       id: 'tests',
@@ -129,7 +129,7 @@ export async function doctorProject(
       label: 'Motion demo',
       status: motion ? 'pass' : 'warn',
       detail: motion ? 'generated' : 'not generated',
-      ...(motion ? {} : { fix: 'Run docsmith motion --attach.' }),
+      ...(motion ? {} : { fix: 'Run awesome-readme motion --attach.' }),
     },
   ];
 

@@ -51,7 +51,7 @@ export function renderSocial(theme: Theme, opts: SocialOptions, mode: 'light' | 
     : '';
   const mark = truncate(opts.name.trim()[0]?.toUpperCase() ?? 'D', 1);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="docsmith-social-title docsmith-social-desc"><title id="docsmith-social-title">${escapeXml(opts.name)}</title><desc id="docsmith-social-desc">${escapeXml(opts.tagline)}</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="awesome-readme-social-title awesome-readme-social-desc"><title id="awesome-readme-social-title">${escapeXml(opts.name)}</title><desc id="awesome-readme-social-desc">${escapeXml(opts.tagline)}</desc>
 <rect width="1280" height="640" fill="${p.bg}"/>
 <g stroke="${p.line}" stroke-width="1" opacity="0.45">${Array.from({ length: 14 }, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="640"/>`).join('')}</g>
 <circle cx="1050" cy="120" r="220" fill="${p.accent}" opacity="0.1"/>
@@ -63,6 +63,6 @@ ${taglineSvg}
 ${version}${license}${language}
 <rect x="0" y="520" width="1280" height="120" fill="${p.accent}"/>
 ${repo}
-<text x="1200" y="594" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#ffffff" opacity="0.85">generated with docsmith</text>
+<text x="1200" y="594" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#ffffff" opacity="0.85">generated with awesome-readme</text>
 </svg>`;
 }

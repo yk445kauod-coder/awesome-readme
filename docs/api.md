@@ -1,6 +1,6 @@
 ---
 title: "API reference"
-description: "Programmatic and command-line interfaces for Docsmith."
+description: "Programmatic and command-line interfaces for Awesome README."
 ---
 
 # API reference
@@ -13,7 +13,7 @@ node dist/cli.js --help
 node dist/mcp.js
 ```
 
-After `npm link`, the same commands are available as `docsmith` and `docsmith-mcp`.
+After `npm link`, the same commands are available as `awesome-readme` and `awesome-readme-mcp`.
 
 ## Entry points
 
@@ -26,7 +26,7 @@ After `npm link`, the same commands are available as `docsmith` and `docsmith-mc
 ## Example
 
 ```ts
-import { buildReadme } from '@egytronic/docsmith';
+import { buildReadme } from '@egytronic/awesome-readme';
 
 const result = buildReadme(process.cwd(), { write: true });
 console.log(result.markdown);

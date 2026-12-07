@@ -234,7 +234,7 @@ export function normalizeMotionSpec(input: unknown, defaults: MotionDefaults = {
 
   return {
     version: 1,
-    title: text(raw.title, text(defaults.title, 'Docsmith')),
+    title: text(raw.title, text(defaults.title, 'Awesome README')),
     tagline: text(raw.tagline, text(defaults.tagline, 'Docs your agent can trust.')),
     ...(text(raw.meta ?? defaults.meta) ? { meta: text(raw.meta ?? defaults.meta) } : {}),
     ...(text(raw.caption ?? defaults.caption) ? { caption: text(raw.caption ?? defaults.caption) } : {}),

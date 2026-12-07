@@ -22,11 +22,11 @@ export interface SaveAssetInput {
 }
 
 export function assetsDir(root: string): string {
-  return path.join(root, '.docsmith', 'assets');
+  return path.join(root, '.awesome-readme', 'assets');
 }
 
 export function manifestPath(root: string): string {
-  return path.join(root, '.docsmith', 'assets.json');
+  return path.join(root, '.awesome-readme', 'assets.json');
 }
 
 export function readManifest(root: string): Asset[] {
@@ -75,7 +75,7 @@ export function saveUrlAsset(
 export function saveAsset(root: string, input: SaveAssetInput): Asset {
   ensureDir(assetsDir(root));
   const safeId = input.id.replace(/[^a-zA-Z0-9._-]+/g, '-');
-  const relative = `.docsmith/assets/${safeId}.${input.ext.replace(/^\./, '')}`;
+  const relative = `.awesome-readme/assets/${safeId}.${input.ext.replace(/^\./, '')}`;
   const absolute = path.join(root, relative);
   if (typeof input.content === 'string') {
     fs.writeFileSync(absolute, input.content, 'utf8');

@@ -1,10 +1,10 @@
 import path from 'node:path';
 import { exists, readText } from './fs.js';
-import type { Check, DocsmithConfig, RepoProfile, VerifyResult } from './types.js';
+import type { Check, AwesomeReadmeConfig, RepoProfile, VerifyResult } from './types.js';
 
 export interface VerifyOptions {
   network?: boolean;
-  config?: DocsmithConfig;
+  config?: AwesomeReadmeConfig;
 }
 
 const BASH_LANGS = new Set(['bash', 'sh', 'shell', 'console', 'zsh']);
@@ -324,8 +324,8 @@ async function checkRemoteLinks(file: string, text: string): Promise<Check[]> {
   return checks;
 }
 
-function applyIgnore(checks: Check[], text: string, config?: DocsmithConfig): Check[] {
-  const ignoreAll = /<!--\s*docsmith-ignore\s*-->/.test(text);
+function applyIgnore(checks: Check[], text: string, config?: AwesomeReadmeConfig): Check[] {
+  const ignoreAll = /<!--\s*awesome-readme-ignore\s*-->/.test(text);
   const patterns = config?.verify.ignore ?? [];
   return checks.map((check) => {
     if (ignoreAll) return { ...check, status: 'skip', message: `Ignored: ${check.message}` };

@@ -5,7 +5,7 @@ description: "Design an animated project demo from repository facts, render it a
 
 # Motion demos
 
-Docsmith turns a storyboard into a motion demo: an animated SVG, a self-contained HTML player with play/pause/scrub, and a GIF for GitHub. Everything is local and offline. The agent designs the scenes; the tool renders and attaches them.
+Awesome README turns a storyboard into a motion demo: an animated SVG, a self-contained HTML player with play/pause/scrub, and a GIF for GitHub. Everything is local and offline. The agent designs the scenes; the tool renders and attaches them.
 
 ## Quick start
 
@@ -15,18 +15,18 @@ node dist/cli.js motion --auto --format svg,gif,html --attach
 
 The command writes:
 
-- `.docsmith/motion.json` — the editable storyboard.
-- `.docsmith/assets/motion-demo.svg` — the animated SVG.
-- `.docsmith/assets/motion-demo.gif` — the GIF, when Chromium is available.
-- `.docsmith/motion.html` — the player.
-- a `Motion demo` section in `.docsmith/readme.json`, then re-renders `README.md`.
+- `.awesome-readme/motion.json` — the editable storyboard.
+- `.awesome-readme/assets/motion-demo.svg` — the animated SVG.
+- `.awesome-readme/assets/motion-demo.gif` — the GIF, when Chromium is available.
+- `.awesome-readme/motion.html` — the player.
+- a `Motion demo` section in `.awesome-readme/readme.json`, then re-renders `README.md`.
 
 ## Storyboard
 
 ```json
 {
   "version": 1,
-  "title": "Docsmith",
+  "title": "Awesome README",
   "tagline": "READMEs your coding agent can trust.",
   "width": 1200,
   "height": 630,
@@ -43,13 +43,13 @@ The command writes:
     "score": "#f472b6"
   },
   "scenes": [
-    { "kind": "title", "title": "Docsmith", "subtitle": "READMEs your coding agent can trust." },
+    { "kind": "title", "title": "Awesome README", "subtitle": "READMEs your coding agent can trust." },
     { "kind": "terminal", "title": "One command, real checks", "lines": [
-      { "text": "$ docsmith init", "tone": "prompt" },
+      { "text": "$ awesome-readme init", "tone": "prompt" },
       { "text": "✔ README written to README.md", "tone": "ok" },
-      { "text": "$ docsmith verify", "tone": "prompt" },
+      { "text": "$ awesome-readme verify", "tone": "prompt" },
       { "text": "pass 50 · fail 0", "tone": "info" },
-      { "text": "$ docsmith score", "tone": "prompt" },
+      { "text": "$ awesome-readme score", "tone": "prompt" },
       { "text": "100/100  grade A", "tone": "score" }
     ] },
     { "kind": "stats", "title": "What ships", "stats": [
@@ -83,7 +83,7 @@ Scenes accept an optional `duration` in seconds. `duration` on the spec scales t
 node dist/cli.js motion --dry-run
 
 # use a storyboard designed by an agent
-node dist/cli.js motion --spec .docsmith/motion.json --format svg,gif,html --attach
+node dist/cli.js motion --spec .awesome-readme/motion.json --format svg,gif,html --attach
 
 # attach at the top and override the storyboard facts
 node dist/cli.js motion --auto --attach --position 0 \
@@ -106,7 +106,7 @@ The auto storyboard reads the repository: the entry point and bins for terminal 
 
 ## GIF
 
-The GIF uses headless Chromium to capture frames from the HTML player and `gifenc` to encode them. Set `CHROME_PATH` or `CHROMIUM_PATH` if Chromium is not on `PATH`. Without Chromium, Docsmith still writes the animated SVG and the HTML player and returns a warning.
+The GIF uses headless Chromium to capture frames from the HTML player and `gifenc` to encode them. Set `CHROME_PATH` or `CHROMIUM_PATH` if Chromium is not on `PATH`. Without Chromium, Awesome README still writes the animated SVG and the HTML player and returns a warning.
 
 ## Accessibility
 
@@ -135,15 +135,15 @@ awesome-readme motion --template launch --attach
 
 ```bash
 awesome-readme motion --poster
-awesome-readme motion poster --spec .docsmith/motion.json --time 8
+awesome-readme motion poster --spec .awesome-readme/motion.json --time 8
 ```
 
-Writes `.docsmith/assets/motion-poster.png` for a social card or a static fallback.
+Writes `.awesome-readme/assets/motion-poster.png` for a social card or a static fallback.
 
 ## Validate, detach, list
 
 ```bash
-awesome-readme motion validate --spec .docsmith/motion.json
+awesome-readme motion validate --spec .awesome-readme/motion.json
 awesome-readme motion detach
 awesome-readme motion templates
 ```

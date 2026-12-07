@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "title": "Hello Awesome",
+  "tagline": "You built it. Now brag.",
+  "meta": "v1.0.0 · MIT · github.com/yk445kauod-coder/awesome-readme",
+  "caption": "Brag launch cut — storyboard from repository facts. Music/voice via latent-spaces/brag or letsbrag.app.",
+  "width": 1200,
+  "height": 630,
+  "fps": 4,
+  "duration": 20,
+  "palette": {
+    "bg": "#05070d",
+    "panel": "#0b1220",
+    "ink": "#e5e7eb",
+    "muted": "#94a3b8",
+    "line": "#1f2937",
+    "accent": "#a3e635",
+    "accent2": "#22d3ee",
+    "score": "#f472b6"
+  },
+  "scenes": [
+    {
+      "scene": {
+        "kind": "title",
+        "title": "Hello Awesome",
+        "subtitle": "You built it. Now brag.",
+        "meta": "v1.0.0 · MIT",
+        "duration": 3
+      },
+      "start": 0,
+      "duration": 3
+    },
+    {
+      "scene": {
+        "kind": "terminal",
+        "title": "One command",
+        "lines": [
+          {
+            "text": "$ hello-awesome init",
+            "tone": "prompt"
+          },
+          {
+            "text": "✔ README written from facts",
+            "tone": "ok"
+          },
+          {
+            "text": "$ hello-awesome verify",
+            "tone": "prompt"
+          },
+          {
+            "text": "pass 9 · fail 0",
+            "tone": "info"
+          },
+          {
+            "text": "$ hello-awesome score",
+            "tone": "prompt"
+          },
+          {
+            "text": "100/100 grade A",
+            "tone": "score"
+          }
+        ],
+        "duration": 5
+      },
+      "start": 3,
+      "duration": 5
+    },
+    {
+      "scene": {
+        "kind": "stats",
+        "title": "The proof",
+        "stats": [
+          {
+            "label": "tests",
+            "value": "1",
+            "tone": "info"
+          },
+          {
+            "label": "MCP tools",
+            "value": "0",
+            "tone": "info"
+          },
+          {
+            "label": "score",
+            "value": "100",
+            "tone": "score"
+          },
+          {
+            "label": "license",
+            "value": "MIT",
+            "tone": "muted"
+          }
+        ],
+        "duration": 4
+      },
+      "start": 8,
+      "duration": 4
+    },
+    {
+      "scene": {
+        "kind": "cards",
+        "title": "The launch cut",
+        "cards": [
+          {
+            "title": "Hook",
+            "body": "A title that says what it is and why it matters."
+          },
+          {
+            "title": "Demo",
+            "body": "One command, real output, no invented numbers."
+          },
+          {
+            "title": "Proof",
+            "body": "Tests, workflows and a score your agent can trust."
+          }
+        ],
+        "duration": 4
+      },
+      "start": 12,
+      "duration": 4
+    },
+    {
+      "scene": {
+        "kind": "score",
+        "title": "Ready to share",
+        "value": 100,
+        "grade": "A",
+        "notes": [
+          "Launch video",
+          "Music and voice optional",
+          "External provider optional"
+        ],
+        "duration": 4
+      },
+      "start": 16,
+      "duration": 4
+    }
+  ]
+}

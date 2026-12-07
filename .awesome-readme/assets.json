@@ -1,0 +1,30 @@
+[
+  {
+    "id": "badge-score",
+    "kind": "badge",
+    "path": ".awesome-readme/assets/badge-score.svg",
+    "alt": "README score 100/100",
+    "width": 129,
+    "height": 20,
+    "provider": "local-svg",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "42a19f9e6bf2614abf518c32803ea93e58639a2ea32783f349ccb2f2cb80730c",
+    "createdAt": "2026-12-07T10:17:43.669Z",
+    "external": false
+  },
+  {
+    "id": "social",
+    "kind": "social",
+    "path": ".awesome-readme/assets/social.svg",
+    "alt": "Awesome README social preview",
+    "width": 1280,
+    "height": 640,
+    "provider": "local-svg",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "4d1ce05a91a1454a96042548be1fcc518cc02e48147dbc59fa2722750306cd30",
+    "createdAt": "2026-12-07T10:17:43.668Z",
+    "external": false
+  }
+]

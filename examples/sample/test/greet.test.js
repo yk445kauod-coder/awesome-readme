@@ -3,5 +3,5 @@ import assert from 'node:assert/strict';
 import { greet } from '../src/index.js';
 
 test('greets by name', () => {
-  assert.equal(greet('Docsmith'), 'Hello, Docsmith!');
+  assert.equal(greet('Awesome README'), 'Hello, Awesome README!');
 });

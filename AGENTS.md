@@ -24,8 +24,8 @@ Awesome README — Awesome READMEs your coding agent can trust. Scan, write, ver
 - `.gitignore`
 - `.openhands/memory/2026-12-06.md`
 - `.openhands/memory/MEMORY.md`
-- `.openhands/specs/2026-12-06-docsmith-design.md`
-- `.openhands/specs/2026-12-06-docsmith-v1.md`
+- `.openhands/specs/2026-12-06-awesome-readme-design.md`
+- `.openhands/specs/2026-12-06-awesome-readme-v1.md`
 - `CHANGELOG.md`
 - `CODE_OF_CONDUCT.md`
 - `CONTRIBUTING.md`

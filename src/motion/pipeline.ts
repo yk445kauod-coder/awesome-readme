@@ -73,7 +73,7 @@ interface MotionCache {
 const DEFAULT_FORMATS: MotionFormat[] = ['svg', 'gif', 'html'];
 
 function motionDir(root: string): string {
-  return path.join(root, '.docsmith');
+  return path.join(root, '.awesome-readme');
 }
 
 function normalizeFormats(formats: MotionFormat[] | undefined, attach: boolean): MotionFormat[] {
@@ -138,7 +138,7 @@ export function attachMotionDemo(
     id: 'motion-demo',
     kind: 'prose',
     title,
-    text: `<p align="center"><img src="${options.path}" alt="${options.alt ?? title}" width="${width}"></p>\n\n<p align="center"><sub>${options.caption ?? 'Generated with docsmith motion.'}</sub></p>`,
+    text: `<p align="center"><img src="${options.path}" alt="${options.alt ?? title}" width="${width}"></p>\n\n<p align="center"><sub>${options.caption ?? 'Generated with awesome-readme motion.'}</sub></p>`,
   };
   const index = plan.sections.findIndex((item) => item.id === 'motion-demo');
   if (index >= 0) {

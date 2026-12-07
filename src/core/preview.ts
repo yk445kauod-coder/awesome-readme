@@ -17,7 +17,7 @@ export function renderPreviewHtml(markdown: string, title: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} — Docsmith preview</title>
+<title>${title} — Awesome README preview</title>
 <style>
   :root { color-scheme: light dark; --bg:#ffffff; --ink:#1f2328; --muted:#59636e; --line:#d1d9e0; --card:#f6f8fa; --accent:#0969da; }
   [data-theme="dark"] { --bg:#0d1117; --ink:#e6edf3; --muted:#9198a1; --line:#30363d; --card:#151b23; --accent:#58a6ff; }
@@ -46,14 +46,14 @@ export function renderPreviewHtml(markdown: string, title: string): string {
 </style>
 </head>
 <body>
-<div class="bar"><strong>Docsmith preview</strong><span><button onclick="document.documentElement.dataset.theme='light'">Light</button> <button onclick="document.documentElement.dataset.theme='dark'">Dark</button></span></div>
+<div class="bar"><strong>Awesome README preview</strong><span><button onclick="document.documentElement.dataset.theme='light'">Light</button> <button onclick="document.documentElement.dataset.theme='dark'">Dark</button></span></div>
 <main class="wrap">${body}</main>
 </body>
 </html>`;
 }
 
 export function writePreview(root: string, markdown: string, title: string): string {
-  const file = path.join(root, '.docsmith', 'preview.html');
+  const file = path.join(root, '.awesome-readme', 'preview.html');
   writeText(file, renderPreviewHtml(markdown, title));
   return file;
 }

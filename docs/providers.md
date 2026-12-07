@@ -5,7 +5,7 @@ description: "Local and external providers, consent, cost caps and caching."
 
 # Asset providers
 
-Docsmith generates assets locally by default. External providers are opt-in and never run on their own.
+Awesome README generates assets locally by default. External providers are opt-in and never run on their own.
 
 ## Local providers
 
@@ -28,7 +28,7 @@ Local assets are deterministic SVGs. The same request produces the same file, so
 | `quickchart` | chart | none | free tier | the chart source |
 | `shields` | badge | none | free | the badge text |
 
-`replicate-image`, `fal-image` and `stability-image` are declared in the registry but not implemented in v1. `docsmith providers` marks them accordingly.
+`replicate-image`, `fal-image` and `stability-image` are declared in the registry but not implemented in v1. `awesome-readme providers` marks them accordingly.
 
 Estimates are estimates. Check the provider's current pricing before a large batch.
 
@@ -36,21 +36,21 @@ Estimates are estimates. Check the provider's current pricing before a large bat
 
 External calls are gated by four checks:
 
-1. Network is off unless you pass `--allow-network` or set `DOCSMITH_ALLOW_NETWORK=1`.
+1. Network is off unless you pass `--allow-network` or set `AWESOME_README_ALLOW_NETWORK=1`.
 2. The first call returns a consent card. Nothing is sent until you pass `--confirm`.
 3. The estimate must be at or below `--max-cost` (default `0`).
 4. The provider key must be set in the environment.
 
-Successful responses are cached in `.docsmith/cache/assets/` by a hash of the request. Delete that folder to refresh. If an external call fails and the kind has a local equivalent, Docsmith uses the local asset and returns the provider error.
+Successful responses are cached in `.awesome-readme/cache/assets/` by a hash of the request. Delete that folder to refresh. If an external call fails and the kind has a local equivalent, Awesome README uses the local asset and returns the provider error.
 
 ## Commands
 
 ```bash
-docsmith providers
+awesome-readme providers
 ```
 
 ```bash
-docsmith --allow-network --max-cost 0.10 assets generate hero \
+awesome-readme --allow-network --max-cost 0.10 assets generate hero \
   --provider openai-image \
   --prompt "a calm terminal gradient, no text" \
   --style terminal \
@@ -58,7 +58,7 @@ docsmith --allow-network --max-cost 0.10 assets generate hero \
 ```
 
 ```bash
-docsmith assets list
+awesome-readme assets list
 ```
 
 The same operations are exposed as MCP tools: `list_providers`, `generate_asset`, `make_hero`, `make_social_preview` and `make_badges`.

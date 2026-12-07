@@ -203,7 +203,7 @@ export interface VerifyResult {
   summary: { pass: number; fail: number; warn: number; skip: number };
 }
 
-export interface DocsmithConfig {
+export interface AwesomeReadmeConfig {
   theme: ThemeName | 'auto';
   audience: string;
   allowNetwork: boolean;

@@ -47,7 +47,7 @@ test('buildLocalAssets writes hero, social, badges and a manifest', (t) => {
   const profile = scanRepo(root);
   const plan = planReadme(profile);
   const result = buildLocalAssets(root, profile, plan);
-  assert.equal(result.paths.heroLight, '.docsmith/assets/hero-light.svg');
+  assert.equal(result.paths.heroLight, '.awesome-readme/assets/hero-light.svg');
   assert.ok(result.assets.some((asset) => asset.id === 'hero-light'));
   assert.ok(result.assets.some((asset) => asset.id === 'social'));
   assert.ok(result.assets.some((asset) => asset.id.startsWith('badge-')));

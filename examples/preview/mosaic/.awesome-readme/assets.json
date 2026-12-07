@@ -1,0 +1,30 @@
+[
+  {
+    "id": "motion-demo",
+    "kind": "motion",
+    "path": ".awesome-readme/assets/motion-demo.gif",
+    "alt": "Mosaic motion demo",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "2ba8ccc6a4795cabfa134518555b18d1a055c10ea4d9c4253e0e21d5b8abbb20",
+    "createdAt": "2026-12-06T22:00:50.140Z",
+    "external": false
+  },
+  {
+    "id": "motion-poster",
+    "kind": "motion",
+    "path": ".awesome-readme/assets/motion-poster.png",
+    "alt": "Mosaic motion poster",
+    "width": 1200,
+    "height": 630,
+    "provider": "local-motion",
+    "license": "MIT",
+    "costUsd": 0,
+    "hash": "a1104ec4f8f9383f76c43a0cc91754de19c2354707272ec65e4375bc85fff7f2",
+    "createdAt": "2026-12-06T22:00:51.210Z",
+    "external": false
+  }
+]

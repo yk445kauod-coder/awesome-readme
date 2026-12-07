@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { readJson, writeJson } from './fs.js';
-import type { DocsmithConfig, ThemeName } from './types.js';
+import type { AwesomeReadmeConfig, ThemeName } from './types.js';
 
-export const DEFAULT_CONFIG: DocsmithConfig = {
+export const DEFAULT_CONFIG: AwesomeReadmeConfig = {
   theme: 'auto',
   audience: 'developers',
   allowNetwork: false,
@@ -15,12 +15,12 @@ export const DEFAULT_CONFIG: DocsmithConfig = {
 const THEMES = new Set<ThemeName>(['minimal', 'bold', 'terminal', 'editorial', 'playful']);
 
 export function configPath(root: string): string {
-  return path.join(root, '.docsmith', 'config.json');
+  return path.join(root, '.awesome-readme', 'config.json');
 }
 
-export function loadConfig(root: string): DocsmithConfig {
-  const raw = readJson<Partial<DocsmithConfig>>(configPath(root)) ?? {};
-  const merged: DocsmithConfig = {
+export function loadConfig(root: string): AwesomeReadmeConfig {
+  const raw = readJson<Partial<AwesomeReadmeConfig>>(configPath(root)) ?? {};
+  const merged: AwesomeReadmeConfig = {
     ...DEFAULT_CONFIG,
     ...raw,
     verify: { ...DEFAULT_CONFIG.verify, ...(raw.verify ?? {}) },
@@ -34,6 +34,6 @@ export function loadConfig(root: string): DocsmithConfig {
   return merged;
 }
 
-export function saveConfig(root: string, config: DocsmithConfig): void {
+export function saveConfig(root: string, config: AwesomeReadmeConfig): void {
   writeJson(configPath(root), config);
 }

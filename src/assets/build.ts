@@ -15,13 +15,13 @@ export interface LocalBuildResult {
 export function plannedAssetPaths(plan: ReadmePlan): RenderAssets {
   const badges: Record<string, string> = {};
   for (const badge of plan.badges.filter((item) => item.mode === 'local')) {
-    badges[badge.id] = `.docsmith/assets/badge-${badge.id}.svg`;
+    badges[badge.id] = `.awesome-readme/assets/badge-${badge.id}.svg`;
   }
   const needsHero = plan.hero.assetId !== 'demo';
   return {
-    heroLight: needsHero ? '.docsmith/assets/hero-light.svg' : undefined,
-    heroDark: needsHero ? '.docsmith/assets/hero-dark.svg' : undefined,
-    social: '.docsmith/assets/social.svg',
+    heroLight: needsHero ? '.awesome-readme/assets/hero-light.svg' : undefined,
+    heroDark: needsHero ? '.awesome-readme/assets/hero-dark.svg' : undefined,
+    social: '.awesome-readme/assets/social.svg',
     badges,
   };
 }
@@ -126,9 +126,9 @@ export function buildLocalAssets(root: string, profile: RepoProfile, plan: Readm
   return {
     assets,
     paths: {
-      heroLight: needsHero ? '.docsmith/assets/hero-light.svg' : undefined,
-      heroDark: needsHero ? '.docsmith/assets/hero-dark.svg' : undefined,
-      social: '.docsmith/assets/social.svg',
+      heroLight: needsHero ? '.awesome-readme/assets/hero-light.svg' : undefined,
+      heroDark: needsHero ? '.awesome-readme/assets/hero-dark.svg' : undefined,
+      social: '.awesome-readme/assets/social.svg',
       badges,
     },
   };

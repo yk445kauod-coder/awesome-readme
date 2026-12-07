@@ -1,8 +1,8 @@
 {
-  "name": "docsmith-demo",
+  "name": "awesome-readme-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "A tiny sample repository used by the Docsmith demo.",
+  "description": "A tiny sample repository used by the Awesome README demo.",
   "license": "MIT",
   "type": "module",
   "main": "src/index.js",

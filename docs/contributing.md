@@ -1,6 +1,6 @@
 ---
 title: "Contributing"
-description: "How to contribute to Docsmith."
+description: "How to contribute to Awesome README."
 ---
 
 # Contributing
@@ -17,4 +17,4 @@ npm test
 
 ## Repository
 
-https://github.com/yk445kauod-coder/docsmith
+https://github.com/yk445kauod-coder/awesome-readme

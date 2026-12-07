@@ -15,7 +15,7 @@ const DEFAULT_IGNORE = new Set([
   '.cache',
   'vendor',
   'target',
-  '.docsmith',
+  '.awesome-readme',
 ]);
 
 export function toPosix(p: string): string {

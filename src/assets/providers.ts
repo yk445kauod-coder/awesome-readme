@@ -4,7 +4,7 @@ import type {
   Asset,
   AssetRequest,
   ConsentCard,
-  DocsmithConfig,
+  AwesomeReadmeConfig,
   GenerateAssetResult,
   ProviderInfo,
   ProviderStatus,
@@ -155,7 +155,7 @@ export const PROVIDERS: ProviderInfo[] = [
   },
 ];
 
-export function listProviders(config?: DocsmithConfig): ProviderStatus[] {
+export function listProviders(config?: AwesomeReadmeConfig): ProviderStatus[] {
   return PROVIDERS.map((provider) => ({
     ...provider,
     configured: provider.requiresKey ? Boolean(process.env[provider.requiresKey]) : true,
@@ -201,12 +201,12 @@ function privacyText(provider: ProviderInfo): string {
   }
 }
 
-function networkEnabled(config: DocsmithConfig): boolean {
-  return config.allowNetwork || process.env.DOCSMITH_ALLOW_NETWORK === '1';
+function networkEnabled(config: AwesomeReadmeConfig): boolean {
+  return config.allowNetwork || process.env.AWESOME_README_ALLOW_NETWORK === '1';
 }
 
 function cachePath(root: string, key: string): string {
-  return path.join(root, '.docsmith', 'cache', 'assets', `${key}.json`);
+  return path.join(root, '.awesome-readme', 'cache', 'assets', `${key}.json`);
 }
 
 interface CacheEntry {
@@ -395,7 +395,7 @@ function localGenerate(root: string, req: AssetRequest, provider: string): Asset
 export async function generateAsset(
   root: string,
   req: AssetRequest,
-  config: DocsmithConfig,
+  config: AwesomeReadmeConfig,
 ): Promise<GenerateAssetResult> {
   const providerId = req.provider ?? defaultProvider(req.kind);
   const provider = PROVIDERS.find((item) => item.id === providerId);
@@ -404,7 +404,7 @@ export async function generateAsset(
     return { error: `Provider "${providerId}" does not support "${req.kind}".` };
   }
   if (config.providers?.[provider.id]?.enabled === false) {
-    return { error: `Provider "${provider.id}" is disabled in .docsmith/config.json.` };
+    return { error: `Provider "${provider.id}" is disabled in .awesome-readme/config.json.` };
   }
 
   if (provider.privacy === 'local') {
@@ -429,7 +429,7 @@ export async function generateAsset(
     return {
       requiresNetwork: true,
       consent,
-      error: 'Network is disabled. Re-run with --allow-network or set DOCSMITH_ALLOW_NETWORK=1.',
+      error: 'Network is disabled. Re-run with --allow-network or set AWESOME_README_ALLOW_NETWORK=1.',
     };
   }
 

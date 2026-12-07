@@ -13,7 +13,7 @@
 - [Contributing](docs/contributing.md)
 - [Design](docs/design.md)
 - [Doctor](docs/doctor.md)
-- [Docsmith](docs/index.md)
+- [Awesome README](docs/index.md)
 - [llms.txt](docs/llms.md)
 - [Motion demos](docs/motion.md)
 - [Asset providers](docs/providers.md)

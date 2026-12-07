@@ -17,7 +17,7 @@ import { generateLlms } from './core/llms.js';
 import { generateAgentContext } from './core/context.js';
 import { generateDocsWorkflow } from './core/ci.js';
 import { scaffoldDocs, type DocsFramework } from './docs/scaffold.js';
-import type { AssetKind, DocsmithConfig, ThemeName } from './core/types.js';
+import type { AssetKind, AwesomeReadmeConfig, ThemeName } from './core/types.js';
 
 const program = new Command();
 
@@ -39,7 +39,7 @@ function resolveRoot(dir: string | undefined, cmd: Command): string {
   return path.resolve(dir ?? String(options.root ?? process.cwd()));
 }
 
-function configFor(root: string, cmd: Command): DocsmithConfig {
+function configFor(root: string, cmd: Command): AwesomeReadmeConfig {
   const options = globals(cmd);
   const config = loadConfig(root);
   if (options.allowNetwork) config.allowNetwork = true;
@@ -75,13 +75,13 @@ program
   .option('--theme <theme>', 'minimal | bold | terminal | editorial | playful')
   .option('--audience <audience>', 'who the README is for')
   .option('--tagline <tagline>', 'override the tagline')
-  .option('--force', 'replace an existing .docsmith/readme.json')
+  .option('--force', 'replace an existing .awesome-readme/readme.json')
   .action((dir: string | undefined, options: { theme?: string; audience?: string; tagline?: string; force?: boolean }, cmd: Command) => {
     const root = resolveRoot(dir, cmd);
     const config = configFor(root, cmd);
     const result = initProject(root, {
       config,
-      theme: options.theme as DocsmithConfig['theme'] | undefined,
+      theme: options.theme as AwesomeReadmeConfig['theme'] | undefined,
       audience: options.audience,
       tagline: options.tagline,
       existingPlan: options.force ? null : readPlan(root),
@@ -103,18 +103,18 @@ program
     console.log(
       `  ${pc.bold(result.plan.name)} · ${result.plan.theme} theme · ${result.plan.sections.length} sections · ${Object.keys(result.assets.badges ?? {}).length} local badges`,
     );
-    console.log(`  ${pc.dim('preview:')} docsmith preview   ${pc.dim('check:')} docsmith verify`);
+    console.log(`  ${pc.dim('preview:')} awesome-readme preview   ${pc.dim('check:')} awesome-readme verify`);
   });
 
 program
   .command('render')
-  .description('Re-render the README from .docsmith/readme.json')
+  .description('Re-render the README from .awesome-readme/readme.json')
   .option('--theme <theme>', 'override the theme')
   .action((options: { theme?: string }, cmd: Command) => {
     const root = resolveRoot(undefined, cmd);
     const result = buildReadme(root, {
       config: configFor(root, cmd),
-      theme: options.theme as DocsmithConfig['theme'] | undefined,
+      theme: options.theme as AwesomeReadmeConfig['theme'] | undefined,
       write: true,
     });
 
@@ -127,7 +127,7 @@ program
 
 program
   .command('preview')
-  .description('Write .docsmith/preview.html and print its path')
+  .description('Write .awesome-readme/preview.html and print its path')
   .option('--open', 'open the preview in the default browser')
   .action((options: { open?: boolean }, cmd: Command) => {
     const root = resolveRoot(undefined, cmd);
@@ -234,7 +234,7 @@ const assetsCommand = program.command('assets').description('Inspect or generate
 
 assetsCommand
   .command('list')
-  .description('List assets in .docsmith/assets.json')
+  .description('List assets in .awesome-readme/assets.json')
   .action((_options, cmd: Command) => {
     const root = resolveRoot(undefined, cmd);
     const manifest = readManifest(root);
@@ -243,7 +243,7 @@ assetsCommand
       return;
     }
     if (manifest.length === 0) {
-      console.log(pc.dim('No assets yet. Run docsmith init.'));
+      console.log(pc.dim('No assets yet. Run awesome-readme init.'));
       return;
     }
     for (const asset of manifest) {
@@ -254,7 +254,7 @@ assetsCommand
 assetsCommand
   .command('generate <kind>')
   .description('Generate one asset: hero, social, badge, illustration, code, chart, diagram, screenshot, icon')
-  .option('--provider <provider>', 'provider id (see docsmith providers)')
+  .option('--provider <provider>', 'provider id (see awesome-readme providers)')
   .option('--prompt <prompt>', 'prompt or description')
   .option('--url <url>', 'target URL for screenshots')
   .option('--source <source>', 'diagram, chart or code source')
@@ -313,7 +313,7 @@ const motionCommand = program
   .option('--spec <file>', 'storyboard JSON file')
   .option('--auto', 'build the storyboard from repository facts (default)')
   .option('--format <formats>', 'svg,gif,html', 'svg,gif,html')
-  .option('--attach', 'insert the demo into .docsmith/readme.json and re-render README.md')
+  .option('--attach', 'insert the demo into .awesome-readme/readme.json and re-render README.md')
   .option('--template <template>', 'storyboard template: auto | launch | brag', 'auto')
   .option('--poster', 'render a PNG poster from the score scene')
   .option('--open', 'open the HTML player when done')

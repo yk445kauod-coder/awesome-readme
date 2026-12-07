@@ -39,7 +39,7 @@
   <ellipse cx="1032" cy="120" rx="260" ry="180" fill="#f472b6" opacity=".08" filter="blur(30px)"/>
   <g>
     <circle cx="42" cy="38" r="6" fill="#fb923c"/>
-    <text x="58" y="43" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#94a3b8">DOCSMITH · MOTION</text>
+    <text x="58" y="43" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#94a3b8">AWESOME README · MOTION</text>
     <text x="1158" y="43" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">v0.9.0 · MIT · acme/mosaic</text>
   </g>
   <g class="scene" style="animation: scene-0 8s linear infinite">

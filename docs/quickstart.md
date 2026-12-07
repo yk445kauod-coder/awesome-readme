@@ -1,6 +1,6 @@
 ---
 title: "Quick start"
-description: "Get Docsmith running from source."
+description: "Get Awesome README running from source."
 ---
 
 # Quick start
@@ -8,15 +8,15 @@ description: "Get Docsmith running from source."
 ## Install
 
 ```bash
-git clone https://github.com/yk445kauod-coder/docsmith.git
-cd docsmith
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
 npm install
 npm run build
 node dist/cli.js --help
 # optional: npm link
 ```
 
-The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+The docs use `awesome-readme` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Run
 
@@ -29,7 +29,7 @@ npm test
 ## Example
 
 ```ts
-import { buildReadme } from '@egytronic/docsmith';
+import { buildReadme } from '@egytronic/awesome-readme';
 
 const result = buildReadme(process.cwd(), { write: true });
 console.log(result.markdown);

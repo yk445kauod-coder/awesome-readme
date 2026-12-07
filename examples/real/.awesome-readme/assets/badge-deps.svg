@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="20" viewBox="0 0 74 20" role="img" aria-label="deps: 0"><title>deps: 0</title>
+<rect x="0.5" y="0.5" width="73" height="19" rx="0" fill="#555555" stroke="#555555"/>
+<rect x="47" y="0.5" width="26.5" height="19" rx="0" fill="#111827" stroke="#111827"/>
+<rect x="47" y="0.5" width="0" height="19" fill="#111827"/>
+<g font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+<text x="23.5" y="14" fill="#ffffff">deps</text>
+<text x="60.5" y="14" fill="#ffffff">0</text>
+</g>
+</svg>

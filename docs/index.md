@@ -1,15 +1,15 @@
 ---
-title: "Docsmith"
+title: "Awesome README"
 description: "READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship."
 ---
 
-# Docsmith
+# Awesome README
 
 READMEs your coding agent can trust. Scan a repo, write the README from facts, and verify the commands it can before they ship.
 
-## Why Docsmith
+## Why Awesome README
 
-Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Docsmith scans the repository, writes the README from facts, and verifies the commands it can before they ship.
+Coding agents ship code faster than docs. READMEs go stale, commands break, images 404, and claims drift. The first thing a developer reads is often the last thing anyone checked. Awesome README scans the repository, writes the README from facts, and verifies the commands it can before they ship.
 
 ## Highlights
 
@@ -26,7 +26,7 @@ Coding agents ship code faster than docs. READMEs go stale, commands break, imag
 | Plan | Chooses the theme, sections, badges, hero and social card. |
 | Verify | Checks commands, paths, images, package version, env vars and zero-dependency claims. |
 
-The render step writes `README.md` and `.docsmith/assets`; commit both.
+The render step writes `README.md` and `.awesome-readme/assets`; commit both.
 
 ## What gets verified
 
@@ -35,11 +35,11 @@ The render step writes `README.md` and `.docsmith/assets`; commit both.
 - Package version and license.
 - Zero-dependency claims.
 - Environment variables used in the source must appear in the README.
-- The score is Docsmith's local rubric, not an external audit.
+- The score is Awesome README's local rubric, not an external audit.
 
 ## Safety
 
-Docsmith is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `DOCSMITH_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `DOCSMITH_ROOT` to point MCP at another repository.
+Awesome README is local-first. `init`, `verify` and `score` make no network calls by default. External asset providers are opt-in and require `AWESOME_README_ALLOW_NETWORK=1`, provider keys where required (v1 implements `OPENAI_API_KEY` and `SCREENSHOTONE_ACCESS_KEY`; `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are declared for future providers), `--confirm` and a cost cap. Set `AWESOME_README_ROOT` to point MCP at another repository.
 
 ## MCP tools
 
@@ -62,15 +62,15 @@ Docsmith is local-first. `init`, `verify` and `score` make no network calls by d
 ## Install
 
 ```bash
-git clone https://github.com/yk445kauod-coder/docsmith.git
-cd docsmith
+git clone https://github.com/yk445kauod-coder/awesome-readme.git
+cd awesome-readme
 npm install
 npm run build
 node dist/cli.js --help
 # optional: npm link
 ```
 
-The docs use `docsmith` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
+The docs use `awesome-readme` for brevity. If you did not run `npm link`, replace it with `node dist/cli.js`.
 
 ## Next steps
 

@@ -5,9 +5,9 @@
   "type": "module",
   "bin": {
     "awesome-readme": "./dist/cli.js",
-    "docsmith": "./dist/cli.js",
+    "awesome-readme": "./dist/cli.js",
     "awesome-readme-mcp": "./dist/mcp.js",
-    "docsmith-mcp": "./dist/mcp.js"
+    "awesome-readme-mcp": "./dist/mcp.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -21,7 +21,7 @@
     "dist",
     "README.md",
     "LICENSE",
-    ".docsmith/assets",
+    ".awesome-readme/assets",
     "docs/assets"
   ],
   "engines": {

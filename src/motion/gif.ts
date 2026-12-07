@@ -68,7 +68,7 @@ export async function captureMotionPoster(
   const height = Math.round(options.height ?? spec.height);
   const last = spec.scenes[spec.scenes.length - 1];
   const time = Math.max(0, options.time ?? (last ? last.start + last.duration * 0.62 : spec.duration * 0.62));
-  const dir = await mkdtemp(path.join(tmpdir(), 'docsmith-poster-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'awesome-readme-poster-'));
   const file = path.join(dir, 'poster.png');
   try {
     await run(
@@ -104,7 +104,7 @@ export async function captureMotionGif(
   const duration = Math.max(0.5, options.duration ?? spec.duration);
   const fps = Math.max(1, Math.min(30, Math.round(options.fps ?? spec.fps)));
   const frames = Math.max(2, Math.round(duration * fps));
-  const dir = await mkdtemp(path.join(tmpdir(), 'docsmith-motion-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'awesome-readme-motion-'));
   const gif = GIFEncoder();
   let palette: number[][] | null = null;
 
