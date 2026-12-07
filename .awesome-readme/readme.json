@@ -27,11 +27,11 @@
     {
       "id": "tests",
       "label": "tests",
-      "value": "63 passing",
+      "value": "62 passing",
       "color": "#2ea043",
       "mode": "live",
-      "url": "https://img.shields.io/badge/tests-63%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white",
-      "alt": "63 tests passing"
+      "url": "https://img.shields.io/badge/tests-62%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white",
+      "alt": "62 tests passing"
     },
     {
       "id": "typescript",
@@ -93,9 +93,17 @@
       "kind": "prose"
     },
     {
+      "id": "draft",
+      "title": "Draft with AI (opt-in)",
+      "kind": "code",
+      "lang": "bash",
+      "text": "Fact-grounded, network off by default. Pollinations is free; OpenRouter and Gemini need keys and --max-cost.",
+      "code": "node dist/cli.js draft --section \"Install\" --allow-network\nnode dist/cli.js draft --provider openrouter --max-cost 0.25 --allow-network"
+    },
+    {
       "id": "mcp",
       "title": "MCP",
-      "text": "The hosted MCP is on Cloudflare Workers. 29 tools: scan, plan, render, verify, score, motion, doctor, llms.txt, AGENTS.md and docs. No AI keys are used by default; external launch-video providers are opt-in.",
+      "text": "The hosted MCP is on Cloudflare Workers. 30 tools: scan, plan, render, verify, score, motion, doctor, llms.txt, AGENTS.md and docs. No AI keys are used by default; external launch-video providers are opt-in. The 30th tool is `draft_readme`: fact-grounded AI drafting, off by default.",
       "code": "{\n  \"mcpServers\": {\n    \"awesome-readme\": {\n      \"type\": \"http\",\n      \"url\": \"https://awesome-readme-mcp.yk445kauod.workers.dev/mcp\"\n    }\n  }\n}",
       "kind": "code",
       "lang": "json"
@@ -118,7 +126,7 @@
     {
       "id": "docs",
       "title": "Docs",
-      "text": "[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)",
+      "text": "[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)",
       "kind": "prose"
     },
     {
@@ -133,13 +141,13 @@
     {
       "id": "tests",
       "title": "Tests",
-      "text": "`npm test` runs 63 tests. `node dist/cli.js verify` checks the README and commands; `score` returns 100/100.",
+      "text": "`npm test` runs 62 tests. `node dist/cli.js verify` checks the README and commands; `score` returns 100/100.",
       "kind": "prose"
     },
     {
       "id": "env",
       "title": "Environment",
-      "text": "`AWESOME_README_ROOT` points the MCP at another repository. `AWESOME_README_ALLOW_NETWORK=1` enables opt-in external asset providers. `CHROME_PATH` or `CHROMIUM_PATH` selects Chromium for GIF motion. `OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are optional external asset providers. No AI keys are used by default.",
+      "text": "`AWESOME_README_ROOT` points the MCP at another repository. `AWESOME_README_ALLOW_NETWORK=1` enables opt-in external asset providers. `CHROME_PATH` or `CHROMIUM_PATH` selects Chromium for GIF motion. `OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are optional external asset providers. `OPENROUTER_API_KEY` and `GEMINI_API_KEY` enable the optional AI drafting providers. No AI keys are used by default.",
       "kind": "prose"
     },
     {
@@ -151,7 +159,7 @@
     {
       "id": "status",
       "title": "Status",
-      "text": "63 tests · 74 pass · 0 fail · 0 warn · 6 skip · 100/100 · 29 MCP tools · MIT.",
+      "text": "62 tests · 81 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.",
       "kind": "prose"
     }
   ],

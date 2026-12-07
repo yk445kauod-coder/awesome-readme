@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/yk445kauod-coder/awesome-readme/ci.yml?style=for-the-badge&label=CI&branch=main" alt="CI passing">
   <img src="https://img.shields.io/github/v/release/yk445kauod-coder/awesome-readme?style=for-the-badge&label=release&color=0ea5e9" alt="Release v0.1.0">
-  <img src="https://img.shields.io/badge/tests-63%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="63 tests passing">
+  <img src="https://img.shields.io/badge/tests-62%20passing-2ea043?style=for-the-badge&logo=githubactions&logoColor=white" alt="62 tests passing">
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7">
   <img src="https://img.shields.io/badge/license-MIT-a3e635?style=for-the-badge" alt="MIT license">
   <img src=".awesome-readme/assets/badge-score.svg" alt="README score 100/100">
@@ -43,9 +43,18 @@ READMEs rot. Commands break. Numbers get invented. Agents repeat all of it with 
 <p align="center"><sub>Launch storyboard — generated from this repository.</sub></p>
 <p align="center"><a href="https://awesome-readme-gallery.pages.dev"><strong>Open the landing page</strong></a> · <a href="https://awesome-readme-gallery.pages.dev/brag/player.html"><strong>Watch the brag launch cut</strong></a></p>
 
+## Draft with AI (opt-in)
+
+Fact-grounded, network off by default. Pollinations is free; OpenRouter and Gemini need keys and --max-cost.
+
+```bash
+node dist/cli.js draft --section "Install" --allow-network
+node dist/cli.js draft --provider openrouter --max-cost 0.25 --allow-network
+```
+
 ## MCP
 
-The hosted MCP is on Cloudflare Workers. 29 tools: scan, plan, render, verify, score, motion, doctor, llms.txt, AGENTS.md and docs. No AI keys are used by default; external launch-video providers are opt-in.
+The hosted MCP is on Cloudflare Workers. 30 tools: scan, plan, render, verify, score, motion, doctor, llms.txt, AGENTS.md and docs. No AI keys are used by default; external launch-video providers are opt-in. The 30th tool is `draft_readme`: fact-grounded AI drafting, off by default.
 
 ```json
 {
@@ -80,7 +89,7 @@ node dist/cli.js --help
 
 ## Docs
 
-[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)
 
 ## Usage
 
@@ -95,11 +104,11 @@ node dist/cli.js motion --template brag
 
 ## Tests
 
-`npm test` runs 63 tests. `node dist/cli.js verify` checks the README and commands; `score` returns 100/100.
+`npm test` runs 62 tests. `node dist/cli.js verify` checks the README and commands; `score` returns 100/100.
 
 ## Environment
 
-`AWESOME_README_ROOT` points the MCP at another repository. `AWESOME_README_ALLOW_NETWORK=1` enables opt-in external asset providers. `CHROME_PATH` or `CHROMIUM_PATH` selects Chromium for GIF motion. `OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are optional external asset providers. No AI keys are used by default.
+`AWESOME_README_ROOT` points the MCP at another repository. `AWESOME_README_ALLOW_NETWORK=1` enables opt-in external asset providers. `CHROME_PATH` or `CHROMIUM_PATH` selects Chromium for GIF motion. `OPENAI_API_KEY`, `SCREENSHOTONE_ACCESS_KEY`, `REPLICATE_API_TOKEN`, `FAL_KEY` and `STABILITY_API_KEY` are optional external asset providers. `OPENROUTER_API_KEY` and `GEMINI_API_KEY` enable the optional AI drafting providers. No AI keys are used by default.
 
 ## License
 
@@ -107,7 +116,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## Status
 
-63 tests · 74 pass · 0 fail · 0 warn · 6 skip · 100/100 · 29 MCP tools · MIT.
+62 tests · 81 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.
 
 ---
 

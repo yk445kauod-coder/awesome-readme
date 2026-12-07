@@ -5,6 +5,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { version } from './index.js';
 import { loadConfig } from './core/config.js';
+import { readText } from './core/fs.js';
+import { draftReadme } from './core/ai.js';
 import { scanRepo } from './core/profile.js';
 import { planReadme, type PlanOptions } from './core/plan.js';
 import { buildReadme, previewProject, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
@@ -658,6 +660,35 @@ server.registerTool(
       const resolved = rootOf(root);
       const profile = scanRepo(resolved);
       return text(scaffoldDocs(resolved, profile, { framework: (framework ?? 'plain') as DocsFramework, force }));
+    } catch (error) {
+      return fail(error);
+    }
+  },
+);
+
+server.registerTool(
+  'draft_readme',
+  {
+    title: 'Draft a README section',
+    description: 'Draft a README section with a fact-grounded AI provider. Network is off by default; set AWESOME_README_ALLOW_NETWORK=1 and use --max-cost for paid providers.',
+    inputSchema: {
+      root: z.string().optional(),
+      section: z.string().optional(),
+      provider: z.enum(['pollinations', 'openrouter', 'gemini']).optional(),
+    },
+  },
+  async ({ root, section, provider }) => {
+    try {
+      const resolved = rootOf(root);
+      const config = loadConfig(resolved);
+      const profile = scanRepo(resolved);
+      const readme = readText(path.join(resolved, 'README.md')) ?? '';
+      return text(await draftReadme(profile, readme, {
+        provider,
+        section,
+        allowNetwork: config.allowNetwork,
+        maxCostUsd: config.maxCostUsd,
+      }));
     } catch (error) {
       return fail(error);
     }

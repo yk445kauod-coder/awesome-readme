@@ -5,6 +5,8 @@ import { renderMotionHtml } from '../src/motion/html.js';
 
 interface Env {
   GALLERY_URL: string;
+  OPENROUTER_API_KEY?: string;
+  GEMINI_API_KEY?: string;
 }
 
 const DEMOS = [
@@ -26,6 +28,7 @@ const TOOLS = [
   { name: 'score_repo', description: 'Score the README of a public GitHub repository 0-100.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
   { name: 'generate_llms_txt', description: 'Generate llms.txt and llms-full.txt for a public GitHub repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
   { name: 'generate_agent_context', description: 'Generate AGENTS.md for a public GitHub repository.', inputSchema: { type: 'object', properties: { repo: { type: 'string' } }, required: ['repo'] } },
+  { name: 'draft_readme', description: 'Draft a README section from repository facts with a fact-grounded AI provider. Network is off by default; Pollinations is free.', inputSchema: { type: 'object', properties: { repo: { type: 'string' }, section: { type: 'string' }, provider: { type: 'string', enum: ['pollinations', 'openrouter', 'gemini'] } }, required: ['repo'] } },
 ];
 
 TOOLS.push(
@@ -260,6 +263,47 @@ function removeMotionSection(markdown: string): string {
   return markdown.replace(/\n## Motion demo[\s\S]*?(?=\n## |\s*$)/, '\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
+function checkText(text: string): string {
+  if (!text.trim() || /limit|insufficient|not available|error/i.test(text)) throw new Error(text || 'empty response');
+  return text;
+}
+
+function templateDraft(repo: string, pkg: any, section?: string): string {
+  const name = pkg?.name ?? repo.split('/').pop() ?? 'project';
+  const description = pkg?.description ?? 'A project.';
+  return `# ${name}\n\n${description}\n\n## ${section ?? 'Install'}\n\nThis draft was generated without a network provider. Review the repository facts and add the missing commands.\n`;
+}
+
+async function aiDraft(env: Env, prompt: string, provider = 'pollinations'): Promise<{ provider: string; text: string }> {
+  if (provider === 'openrouter') {
+    if (!env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not set.');
+    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENROUTER_API_KEY}` },
+      body: JSON.stringify({ model: 'openai/gpt-4o-mini', messages: [{ role: 'user', content: prompt }] }),
+    });
+    const data: any = await response.json();
+    return { provider: 'openrouter', text: checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '') };
+  }
+  if (provider === 'gemini') {
+    if (!env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set.');
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+    });
+    const data: any = await response.json();
+    return { provider: 'gemini', text: checkText(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? data?.error?.message ?? '') };
+  }
+  const response = await fetch('https://text.pollinations.ai/openai', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] }),
+  });
+  const data: any = await response.json();
+  return { provider: 'pollinations', text: checkText(data?.choices?.[0]?.message?.content ?? data?.error?.message ?? '') };
+}
+
 async function callTool(name: string, args: any, env: Env): Promise<unknown> {
   switch (name) {
     case 'list_demos':
@@ -400,6 +444,15 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
         { path: 'docs/quickstart.md', content: `# Quickstart\n\n\`\`\`bash\nnpm install ${name}\n\`\`\`\n` },
       ] };
     }
+    case 'draft_readme': {
+      const facts = await repoFacts(env, String(args.repo));
+      const prompt = `You are a senior open-source maintainer. Write ${args.section ? `the "${args.section}" section of the README` : 'a concise README'} for ${String(args.repo)}. Use ONLY the facts below. Do not invent versions, benchmarks, ratings, test counts, URLs or features. Return markdown only.\n\n${JSON.stringify({ pkg: facts.pkg, readme: String(facts.readme ?? '').slice(0, 4000) }, null, 2)}`;
+      try {
+        return await aiDraft(env, prompt, String(args.provider ?? 'pollinations'));
+      } catch {
+        return { provider: 'template', text: templateDraft(String(args.repo), facts.pkg, args.section as string | undefined) };
+      }
+    }
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -436,7 +489,7 @@ function landing(env: Env, origin: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome README MCP</title>
 <style>body{margin:0;background:#05070d;color:#e5e7eb;font:16px/1.6 system-ui,sans-serif}.wrap{max-width:900px;margin:0 auto;padding:56px 22px}h1{font-size:56px;line-height:1;letter-spacing:-.04em;margin:0 0 14px}h1 span{color:#a3e635}a{color:#22d3ee}code{font-family:ui-monospace,monospace;color:#a3e635}.box{border:1px solid #1f2937;background:#0b1220;border-radius:14px;padding:18px;margin:22px 0}li{margin:6px 0}.muted{color:#94a3b8}</style></head>
 <body><div class="wrap"><h1>Awesome README <span>MCP</span></h1>
-<p class="muted">Hosted on Cloudflare Workers. 29 tools: 25 local-tool equivalents plus 4 gallery/repo helpers. No AI keys are used.</p>
+<p class="muted">Hosted on Cloudflare Workers. 30 tools: 26 local-tool equivalents plus 4 gallery/repo helpers. AI drafting is off by default; Pollinations is free, OpenRouter and Gemini are optional.</p>
 <div class="box"><p><strong>MCP endpoint</strong></p><p><code>${origin}/mcp</code></p></div>
 <div class="box"><p><strong>Tools</strong></p><ul>${TOOLS.map((tool) => `<li><code>${tool.name}</code> — ${tool.description}</li>`).join('')}</ul></div>
 <div class="box"><p><strong>Gallery</strong></p><p><a href="${env.GALLERY_URL}">${env.GALLERY_URL}</a></p></div>

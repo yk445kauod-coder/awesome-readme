@@ -5,7 +5,8 @@ import { Command } from 'commander';
 import pc from 'picocolors';
 import { version } from './index.js';
 import { loadConfig } from './core/config.js';
-import { readText } from './core/fs.js';
+import { readText, writeText } from './core/fs.js';
+import { draftReadme, type AiProvider } from './core/ai.js';
 import { buildReadme, initProject, previewProject, readPlan, scoreProject, staleDocs, verifyProject } from './core/pipeline.js';
 import { scanRepo } from './core/profile.js';
 import { readManifest } from './assets/manifest.js';
@@ -605,6 +606,43 @@ program
       return;
     }
     for (const file of result.docs) console.log(`${pc.yellow('•')} ${file}`);
+  });
+
+program
+  .command('draft')
+  .description('Draft a README section with a fact-grounded AI provider. Network is off by default.')
+  .option('--provider <provider>', 'pollinations | openrouter | gemini', 'pollinations')
+  .option('--section <section>', 'section to draft')
+  .option('--write', 'write .awesome-readme/draft.md')
+  .option('--max-chars <n>', 'maximum output characters', '8000')
+  .action(async (options, cmd) => {
+    const root = resolveRoot(undefined, cmd);
+    const config = configFor(root, cmd);
+    try {
+      const profile = scanRepo(root);
+      const readme = readText(path.join(root, 'README.md')) ?? '';
+      const result = await draftReadme(profile, readme, {
+        provider: options.provider as AiProvider,
+        section: options.section,
+        allowNetwork: config.allowNetwork,
+        maxCostUsd: config.maxCostUsd,
+        maxChars: Number(options.maxChars),
+      });
+      if (globals(cmd).json) {
+        printJson(result);
+      } else {
+        console.log(pc.dim(`provider: ${result.provider}`));
+        console.log(result.text);
+      }
+      if (options.write) {
+        const file = path.join(root, '.awesome-readme', 'draft.md');
+        writeText(file, result.text + '\n');
+        console.log(pc.green(`✔ wrote ${path.relative(process.cwd(), file)}`));
+      }
+    } catch (error) {
+      console.error(pc.red(error instanceof Error ? error.message : String(error)));
+      process.exitCode = 1;
+    }
   });
 
 await program.parseAsync(process.argv).catch((error: unknown) => {
