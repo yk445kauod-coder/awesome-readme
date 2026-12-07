@@ -10,7 +10,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "50f3c4d7a0820b555cad7cb9e4d71e6514ab715abe0dd2d6ab4526bbea9159a7",
-    "createdAt": "2026-12-07T10:12:21.425Z",
+    "createdAt": "2026-12-07T11:42:12.121Z",
     "external": false
   },
   {
@@ -24,7 +24,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "5d6788aa4b441f7de82b6e146a9b78e72268132f96e324c514572f0eeeb861f7",
-    "createdAt": "2026-12-07T10:12:21.424Z",
+    "createdAt": "2026-12-07T11:42:12.120Z",
     "external": false
   },
   {
@@ -38,21 +38,21 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "881ff6f7ab1b4145594088309b2e45e126c5a961cc245af83558ef27d055ce21",
-    "createdAt": "2026-12-07T10:12:21.424Z",
+    "createdAt": "2026-12-07T11:42:12.120Z",
     "external": false
   },
   {
     "id": "badge-score",
     "kind": "badge",
     "path": ".awesome-readme/assets/badge-score.svg",
-    "alt": "README score 85/100",
-    "width": 122,
+    "alt": "README score 100/100",
+    "width": 129,
     "height": 20,
     "provider": "local-svg",
     "license": "MIT",
     "costUsd": 0,
-    "hash": "d8f9b0543c48f48921106d77c1c9c6277c1dbd66eaf272ce7025782b08b1582b",
-    "createdAt": "2026-12-07T10:12:21.425Z",
+    "hash": "42a19f9e6bf2614abf518c32803ea93e58639a2ea32783f349ccb2f2cb80730c",
+    "createdAt": "2026-12-07T11:42:12.121Z",
     "external": false
   },
   {
@@ -66,7 +66,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "abe3a9d1cfc2e124daa74860f2e30d3eb4b250b4637db7a5e75947e956e911ee",
-    "createdAt": "2026-12-07T10:12:21.423Z",
+    "createdAt": "2026-12-07T11:42:12.119Z",
     "external": false
   },
   {
@@ -80,7 +80,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "8011ff8da597745149a4115395f6542ca852cd88a4e212a6eef86d8350f89f38",
-    "createdAt": "2026-12-07T10:12:21.422Z",
+    "createdAt": "2026-12-07T11:42:12.118Z",
     "external": false
   },
   {
@@ -94,35 +94,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "cf112bb658c43388bfa56a79f819f33385adad399fd3723a73fbb3b6067f2739",
-    "createdAt": "2026-12-07T10:12:21.421Z",
-    "external": false
-  },
-  {
-    "id": "motion-demo",
-    "kind": "motion",
-    "path": ".awesome-readme/assets/motion-demo.gif",
-    "alt": "Hello Awesome motion demo",
-    "width": 1200,
-    "height": 630,
-    "provider": "local-motion",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "b12f9d2166163b05e0bd123546afe6aea2b9d1d44b4c34884f7c034160f31e04",
-    "createdAt": "2026-12-07T10:13:51.513Z",
-    "external": false
-  },
-  {
-    "id": "motion-poster",
-    "kind": "motion",
-    "path": ".awesome-readme/assets/motion-poster.png",
-    "alt": "Hello Awesome motion poster",
-    "width": 1200,
-    "height": 630,
-    "provider": "local-motion",
-    "license": "MIT",
-    "costUsd": 0,
-    "hash": "14f8ca738d89bf5e2ed91b72e42e404f118663a53787520b5294d8d21841b1ba",
-    "createdAt": "2026-12-07T10:13:52.580Z",
+    "createdAt": "2026-12-07T11:42:12.117Z",
     "external": false
   },
   {
@@ -136,7 +108,7 @@
     "license": "MIT",
     "costUsd": 0,
     "hash": "66eec44d158359342466a6a2c335211e8301ffc768fb41b8ca0deb051137ec39",
-    "createdAt": "2026-12-07T10:12:21.422Z",
+    "createdAt": "2026-12-07T11:42:12.118Z",
     "external": false
   }
 ]

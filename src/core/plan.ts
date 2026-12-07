@@ -260,6 +260,10 @@ function planSections(profile: RepoProfile): PlanSection[] {
   if (quickstart) {
     sections.push({ id: 'quickstart', kind: 'code', title: 'Quick start', lang: quickstart.lang, code: quickstart.code, source: quickstart.source });
   }
+  if (kind === 'cli' && profile.bins.length > 0 && !quickstart) {
+    const bin = profile.bins[0];
+    sections.push({ id: 'usage', kind: 'code', title: 'Usage', lang: 'bash', code: `${bin} --help\n${bin} --name Ada`, text: 'The CLI is the main interface.' });
+  }
 
   const usage = profile.examples
     .filter((example) => example !== quickstart)

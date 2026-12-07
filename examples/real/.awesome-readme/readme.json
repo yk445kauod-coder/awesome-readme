@@ -41,10 +41,10 @@
     {
       "id": "score",
       "label": "README",
-      "value": "85/100",
-      "color": "#f59e0b",
+      "value": "100/100",
+      "color": "#16a34a",
       "mode": "local",
-      "alt": "README score 85/100"
+      "alt": "README score 100/100"
     }
   ],
   "hero": {
@@ -77,6 +77,14 @@
       "title": "Install",
       "lang": "bash",
       "code": "npm install\nnode src/cli.js --help\n# optional: npm link"
+    },
+    {
+      "id": "usage",
+      "kind": "code",
+      "title": "Usage",
+      "lang": "bash",
+      "code": "hello-awesome --help\nhello-awesome --name Ada",
+      "text": "The CLI is the main interface."
     },
     {
       "id": "development",

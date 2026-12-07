@@ -14,7 +14,7 @@
   <img src=".awesome-readme/assets/badge-license.svg" alt="MIT license">
   <img src=".awesome-readme/assets/badge-node.svg" alt="Node >=20">
   <img src=".awesome-readme/assets/badge-deps.svg" alt="Zero runtime dependencies">
-  <img src=".awesome-readme/assets/badge-score.svg" alt="README score 85/100">
+  <img src=".awesome-readme/assets/badge-score.svg" alt="README score 100/100">
 </p>
 
 ## Why Hello Awesome
@@ -35,6 +35,15 @@ A tiny CLI that greets you by name.
 npm install
 node src/cli.js --help
 # optional: npm link
+```
+
+## Usage
+
+The CLI is the main interface.
+
+```bash
+hello-awesome --help
+hello-awesome --name Ada
 ```
 
 ## Development
