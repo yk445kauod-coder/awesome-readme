@@ -22,7 +22,7 @@
     {
       "scene": {
         "kind": "title",
-        "title": "Brag",
+        "title": "Awesome README",
         "subtitle": "You built it. Now brag.",
         "duration": 3
       },
@@ -47,7 +47,7 @@
             "tone": "prompt"
           },
           {
-            "text": "pass 73 · fail 0",
+            "text": "pass 82 · fail 0",
             "tone": "info"
           },
           {
@@ -71,12 +71,12 @@
         "stats": [
           {
             "label": "tests",
-            "value": "57",
+            "value": "62",
             "tone": "info"
           },
           {
             "label": "MCP tools",
-            "value": "29",
+            "value": "30",
             "tone": "info"
           },
           {

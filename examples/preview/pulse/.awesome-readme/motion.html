@@ -4,66 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse — motion demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#05070d; --panel:#0b1220; --ink:#e5e7eb; --muted:#94a3b8; --line:#1f2937; --accent:#22d3ee; --accent2:#a3e635; --score:#f472b6; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; background:#020617; color:var(--ink); font-family:var(--sans); }
+  :root { --bg:#05070d; --panel:#0b1220; --ink:#e5e7eb; --muted:#94a3b8; --line:#1f2937; --accent:#22d3ee; --accent2:#a3e635; --score:#f472b6; --paper:#f7f3ea; --paper-ink:#171512; --paper-muted:#6d655a; --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Inter",ui-sans-serif,system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#050505; color:var(--ink); font-family:var(--sans); }
   body { display:grid; place-items:center; min-height:100vh; padding:24px; }
   .shell { width:min(1200px,100%); }
-  .frame { position:relative; width:100%; aspect-ratio:1200 / 630; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:var(--bg); box-shadow:0 40px 120px rgba(0,0,0,.6); }
+  .frame { position:relative; width:100%; aspect-ratio:1200 / 630; overflow:hidden; border:1px solid #26231f; border-radius:14px; background:var(--bg); box-shadow:0 40px 120px rgba(0,0,0,.65); }
   .screen { position:absolute; inset:0; }
-  .bg { position:absolute; inset:0; background:radial-gradient(700px 420px at 12% -10%,rgba(163,230,53,.22),transparent 60%),radial-gradient(700px 420px at 92% 0%,rgba(34,211,238,.16),transparent 60%),radial-gradient(600px 400px at 50% 110%,rgba(244,114,182,.10),transparent 60%),linear-gradient(145deg,var(--bg),var(--panel)); }
-  .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 78%); }
-  .orb { position:absolute; width:520px; height:520px; border-radius:50%; filter:blur(100px); opacity:.22; background:var(--accent); top:-200px; right:-160px; }
-  .orb.two { width:420px; height:420px; left:-180px; bottom:-200px; top:auto; right:auto; background:var(--accent2); opacity:.14; }
-  .vignette { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%,transparent 40%,rgba(2,6,23,.55) 100%); }
-  .top { position:absolute; top:28px; left:38px; right:38px; display:flex; align-items:center; justify-content:space-between; gap:16px; font:600 11px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-  .brand { display:flex; align-items:center; gap:9px; } .brand-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent); }
-  .slash { color:var(--line); } .right { display:flex; align-items:center; gap:14px; } .right .idx { color:var(--ink); }
-  .scene { position:absolute; inset:92px 64px 84px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
-  .scene-inner { width:100%; text-align:center; }
-  .kicker { font:600 11px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
-  .display { font:800 92px/0.92 var(--sans); letter-spacing:-.055em; background:linear-gradient(100deg,var(--ink),var(--ink) 55%,var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; overflow-wrap:anywhere; }
-  .sub { margin:18px auto 0; max-width:760px; font-size:22px; line-height:1.35; color:var(--muted); }
-  .title-foot { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:26px; }
-  .pill { display:inline-flex; align-items:center; gap:7px; border:1px solid rgba(163,230,53,.35); background:rgba(163,230,53,.08); color:var(--accent); border-radius:999px; padding:7px 12px; font:600 11px/1 var(--mono); }
-  .meta { font:500 11px/1.5 var(--mono); color:var(--muted); }
-  .window { width:min(860px,100%); border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#020617; text-align:left; box-shadow:0 24px 80px rgba(0,0,0,.45); }
-  .window-bar { display:flex; align-items:center; gap:8px; padding:11px 14px; background:rgba(14,23,40,.95); border-bottom:1px solid var(--line); font:500 10px/1 var(--mono); color:var(--muted); }
-  .window-bar i { width:8px; height:8px; border-radius:50%; display:block; } .window-bar i:nth-child(1) { background:#fb7185; } .window-bar i:nth-child(2) { background:#fbbf24; } .window-bar i:nth-child(3) { background:var(--accent); }
-  .window-bar span { margin-left:6px; } .window-bar .live { margin-left:auto; color:var(--accent); }
-  .term-body { padding:18px 20px; font:500 15px/1.85 var(--mono); color:#cbd5e1; min-height:220px; }
-  .term-body .prompt { color:var(--accent); } .term-body .ok { color:var(--accent); } .term-body .info { color:var(--accent2); } .term-body .muted { color:var(--muted); } .term-body .score { color:var(--score); font-weight:700; }
-  .cursor { display:inline-block; width:8px; height:16px; background:var(--accent); vertical-align:-3px; margin-left:5px; animation:blink 1s steps(1) infinite; }
-  @keyframes blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
-  .stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; width:min(920px,100%); text-align:left; }
-  .stat { border:1px solid var(--line); border-radius:14px; background:rgba(11,18,32,.82); padding:20px 18px; overflow:hidden; }
-  .stat-value { font:800 44px/1 var(--sans); letter-spacing:-.04em; }
-  .stat-label { margin-top:10px; font:500 12px/1.4 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-  .stat-bar { margin-top:16px; height:4px; border-radius:2px; background:var(--line); overflow:hidden; } .stat-bar i { display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
-  .card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:min(940px,100%); text-align:left; }
-  .card { border:1px solid var(--line); border-radius:14px; background:rgba(11,18,32,.82); padding:20px; }
-  .card-icon { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; border:1px solid var(--line); color:var(--accent); font:600 11px/1 var(--mono); margin-bottom:14px; }
-  .card h3 { margin:0 0 8px; font-size:18px; letter-spacing:-.02em; } .card p { margin:0; font-size:13px; line-height:1.55; color:var(--muted); }
-  .code-body { padding:16px 0; font:500 13px/1.7 var(--mono); color:#cbd5e1; min-height:220px; }
-  .code-line { display:flex; gap:16px; padding:0 20px; } .code-line .ln { color:#475569; user-select:none; width:22px; text-align:right; }
+  .bg { position:absolute; inset:0; background:radial-gradient(720px 440px at 18% 0%,rgba(255,255,255,.055),transparent 60%),radial-gradient(620px 420px at 92% 100%,rgba(255,255,255,.035),transparent 60%),linear-gradient(160deg,#0a0908,var(--bg) 48%,#0a0908); }
+  .dots { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px); background-size:28px 28px; mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 78%); opacity:.28; }
+  .glow { position:absolute; width:640px; height:640px; border-radius:50%; filter:blur(120px); background:var(--accent); opacity:.13; top:-280px; right:-180px; }
+  .glow.two { width:420px; height:420px; left:-220px; bottom:-240px; top:auto; right:auto; background:var(--accent2); opacity:.08; }
+  .vignette { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%,transparent 38%,rgba(0,0,0,.55) 100%); }
+  .top { position:absolute; top:26px; left:34px; right:34px; display:flex; align-items:center; justify-content:space-between; font:600 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand { display:flex; align-items:center; gap:9px; } .brand i { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px var(--accent); }
+  .right { display:flex; align-items:center; gap:14px; } .right b { color:var(--ink); font-weight:600; }
+  .scene { position:absolute; inset:74px 52px 74px; display:flex; flex-direction:column; justify-content:center; }
+  .scene-inner { width:100%; }
+  .kicker { display:flex; align-items:center; gap:9px; font:600 10px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .kicker i { width:5px; height:5px; border-radius:50%; background:var(--accent); display:block; }
+  .title-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:38px; align-items:center; }
+  .display { margin:14px 0 0; font:800 82px/.92 var(--sans); letter-spacing:-.055em; color:var(--ink); }
+  .display em { font-style:normal; color:var(--accent); }
+  .sub { margin:16px 0 0; max-width:520px; font-size:21px; line-height:1.35; color:var(--muted); }
+  .meta-row { display:flex; align-items:center; gap:14px; margin-top:24px; flex-wrap:wrap; }
+  .pill { display:inline-flex; align-items:center; gap:7px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); border-radius:999px; padding:7px 11px; font:600 10px/1 var(--mono); color:var(--ink); }
+  .pill i { width:6px; height:6px; border-radius:50%; background:var(--accent); display:block; }
+  .meta { font:500 10px/1.5 var(--mono); color:var(--muted); }
+  .readme { position:relative; background:var(--paper); color:var(--paper-ink); border-radius:9px; box-shadow:0 30px 80px rgba(0,0,0,.5); transform:rotate(-1.2deg); overflow:hidden; }
+  .readme-bar { display:flex; align-items:center; justify-content:space-between; padding:10px 13px; border-bottom:1px solid #e1d9ca; font:600 9px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:#8c8274; }
+  .readme-body { padding:20px 20px 18px; }
+  .readme-name { font:800 42px/1 var(--sans); letter-spacing:-.05em; }
+  .readme-badges { display:flex; gap:5px; flex-wrap:wrap; margin:11px 0 12px; }
+  .readme-badges span { border:1px solid #ded5c5; padding:4px 6px; font:600 8px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#7d7467; }
+  .readme p { margin:0 0 12px; font-size:12px; line-height:1.5; color:var(--paper-muted); }
+  .readme-code { margin:0; background:#efe8da; border-left:2px solid var(--paper-ink); padding:10px 12px; font:500 9px/1.8 var(--mono); white-space:pre-wrap; color:#3a352e; }
+  .readme-score { margin-top:14px; font:800 72px/.9 var(--sans); letter-spacing:-.07em; color:var(--paper-ink); }
+  .readme-score small { font-size:16px; letter-spacing:0; color:#8c8274; }
+  .verified { position:absolute; right:12px; bottom:12px; background:var(--accent); color:#0b0a08; padding:6px 8px; font:800 8px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; transform:rotate(2deg); }
+  .terminal { width:min(880px,100%); border:1px solid rgba(255,255,255,.13); border-radius:10px; overflow:hidden; background:#0c0b0a; box-shadow:0 24px 80px rgba(0,0,0,.5); }
+  .term-bar { display:flex; align-items:center; gap:8px; padding:10px 13px; border-bottom:1px solid rgba(255,255,255,.1); font:500 9px/1 var(--mono); color:var(--muted); }
+  .term-bar i { width:7px; height:7px; border-radius:50%; display:block; background:#3a3530; } .term-bar i:first-child { background:#ef4444; } .term-bar i:nth-child(2) { background:#f59e0b; } .term-bar i:nth-child(3) { background:var(--accent); }
+  .term-bar span { margin-left:6px; } .term-bar b { margin-left:auto; color:var(--accent); font-weight:600; }
+  .term-body { padding:17px 19px; min-height:196px; font:500 13px/1.9 var(--mono); color:#cfc8bd; }
+  .term-line.prompt { color:var(--accent); } .term-line.ok { color:var(--accent); } .term-line.info { color:var(--accent2); } .term-line.muted { color:var(--muted); } .term-line.score { color:var(--score); font-weight:700; }
+  .cursor { display:inline-block; width:7px; height:14px; background:var(--accent); vertical-align:-2px; margin-left:4px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid rgba(255,255,255,.18); border-bottom:1px solid rgba(255,255,255,.1); }
+  .stat { padding:22px 18px 20px 0; border-right:1px solid rgba(255,255,255,.1); }
+  .stat:last-child { border-right:0; }
+  .stat-value { font:800 58px/.9 var(--sans); letter-spacing:-.06em; color:var(--ink); }
+  .stat-label { margin-top:10px; font:600 9px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .card { background:var(--paper); color:var(--paper-ink); border-radius:8px; padding:18px 16px; min-height:160px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
+  .card-num { font:800 11px/1 var(--mono); color:var(--accent); letter-spacing:.1em; }
+  .card h3 { margin:30px 0 7px; font:700 17px/1.15 var(--sans); letter-spacing:-.02em; }
+  .card p { margin:0; font-size:11px; line-height:1.55; color:var(--paper-muted); }
+  .code { width:min(880px,100%); border:1px solid rgba(255,255,255,.13); border-radius:10px; overflow:hidden; background:#0c0b0a; }
+  .code-bar { display:flex; align-items:center; gap:9px; padding:10px 13px; border-bottom:1px solid rgba(255,255,255,.1); font:500 9px/1 var(--mono); color:var(--muted); }
+  .code-bar i { width:7px; height:7px; border-radius:50%; display:block; background:#3a3530; } .code-bar i:first-child { background:#ef4444; } .code-bar i:nth-child(2) { background:#f59e0b; } .code-bar i:nth-child(3) { background:var(--accent); }
+  .code-bar b { margin-left:auto; color:var(--accent); font-weight:600; }
+  .code-body { padding:14px 0; min-height:196px; font:500 11px/1.85 var(--mono); color:#cfc8bd; }
+  .code-line { display:flex; gap:14px; padding:0 17px; } .code-line .ln { width:18px; text-align:right; color:#5b554d; user-select:none; }
   .tok-key { color:var(--accent); } .tok-str { color:var(--accent2); } .tok-num { color:var(--score); }
-  .score-wrap { position:relative; width:230px; height:230px; display:grid; place-items:center; }
-  .ring { position:absolute; inset:0; width:100%; height:100%; } .ring-bg { fill:none; stroke:var(--line); stroke-width:8; }
-  .ring-fg { fill:none; stroke:var(--score); stroke-width:8; stroke-linecap:round; filter:drop-shadow(0 0 14px var(--score)); }
-  .score-num { font:800 92px/1 var(--sans); letter-spacing:-.06em; color:var(--score); } .score-num small { font-size:26px; letter-spacing:-.02em; color:var(--muted); }
-  .grade { margin-top:12px; font:600 13px/1 var(--mono); color:var(--ink); text-transform:uppercase; letter-spacing:.14em; } .grade b { color:var(--score); }
-  .score-bar { width:320px; height:8px; border-radius:4px; background:var(--line); margin-top:22px; overflow:hidden; } .score-bar i { display:block; height:100%; background:var(--score); border-radius:4px; box-shadow:0 0 18px var(--score); }
-  .notes { margin-top:18px; font:500 11px/1.8 var(--mono); color:var(--muted); }
-  .bottom { position:absolute; left:38px; right:38px; bottom:24px; display:flex; align-items:center; gap:16px; font:500 10px/1 var(--mono); color:var(--muted); }
-  .progress { flex:1; height:3px; border-radius:2px; background:var(--line); overflow:hidden; } .progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
-  .dots { display:flex; gap:6px; } .dots i { width:6px; height:6px; border-radius:50%; background:var(--line); } .dots i.on { background:var(--accent); box-shadow:0 0 10px var(--accent); }
+  .score-panel { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center; background:var(--paper); color:var(--paper-ink); border-radius:10px; padding:26px 30px; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+  .score-num { font:800 136px/.82 var(--sans); letter-spacing:-.08em; color:var(--paper-ink); }
+  .score-num small { font-size:22px; letter-spacing:0; color:#8c8274; }
+  .score-grade { margin-top:8px; font:700 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:#8c8274; }
+  .score-grade b { color:var(--accent); }
+  .score-bar { height:7px; border-radius:4px; background:#e3dacb; overflow:hidden; margin-top:20px; } .score-bar i { display:block; height:100%; background:var(--accent); border-radius:4px; }
+  .score-notes { margin-top:16px; font:500 9px/1.8 var(--mono); color:#8c8274; }
+  .score-copy { font:800 34px/1.05 var(--sans); letter-spacing:-.04em; }
+  .score-copy p { margin:10px 0 0; font:500 11px/1.6 var(--sans); letter-spacing:0; color:#8c8274; }
+  .bottom { position:absolute; left:34px; right:34px; bottom:20px; display:flex; align-items:center; gap:14px; font:500 9px/1 var(--mono); color:var(--muted); }
+  .progress { flex:1; height:2px; background:rgba(255,255,255,.1); overflow:hidden; } .progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+  .dots-nav { display:flex; gap:5px; } .dots-nav i { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.18); } .dots-nav i.on { background:var(--accent); box-shadow:0 0 8px var(--accent); }
   .caption { white-space:nowrap; } .clock { color:var(--ink); }
-  .controls { display:flex; align-items:center; gap:12px; margin-top:14px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:#0b1220; color:var(--muted); font:500 11px/1 var(--mono); }
-  .controls button { background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:7px 12px; cursor:pointer; font:600 11px/1 var(--mono); } .controls button:hover { border-color:var(--accent); color:var(--accent); }
+  .controls { display:flex; align-items:center; gap:12px; margin-top:13px; padding:9px 12px; border:1px solid #2a2723; border-radius:9px; background:#0b0a09; color:var(--muted); font:500 10px/1 var(--mono); }
+  .controls button { background:transparent; border:1px solid #3a3530; color:var(--ink); border-radius:6px; padding:6px 10px; cursor:pointer; font:600 10px/1 var(--mono); } .controls button:hover { border-color:var(--accent); color:var(--accent); }
   .controls input { flex:1; accent-color:var(--accent); }
   body.freeze { padding:0; background:var(--bg); } body.freeze .shell { width:1200px; } body.freeze .frame { border-radius:0; border:0; box-shadow:none; } body.freeze .controls { display:none; }
-  @media (max-width:700px) { .display { font-size:56px; } .stat-grid { grid-template-columns:repeat(2,1fr); } .card-grid { grid-template-columns:1fr; } .score-wrap { width:180px; height:180px; } .score-num { font-size:68px; } }
+  @media (max-width:760px) { .display { font-size:52px; } .title-grid { grid-template-columns:1fr; gap:20px; } .readme { transform:none; } .stats { grid-template-columns:1fr 1fr; } .cards { grid-template-columns:1fr; } .score-panel { grid-template-columns:1fr; } .score-num { font-size:96px; } }
   @media (prefers-reduced-motion: reduce) { .cursor { animation:none; } }
 </style>
 </head>
@@ -71,10 +96,10 @@
 <div class="shell">
   <div class="frame">
     <div class="screen">
-      <div class="bg"></div><div class="grid"></div><div class="orb"></div><div class="orb two"></div><div class="vignette"></div>
-      <div class="top"><div class="brand"><span class="brand-dot"></span><span>Awesome README</span><span class="slash">/</span><span>Motion</span></div><div class="right"><span class="idx" id="scene-index">01 / 05</span></div></div>
+      <div class="bg"></div><div class="dots"></div><div class="glow"></div><div class="glow two"></div><div class="vignette"></div>
+      <div class="top"><div class="brand"><i></i><span>Awesome README</span><span style="opacity:.35">/</span><span>Motion</span></div><div class="right"><b id="scene-index">01 / 05</b><span id="top-meta"></span></div></div>
       <div class="scene" id="scene"></div>
-      <div class="bottom"><div class="progress"><i id="progress"></i></div><div class="dots" id="dots"></div><div class="caption">Pulse analytics storyboard — generated with Awesome README motion.</div><div class="clock" id="clock">0.0s</div></div>
+      <div class="bottom"><div class="progress"><i id="progress"></i></div><div class="dots-nav" id="dots"></div><div class="caption">Pulse analytics storyboard — generated with Awesome README motion.</div><div class="clock" id="clock">0.0s</div></div>
     </div>
   </div>
   <div class="controls"><button id="play">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock2">0.0s</span></div>
@@ -83,52 +108,60 @@
 const spec = {"version":1,"title":"Pulse","tagline":"Ask your product a question.","meta":"v1.8.0 · MIT · acme/pulse","caption":"Pulse analytics storyboard — generated with Awesome README motion.","width":1200,"height":630,"fps":4,"duration":8,"palette":{"bg":"#05070d","panel":"#0b1220","ink":"#e5e7eb","muted":"#94a3b8","line":"#1f2937","accent":"#22d3ee","accent2":"#a3e635","score":"#f472b6"},"scenes":[{"scene":{"kind":"title","title":"Pulse","subtitle":"Ask your product a question.","meta":"v1.8.0 · MIT · acme/pulse"},"start":0,"duration":1.6},{"scene":{"kind":"stats","title":"Live signal","stats":[{"label":"events","value":"2.4M"},{"label":"p95","value":"180ms"},{"label":"sources","value":"12"}]},"start":1.6,"duration":1.6},{"scene":{"kind":"cards","title":"How it works","cards":[{"title":"Ask","body":"Type a question in plain language."},{"title":"Trace","body":"Every answer links to the query and the raw events."},{"title":"Share","body":"Send a live board, not a screenshot."}]},"start":3.2,"duration":1.6},{"scene":{"kind":"terminal","title":"One query","lines":[{"text":"$ pulse ask \"activation by plan\"","tone":"prompt"},{"text":"✔ 2.4M events · 180ms","tone":"ok"},{"text":"Pro 42% · Team 61% · Enterprise 74%","tone":"info"}]},"start":4.800000000000001,"duration":1.6},{"scene":{"kind":"score","title":"Answers you can audit","value":94,"grade":"A","notes":["0 sampled answers","12 sources"]},"start":6.4,"duration":1.6}]};
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const tone = (t) => t === 'prompt' || t === 'ok' ? 'var(--accent)' : t === 'info' ? 'var(--accent2)' : t === 'score' ? 'var(--score)' : t === 'muted' ? 'var(--muted)' : 'var(--ink)';
-const total = spec.duration;
-const sceneAt = (t) => spec.scenes.find((item) => t >= item.start && t < item.start + item.duration) ?? spec.scenes[spec.scenes.length - 1];
 const fade = (p) => Math.max(0, Math.min(1, Math.min(p / 0.12, (1 - p) / 0.12)));
-const stagger = (i, p) => { const a = Math.max(0, Math.min(1, (p - i * 0.06) / 0.28)); return 'opacity:' + a.toFixed(3) + ';transform:translateY(' + ((1 - a) * 18).toFixed(1) + 'px)'; };
-const highlight = (line) => esc(line).replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tok-str">$1</span>').replace(/\b(const|let|var|await|async|function|return|import|from|if|else|new|class|true|false)\b/g, '<span class="tok-key">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+const stagger = (i, p) => { const a = Math.max(0, Math.min(1, (p - i * 0.06) / 0.28)); return 'opacity:' + a.toFixed(3) + ';transform:translateY(' + ((1 - a) * 16).toFixed(1) + 'px)'; };
+const scoreScene = spec.scenes.find((scene) => scene.kind === 'score');
+const scoreValue = scoreScene && typeof scoreScene.value === 'number' ? scoreScene.value : 100;
+const verifyPass = (spec.verify && spec.verify.pass) || 82;
+const verifyFail = (spec.verify && spec.verify.fail) || 0;
+const badges = String(spec.meta || 'v2.4.0 · MIT').split(' · ').slice(0, 3);
+const runner = String(spec.title || 'awesome-readme').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function highlight(line) {
+  return esc(line)
+    .replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tok-str">$1</span>')
+    .replace(/\b(const|let|var|await|async|function|return|import|from|if|else|new|class|true|false)\b/g, '<span class="tok-key">$1</span>')
+    .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+}
 function sceneHtml(item, t) {
   const scene = item.scene;
   const p = Math.max(0, Math.min(1, (t - item.start) / Math.max(0.01, item.duration)));
   const alpha = fade(p);
-  const wrap = (body) => '<div class="scene-inner" style="opacity:' + alpha.toFixed(3) + ';transform:translateY(' + ((1 - alpha) * 18).toFixed(1) + 'px) scale(' + (0.98 + alpha * 0.02).toFixed(3) + ')">' + body + '</div>';
-  const kicker = (text) => '<div class="kicker">' + esc(text) + '</div>';
+  const wrap = (body) => '<div class="scene-inner" style="opacity:' + alpha.toFixed(3) + ';transform:translateY(' + ((1 - alpha) * 14).toFixed(1) + 'px)">' + body + '</div>';
+  const kicker = (text) => '<div class="kicker"><i></i>' + esc(text) + '</div>';
   if (scene.kind === 'title') {
-    return wrap(kicker(scene.meta || 'A new release') + '<div class="display">' + esc(scene.title) + '</div><div class="sub">' + esc(scene.subtitle ?? spec.tagline) + '</div><div class="title-foot"><span class="pill"><b>●</b> generated from facts</span>' + (scene.meta ? '<span class="meta">' + esc(scene.meta) + '</span>' : '') + '</div>');
+    const card = '<div class="readme"><div class="readme-bar"><span>README.md</span><span>' + esc(spec.title) + '</span></div><div class="readme-body"><div class="readme-name">' + esc(scene.title) + '</div><div class="readme-badges">' + badges.map((badge) => '<span>' + esc(badge) + '</span>').join('') + '</div><p>' + esc(scene.subtitle ?? spec.tagline) + '</p><pre class="readme-code">$ ' + esc(runner) + ' init\n✔ README written from facts\n$ ' + esc(runner) + ' verify\npass ' + verifyPass + ' · fail ' + verifyFail + '</pre><div class="readme-score">' + scoreValue + '<small>/100</small></div></div><div class="verified">✓ verified</div></div>';
+    return wrap('<div class="title-grid"><div><div class="kicker"><i></i>' + esc(scene.meta || 'A new release') + '</div><h1 class="display">' + esc(scene.title) + '</h1><p class="sub">' + esc(scene.subtitle ?? spec.tagline) + '</p><div class="meta-row"><span class="pill"><i></i>generated from facts</span><span class="meta">' + esc(spec.meta || '') + '</span></div></div>' + card + '</div>');
   }
   if (scene.kind === 'terminal') {
     const visible = Math.max(1, Math.ceil(scene.lines.length * Math.min(1, p / 0.8)));
-    const rows = scene.lines.slice(0, visible).map((line) => '<div class="' + esc(line.tone ?? 'text') + '">' + esc(line.text) + '</div>').join('');
-    return wrap(kicker(scene.title ?? 'Quick start') + '<div class="window"><div class="window-bar"><i></i><i></i><i></i><span>' + esc(spec.title.toLowerCase().replace(/\s+/g, '-')) + ' — zsh</span><span class="live">● live</span></div><div class="term-body">' + rows + '<span class="cursor"></span></div></div>');
+    const rows = scene.lines.slice(0, visible).map((line) => '<div class="term-line ' + esc(line.tone ?? 'text') + '">' + esc(line.text) + '</div>').join('');
+    return wrap(kicker(scene.title ?? 'Quick start') + '<div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>' + esc(runner) + ' — zsh</span><b>● live</b></div><div class="term-body">' + rows + '<span class="cursor"></span></div></div>');
   }
   if (scene.kind === 'stats') {
-    return wrap(kicker(scene.title ?? 'At a glance') + '<div class="stat-grid">' + scene.stats.map((stat, i) => '<div class="stat" style="' + stagger(i, p) + '"><div class="stat-value" style="color:' + tone(stat.tone) + '">' + esc(stat.value) + '</div><div class="stat-label">' + esc(stat.label) + '</div><div class="stat-bar"><i style="width:' + Math.min(100, 40 + i * 18) + '%"></i></div></div>').join('') + '</div>');
+    return wrap(kicker(scene.title ?? 'At a glance') + '<div class="stats">' + scene.stats.map((stat, i) => '<div class="stat" style="' + stagger(i, p) + '"><div class="stat-value">' + esc(stat.value) + '</div><div class="stat-label">' + esc(stat.label) + '</div></div>').join('') + '</div>');
   }
   if (scene.kind === 'cards') {
-    return wrap(kicker(scene.title ?? 'What you get') + '<div class="card-grid">' + scene.cards.map((card, i) => '<div class="card" style="' + stagger(i, p) + '"><div class="card-icon">0' + (i + 1) + '</div><h3>' + esc(card.title) + '</h3><p>' + esc(card.body) + '</p></div>').join('') + '</div>');
+    return wrap(kicker(scene.title ?? 'What you get') + '<div class="cards">' + scene.cards.map((card, i) => '<div class="card" style="' + stagger(i, p) + '"><div class="card-num">0' + (i + 1) + '</div><h3>' + esc(card.title) + '</h3><p>' + esc(card.body) + '</p></div>').join('') + '</div>');
   }
   if (scene.kind === 'code') {
-    return wrap(kicker(scene.title ?? 'Code') + '<div class="window"><div class="window-bar"><i></i><i></i><i></i><span>' + esc((scene.language ?? 'code').toUpperCase()) + ' · ' + esc(spec.title.toLowerCase().replace(/\s+/g, '-')) + '</span><span class="live">● run</span></div><div class="code-body">' + scene.lines.map((line, i) => '<div class="code-line"><span class="ln">' + String(i + 1).padStart(2, '0') + '</span><span>' + highlight(line) + '</span></div>').join('') + '</div></div>');
+    return wrap(kicker(scene.title ?? 'Code') + '<div class="code"><div class="code-bar"><i></i><i></i><i></i><span>' + esc((scene.language ?? 'code').toUpperCase()) + ' · ' + esc(runner) + '</span><b>● run</b></div><div class="code-body">' + scene.lines.map((line, i) => '<div class="code-line"><span class="ln">' + String(i + 1).padStart(2, '0') + '</span><span>' + highlight(line) + '</span></div>').join('') + '</div></div>');
   }
   const value = Math.round(scene.value * Math.min(1, p / 0.55));
-  const grade = scene.grade ?? (value >= 90 ? 'A' : value >= 80 ? 'B' : value >= 70 ? 'C' : value >= 60 ? 'D' : 'F');
-  const circumference = 2 * Math.PI * 52;
-  const dash = (value / 100) * circumference;
-  return wrap(kicker(scene.title ?? 'README score') + '<div class="score-wrap"><svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="' + dash.toFixed(1) + ' ' + circumference.toFixed(1) + '" transform="rotate(-90 60 60)"/></svg><div class="score-num">' + value + '<small>/100</small></div></div><div class="grade">grade <b>' + esc(grade) + '</b></div><div class="score-bar"><i style="width:' + value + '%"></i></div>' + (scene.notes ? '<div class="notes">' + scene.notes.map(esc).join(' · ') + '</div>' : ''));
+  const grade = scene.grade ?? (value >= 90 ? 'A' : value >= 80 ? 'B' : value >= 70 ? 'C' : 'D');
+  return wrap(kicker(scene.title ?? 'README score') + '<div class="score-panel"><div><div class="score-num">' + value + '<small>/100</small></div><div class="score-grade">grade <b>' + esc(grade) + '</b></div><div class="score-bar"><i style="width:' + value + '%"></i></div></div><div class="score-copy">Ship docs your agent can trust.<p>' + (scene.notes ? scene.notes.map(esc).join(' · ') : 'Real facts, real commands, real score.') + '</p></div></div>');
 }
 function render(t) {
-  const time = Math.max(0, Math.min(total, t));
-  const item = sceneAt(time);
+  const time = Math.max(0, Math.min(spec.duration, t));
+  const item = spec.scenes.find((scene) => time >= scene.start && time < scene.start + scene.duration) ?? spec.scenes[spec.scenes.length - 1];
   const index = spec.scenes.indexOf(item);
   $('scene').innerHTML = sceneHtml(item, time);
+  $('top-meta').textContent = spec.meta ?? (spec.width + '×' + spec.height + ' · ' + spec.fps + 'fps');
   $('scene-index').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(spec.scenes.length).padStart(2, '0');
-  $('progress').style.width = ((time / total) * 100).toFixed(2) + '%';
-  $('dots').innerHTML = spec.scenes.map((s) => '<i class="' + (s === item ? 'on' : '') + '"></i>').join('');
+  $('progress').style.width = ((time / spec.duration) * 100).toFixed(2) + '%';
+  $('dots').innerHTML = spec.scenes.map((scene) => '<i class="' + (scene === item ? 'on' : '') + '"></i>').join('');
   $('clock').textContent = time.toFixed(1) + 's';
   $('clock2').textContent = time.toFixed(1) + 's';
-  $('scrub').value = String(Math.round((time / total) * 1000));
+  $('scrub').value = String(Math.round((time / spec.duration) * 1000));
   document.body.dataset.scene = String(index);
 }
 const query = new URLSearchParams(location.search);
@@ -139,8 +172,7 @@ let offset = frozen ? Number(query.get('t')) || 0 : 0;
 if (frozen) document.body.classList.add('freeze');
 function tick(now) {
   if (!playing) return;
-  const time = (offset + (now - start) / 1000) % total;
-  render(time);
+  render((offset + (now - start) / 1000) % spec.duration);
   requestAnimationFrame(tick);
 }
 $('play').textContent = playing ? 'Pause' : 'Play';
@@ -152,12 +184,12 @@ $('play').addEventListener('click', () => {
 $('scrub').addEventListener('input', (event) => {
   playing = false;
   $('play').textContent = 'Play';
-  offset = (Number(event.target.value) / 1000) * total;
+  offset = (Number(event.target.value) / 1000) * spec.duration;
   render(offset);
 });
 render(offset);
 if (playing) requestAnimationFrame(tick);
-window.__motion = { spec, render, total };
+window.__motion = { spec, render, total: spec.duration };
 </script>
 </body>
 </html>

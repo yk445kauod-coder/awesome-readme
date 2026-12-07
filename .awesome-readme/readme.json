@@ -67,6 +67,12 @@
   },
   "sections": [
     {
+      "id": "motion-demo",
+      "kind": "prose",
+      "title": "Motion demo",
+      "text": "<p align=\"center\"><img src=\".awesome-readme/assets/motion-demo.gif\" alt=\"Awesome README motion demo\" width=\"1000\"></p>\n\n<p align=\"center\"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>"
+    },
+    {
       "id": "what",
       "title": "What it does",
       "text": "Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 30-tool hosted MCP.",

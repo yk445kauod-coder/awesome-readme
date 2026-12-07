@@ -44,7 +44,7 @@
             "tone": "ok"
           },
           {
-            "text": "Awesome README · 17 docs · 57 tests",
+            "text": "Awesome README · 19 docs · 62 tests",
             "tone": "muted"
           },
           {
@@ -52,7 +52,7 @@
             "tone": "prompt"
           },
           {
-            "text": "pass 73 · fail 0 · warn 0 · skip 7",
+            "text": "pass 82 · fail 0 · warn 0 · skip 6",
             "tone": "info"
           },
           {
@@ -75,12 +75,10 @@
         "title": "Quick start",
         "language": "bash",
         "lines": [
-          "git clone https://github.com/yk445kauod-coder/awesome-readme.git",
-          "cd awesome-readme",
-          "npm install",
-          "npm run build",
-          "node dist/cli.js --help",
-          "# optional: npm link"
+          "node dist/cli.js init",
+          "node dist/cli.js verify",
+          "node dist/cli.js score",
+          "node dist/cli.js motion --template brag"
         ],
         "duration": 2.2
       },
@@ -94,7 +92,7 @@
         "stats": [
           {
             "label": "tests",
-            "value": "57",
+            "value": "62",
             "tone": "info"
           },
           {
@@ -104,7 +102,7 @@
           },
           {
             "label": "MCP tools",
-            "value": "29",
+            "value": "30",
             "tone": "info"
           },
           {
@@ -127,7 +125,7 @@
         "notes": [
           "Local SVG assets",
           "No network calls by default",
-          "29 MCP tools"
+          "30 MCP tools"
         ],
         "duration": 1.7
       },

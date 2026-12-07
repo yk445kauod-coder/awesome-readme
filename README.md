@@ -11,6 +11,12 @@
   <img src=".awesome-readme/assets/badge-score.svg" alt="README score 100/100">
 </p>
 
+## Motion demo
+
+<p align="center"><img src=".awesome-readme/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+
+<p align="center"><sub>Launch storyboard — generated with Awesome README motion.</sub></p>
+
 ## What it does
 
 Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 30-tool hosted MCP.
