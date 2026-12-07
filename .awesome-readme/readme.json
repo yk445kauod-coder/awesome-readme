@@ -69,7 +69,7 @@
     {
       "id": "what",
       "title": "What it does",
-      "text": "Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 29-tool hosted MCP.",
+      "text": "Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 30-tool hosted MCP.",
       "code": "node dist/cli.js init\nnode dist/cli.js verify\nnode dist/cli.js score\nnode dist/cli.js motion --template brag",
       "kind": "code",
       "lang": "bash"
@@ -89,7 +89,7 @@
     {
       "id": "motion",
       "title": "Motion studio",
-      "text": "<p align=\"center\"><img src=\".awesome-readme/assets/motion-demo.gif\" alt=\"Awesome README motion demo\" width=\"1000\"></p>\n<p align=\"center\"><sub>Launch storyboard — generated from this repository.</sub></p>\n<p align=\"center\"><a href=\"https://awesome-readme-gallery.pages.dev\"><strong>Open the landing page</strong></a> · <a href=\"https://awesome-readme-gallery.pages.dev/brag/player.html\"><strong>Watch the brag launch cut</strong></a></p>",
+      "text": "<p align=\"center\"><img src=\".awesome-readme/assets/motion-demo.gif\" alt=\"Awesome README motion demo\" width=\"1000\"></p>\n<p align=\"center\"><a href=\"https://awesome-readme-gallery.pages.dev/#playground\"><strong>Try the live playground</strong></a></p>\n<p align=\"center\"><sub>Launch storyboard — generated from this repository.</sub></p>\n<p align=\"center\"><a href=\"https://awesome-readme-gallery.pages.dev\"><strong>Open the landing page</strong></a> · <a href=\"https://awesome-readme-gallery.pages.dev/brag/player.html\"><strong>Watch the brag launch cut</strong></a></p>",
       "kind": "prose"
     },
     {
@@ -98,7 +98,7 @@
       "kind": "code",
       "lang": "bash",
       "text": "Fact-grounded, network off by default. Pollinations is free; OpenRouter and Gemini need keys and --max-cost.",
-      "code": "node dist/cli.js draft --section \"Install\" --allow-network\nnode dist/cli.js draft --provider openrouter --max-cost 0.25 --allow-network"
+      "code": "node dist/cli.js draft --section \"Install\" --allow-network\nnode dist/cli.js draft --section \"Install\" --apply --allow-network\nnode dist/cli.js draft --provider openrouter --max-cost 0.25 --allow-network"
     },
     {
       "id": "mcp",
@@ -111,7 +111,7 @@
     {
       "id": "examples",
       "title": "Real examples",
-      "text": "These are runnable, not screenshots:\n\n- [examples/real](examples/real) — a real CLI that the tool scans, verifies and scores. Run `bash examples/real/run.sh`.\n- [examples/mcp-client](examples/mcp-client) — a real JSON-RPC client for the hosted MCP. Run `node examples/mcp-client/client.mjs`.\n- [examples/preview](examples/preview) — the landing page and five motion demos.",
+      "text": "These are runnable, not screenshots:\n\n- [examples/real](examples/real) — a real CLI that the tool scans, verifies and scores. Run `bash examples/real/run.sh`.\n- [examples/mcp-client](examples/mcp-client) — a real JSON-RPC client for the hosted MCP. Run `node examples/mcp-client/client.mjs`.\n- [examples/preview](examples/preview) — the landing page and five motion demos.\n- [action.yml](action.yml) — a composite GitHub Action that verifies and scores the caller's README on every PR.",
       "kind": "prose"
     },
     {
@@ -126,7 +126,7 @@
     {
       "id": "docs",
       "title": "Docs",
-      "text": "[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)",
+      "text": "[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Action](docs/action.md) · [Contributing](CONTRIBUTING.md)",
       "kind": "prose"
     },
     {
@@ -159,7 +159,7 @@
     {
       "id": "status",
       "title": "Status",
-      "text": "62 tests · 81 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.",
+      "text": "62 tests · 82 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.",
       "kind": "prose"
     }
   ],

@@ -13,7 +13,7 @@
 
 ## What it does
 
-Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 29-tool hosted MCP.
+Awesome README scans a repository, writes the README from facts, verifies the commands it can, scores it 0–100 and renders a motion demo. It ships as a local-first CLI and a 30-tool hosted MCP.
 
 ```bash
 node dist/cli.js init
@@ -40,6 +40,7 @@ READMEs rot. Commands break. Numbers get invented. Agents repeat all of it with 
 ## Motion studio
 
 <p align="center"><img src=".awesome-readme/assets/motion-demo.gif" alt="Awesome README motion demo" width="1000"></p>
+<p align="center"><a href="https://awesome-readme-gallery.pages.dev/#playground"><strong>Try the live playground</strong></a></p>
 <p align="center"><sub>Launch storyboard — generated from this repository.</sub></p>
 <p align="center"><a href="https://awesome-readme-gallery.pages.dev"><strong>Open the landing page</strong></a> · <a href="https://awesome-readme-gallery.pages.dev/brag/player.html"><strong>Watch the brag launch cut</strong></a></p>
 
@@ -49,6 +50,7 @@ Fact-grounded, network off by default. Pollinations is free; OpenRouter and Gemi
 
 ```bash
 node dist/cli.js draft --section "Install" --allow-network
+node dist/cli.js draft --section "Install" --apply --allow-network
 node dist/cli.js draft --provider openrouter --max-cost 0.25 --allow-network
 ```
 
@@ -74,6 +76,7 @@ These are runnable, not screenshots:
 - [examples/real](examples/real) — a real CLI that the tool scans, verifies and scores. Run `bash examples/real/run.sh`.
 - [examples/mcp-client](examples/mcp-client) — a real JSON-RPC client for the hosted MCP. Run `node examples/mcp-client/client.mjs`.
 - [examples/preview](examples/preview) — the landing page and five motion demos.
+- [action.yml](action.yml) — a composite GitHub Action that verifies and scores the caller's README on every PR.
 
 ## Install
 
@@ -89,7 +92,7 @@ node dist/cli.js --help
 
 ## Docs
 
-[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](docs/quickstart.md) · [Configuration](docs/configuration.md) · [Motion](docs/motion.md) · [Doctor](docs/doctor.md) · [API](docs/api.md) · [AI drafting](docs/ai.md) · [Design](docs/design.md) · [Action](docs/action.md) · [Contributing](CONTRIBUTING.md)
 
 ## Usage
 
@@ -116,7 +119,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## Status
 
-62 tests · 81 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.
+62 tests · 82 pass · 0 fail · 1 warn · 6 skip · 100/100 · 26 local tools · 30 hosted · MIT.
 
 ---
 

@@ -614,6 +614,7 @@ program
   .option('--provider <provider>', 'pollinations | openrouter | gemini', 'pollinations')
   .option('--section <section>', 'section to draft')
   .option('--write', 'write .awesome-readme/draft.md')
+  .option('--apply', 'back up README.md and replace it with the draft')
   .option('--max-chars <n>', 'maximum output characters', '8000')
   .action(async (options, cmd) => {
     const root = resolveRoot(undefined, cmd);
@@ -638,6 +639,12 @@ program
         const file = path.join(root, '.awesome-readme', 'draft.md');
         writeText(file, result.text + '\n');
         console.log(pc.green(`✔ wrote ${path.relative(process.cwd(), file)}`));
+      }
+      if (options.apply) {
+        const backup = path.join(root, '.awesome-readme', 'README.backup.md');
+        writeText(backup, readme);
+        writeText(path.join(root, 'README.md'), result.text + '\n');
+        console.log(pc.green(`✔ applied draft; backup at ${path.relative(process.cwd(), backup)}`));
       }
     } catch (error) {
       console.error(pc.red(error instanceof Error ? error.message : String(error)));

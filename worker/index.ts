@@ -1,3 +1,5 @@
+import { scoreReadme } from '../src/core/score.js';
+import type { RepoProfile } from '../src/core/types.js';
 import type { RepoProfile } from '../src/core/types.js';
 import { normalizeMotionSpec } from '../src/motion/types.js';
 import { renderMotionSvg } from '../src/motion/svg.js';
@@ -180,19 +182,19 @@ function demoLinks(env: Env, id: string) {
 }
 
 function scoreRepo(repo: string, readme: string, docs: string[], pkg: any) {
-  const checks: { id: string; points: number; max: number; pass: boolean }[] = [];
-  const add = (id: string, max: number, pass: boolean) => checks.push({ id, max, points: pass ? max : 0, pass });
-  add('description', 10, readme.length > 200);
-  add('install', 10, /##\s+(install|getting started|quick start)/i.test(readme));
-  add('usage', 10, /##\s+(usage|quick start|example)/i.test(readme));
-  add('badges', 5, /img\.shields\.io|!\[/.test(readme));
-  add('license', 5, /license/i.test(readme) || Boolean(pkg.license));
-  add('docs', 10, docs.length > 0);
-  add('tests', 5, /test/i.test(readme) || Boolean(pkg.scripts?.test));
-  add('env', 5, !/process\.env\.[A-Z_]+/.test(readme) || /environment|configuration/i.test(readme));
-  add('links', 10, /https?:\/\//.test(readme));
-  const score = checks.reduce((sum, check) => sum + check.points, 0);
-  return { repo, score, grade: score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : 'D', checks };
+  const name = pkg?.name ?? repo.split('/')[1] ?? 'project';
+  const scripts = Object.entries(pkg?.scripts ?? {}).map(([script, command]) => ({ name: script, command: String(command) }));
+  const profile: RepoProfile = {
+    root: '', name, displayName: name, version: pkg?.version ?? null, description: pkg?.description ?? '',
+    license: pkg?.license ?? null, private: false, hasManifest: Boolean(pkg), language: 'TypeScript', packageManager: 'npm',
+    kind: [], scripts, entryPoints: [], bins: Object.keys(pkg?.bin ?? {}), dependencies: pkg?.dependencies ?? {},
+    devDependencies: pkg?.devDependencies ?? {}, workspaces: [], envVars: [], ci: [],
+    tests: { framework: pkg?.scripts?.test ? 'node' : null, files: pkg?.scripts?.test ? 1 : 0 },
+    docs: docs.map((doc) => ({ path: doc, brokenLinks: [] })), images: [], examples: [],
+    facts: { hasTests: Boolean(pkg?.scripts?.test) } as any, repoUrl: `https://github.com/${repo}`,
+    git: { branch: null, lastCommit: null }, files: [],
+  };
+  return { repo, ...scoreReadme(readme, profile) };
 }
 
 function esc(value: string): string {
@@ -268,10 +270,14 @@ function checkText(text: string): string {
   return text;
 }
 
-function templateDraft(repo: string, pkg: any, section?: string): string {
+function templateDraft(repo: string, pkg: any, section?: string, docs: string[] = []): string {
   const name = pkg?.name ?? repo.split('/').pop() ?? 'project';
   const description = pkg?.description ?? 'A project.';
-  return `# ${name}\n\n${description}\n\n## ${section ?? 'Install'}\n\nThis draft was generated without a network provider. Review the repository facts and add the missing commands.\n`;
+  const bin = Object.keys(pkg?.bin ?? {})[0];
+  const usage = bin ? `npx ${bin} --help` : 'npm start';
+  const install = `git clone https://github.com/${repo}.git\ncd ${name}\nnpm install`;
+  const body = `## Install\n\n\`\`\`bash\n${install}\n\`\`\`\n\n## Usage\n\n\`\`\`bash\n${usage}\n\`\`\`\n\n## Docs\n\n${docs.length ? docs.map((doc) => `- [${doc}](${doc})`).join('\n') : '- See the repository.'}`;
+  return section ? body : `# ${name}\n\n${description}\n\n${body}`;
 }
 
 async function aiDraft(env: Env, prompt: string, provider = 'pollinations'): Promise<{ provider: string; text: string }> {
@@ -450,7 +456,7 @@ async function callTool(name: string, args: any, env: Env): Promise<unknown> {
       try {
         return await aiDraft(env, prompt, String(args.provider ?? 'pollinations'));
       } catch {
-        return { provider: 'template', text: templateDraft(String(args.repo), facts.pkg, args.section as string | undefined) };
+        return { provider: 'template', text: templateDraft(String(args.repo), facts.pkg, args.section as string | undefined, facts.docs) };
       }
     }
     default:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awesome README — READMEs that can't lie</title>
-<meta name="description" content="A local-first README and docs engine for coding agents. Scan a repo, write from facts, verify commands, score 0-100 and add motion demos. 25 MCP tools.">
+<meta name="description" content="A local-first README and docs engine for coding agents. Scan a repo, write from facts, verify commands, score 0-100 and add motion demos. 26 local MCP tools and 30 hosted.">
 <style>
 :root{--bg:#05070d;--panel:#0b1220;--line:#1f2937;--ink:#e5e7eb;--muted:#94a3b8;--lime:#a3e635;--cyan:#22d3ee;--pink:#f472b6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
@@ -69,6 +69,24 @@ h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan) 55%,var(--pink)
 @media(max-width:980px){.hero-grid,.mcp-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.install-grid{grid-template-columns:1fr}.docs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.nav .hide{display:none}.grid-3,.feature-grid,.motion-grid{grid-template-columns:1fr}.steps,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head p{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.playground{padding:64px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(11,18,32,.5),rgba(5,7,13,.9))}
+.pg-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pg-row input{flex:1 1 280px;min-width:0;background:#05070d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:500 13px/1 var(--mono)}
+.pg-row button{background:var(--lime);color:#05070d;border:0;border-radius:10px;padding:12px 16px;font:700 12px/1 var(--mono);cursor:pointer}
+.pg-row button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pg-row button:disabled{opacity:.5;cursor:wait}
+.pg-status{min-height:20px;color:var(--muted);font:500 12px/1.5 var(--mono)}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pg-card{border:1px solid var(--line);border-radius:14px;background:rgba(11,18,32,.85);padding:16px;min-width:0}
+.pg-card.wide{grid-column:1/-1}
+.pg-label{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pg-card pre{margin:0;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:500 11px/1.6 var(--mono);color:#cbd5e1}
+.pg-score{font:800 54px/1 ui-sans-serif,system-ui;color:var(--lime)}.pg-score small{font-size:16px;color:var(--muted)}
+.pg-frame{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:#05070d}
+.pg-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pg-foot button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font:600 11px/1 var(--mono);cursor:pointer}
+.pg-foot a{color:var(--muted);font:500 11px/1 var(--mono);text-decoration:none;align-self:center}
+@media(max-width:800px){.pg-grid{grid-template-columns:1fr}.pg-card.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -83,9 +101,9 @@ h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan) 55%,var(--pink)
     <div>
       <div class="eyebrow">READMEs your coding agent can trust</div>
       <h1>READMEs that<br><span>can't lie.</span></h1>
-      <p class="lede">Awesome README scans a repo, writes the README from facts, verifies every command it can, scores it 0-100, and adds a motion demo. It ships as a local-first CLI and a 25-tool MCP server for Claude Code, Cursor, Codex and OpenHands.</p>
+      <p class="lede">Awesome README scans a repo, writes the README from facts, verifies every command it can, scores it 0-100, and adds a motion demo. It ships as a local-first CLI and a 26-tool local MCP and 30 hosted tools for Claude Code, Cursor, Codex and OpenHands.</p>
       <div class="actions"><a class="btn primary" href="#mcp">Connect the MCP</a><a class="btn" href="#motion">Watch the motion</a><a class="btn" href="https://github.com/yk445kauod-coder/awesome-readme">Star on GitHub</a></div>
-      <div class="stats"><span>25 MCP tools</span><span>57 tests</span><span>73 verified commands</span><span>100/100 README</span><span>MIT</span></div>
+      <div class="stats"><span>26 MCP tools</span><span>62 tests</span><span>82 verified commands</span><span>100/100 README</span><span>MIT</span></div>
     </div>
     <div>
       <div class="browser"><div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">orbit — motion player</span></div><div class="browser-body"><iframe src="./orbit/player.html" title="Orbit motion player" loading="lazy"></iframe></div></div>
@@ -94,6 +112,18 @@ h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan) 55%,var(--pink)
   </div>
 </section>
 
+<section class="playground" id="playground"><div class="wrap">
+<div class="eyebrow">Live playground</div>
+<h2 style="margin:10px 0 0;font-size:clamp(30px,4vw,46px);letter-spacing:-.035em">Try it on any public repo.</h2>
+<p class="lede" style="margin:12px 0 0;font-size:15px">No install. This page calls the hosted MCP. AI drafting is opt-in and uses Pollinations.</p>
+<div class="pg-row"><input id="pg-repo" value="yk445kauod-coder/awesome-readme" aria-label="GitHub repository"><button id="pg-scan">Scan</button><button id="pg-score-btn" class="ghost">Score</button><button id="pg-draft" class="ghost">Draft README</button><button id="pg-motion" class="ghost">Motion</button></div>
+<div class="pg-status" id="pg-status">Ready.</div>
+<div class="pg-grid">
+<div class="pg-card"><div class="pg-label">Facts</div><pre id="pg-facts">—</pre></div>
+<div class="pg-card"><div class="pg-label">Score</div><div class="pg-score" id="pg-score">—</div></div>
+<div class="pg-card wide"><div class="pg-label">Draft</div><pre id="pg-draft-out">—</pre><div class="pg-foot"><button id="pg-copy">Copy draft</button><a href="https://awesome-readme-mcp.yk445kauod.workers.dev/mcp">Open MCP</a></div></div>
+<div class="pg-card wide"><div class="pg-label">Motion</div><iframe id="pg-frame" class="pg-frame" title="Motion preview"></iframe></div>
+</div></div></section>
 <section class="section">
   <div class="section-head"><div><div class="eyebrow">The problem</div><h2>Docs rot. Agents notice.</h2></div><p>READMEs drift from the code. Commands break. Numbers get invented. Agents then repeat all of it with confidence.</p></div>
   <div class="grid-3">
@@ -123,7 +153,7 @@ h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan) 55%,var(--pink)
     <div class="feature"><div class="icon">03</div><h3>Motion studio</h3><p>Auto and launch storyboards, code scenes, SVG, HTML player, GIF and PNG poster.</p></div>
     <div class="feature"><div class="icon">04</div><h3>Doctor</h3><p>One command checks README, docs, commands, tests, CI, package and motion readiness.</p></div>
     <div class="feature"><div class="icon">05</div><h3>Agent context</h3><p>Generates llms.txt, llms-full.txt and AGENTS.md from the same facts.</p></div>
-    <div class="feature"><div class="icon">06</div><h3>25 MCP tools</h3><p>Scan, plan, render, verify, score, motion, doctor and docs, callable by your agent.</p></div>
+    <div class="feature"><div class="icon">06</div><h3>26 MCP tools</h3><p>Scan, plan, render, verify, score, motion, doctor and docs, callable by your agent.</p></div>
   </div>
 </section>
 
@@ -188,7 +218,32 @@ h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan) 55%,var(--pink)
   </div>
 </section>
 
-<footer class="footer"><span>Built with <code>awesome-readme</code> · 25 local tools · 29 hosted · 57 tests · 100/100.</span><span><a href="https://github.com/yk445kauod-coder/awesome-readme">GitHub</a> · <a href="https://github.com/yk445kauod-coder/awesome-readme/blob/main/LICENSE">MIT</a></span></footer>
+<footer class="footer"><span>Built with <code>awesome-readme</code> · 26 local tools · 30 hosted · 62 tests · 100/100.</span><span><a href="https://github.com/yk445kauod-coder/awesome-readme">GitHub</a> · <a href="https://github.com/yk445kauod-coder/awesome-readme/blob/main/LICENSE">MIT</a></span></footer>
 </div>
+<script>
+(() => {
+const MCP='https://awesome-readme-mcp.yk445kauod.workers.dev/mcp';
+const $=(id)=>document.getElementById(id);
+const repo=()=>$('pg-repo').value.trim();
+const status=(text)=>{$('pg-status').textContent=text;};
+async function call(name,args){
+  status(name+'…');
+  const res=await fetch(MCP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});
+  const data=await res.json();
+  if(data.error) throw new Error(data.error.message);
+  const text=data.result?.content?.[0]?.text;
+  if(!text) throw new Error('Empty result');
+  status('Done.');
+  return text;
+}
+async function scan(){try{const raw=await call('scan_repo',{repo:repo()});const d=JSON.parse(raw);const scripts=Array.isArray(d.scripts)?d.scripts.map(s=>s.name):Object.keys(d.scripts||{});$('pg-facts').textContent=JSON.stringify({name:d.displayName,description:d.description,version:d.version,license:d.license,tests:d.tests,scripts,bins:d.bins},null,2);}catch(e){status('Error: '+e.message);}}
+async function score(){try{const raw=await call('score_repo',{repo:repo()});const d=JSON.parse(raw);$('pg-score').innerHTML=d.score+'<small>/100</small>';}catch(e){status('Error: '+e.message);}}
+async function draft(){try{const raw=await call('draft_readme',{repo:repo(),section:'README'});const d=JSON.parse(raw);$('pg-draft-out').textContent=d.text??raw;}catch(e){status('Error: '+e.message);}}
+async function motion(){try{const spec=JSON.parse(await call('plan_motion_demo',{repo:repo(),template:'brag'}));const demo=JSON.parse(await call('make_motion_demo',{spec}));$('pg-frame').srcdoc=demo.html??('<html><body style="margin:0;background:#05070d">'+(demo.svg??'')+'</body></html>');}catch(e){status('Error: '+e.message);}}
+$('pg-scan').onclick=scan;$('pg-score-btn').onclick=score;$('pg-draft').onclick=draft;$('pg-motion').onclick=motion;
+$('pg-copy').onclick=async()=>{await navigator.clipboard.writeText($('pg-draft-out').textContent);status('Draft copied.');};
+$('pg-repo').addEventListener('keydown',(e)=>{if(e.key==='Enter')scan();});
+})();
+</script>
 </body>
 </html>
