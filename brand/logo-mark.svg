@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Awesome README">
   <rect width="128" height="128" rx="26" fill="#0b0f14"/>
-  <g stroke="#6366f1" stroke-width="10" stroke-linecap="round">
-      <path d="M26 32 H102"/>
-      <path d="M26 56 H86"/>
-      <path d="M26 80 H70"/>
-    </g>
-    <path d="M74 96 L86 108 L104 82" fill="none" stroke="#a5b4fc" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 18 H78 L102 42 V106 H34 Z" fill="none" stroke="#6366f1" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M78 18 V42 H102" fill="none" stroke="#6366f1" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M46 62 H86" stroke="#6366f1" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    <path d="M46 76 H72" stroke="#6366f1" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    <path d="M50 94 L62 106 L108 60" fill="none" stroke="#a5b4fc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

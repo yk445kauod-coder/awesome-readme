@@ -23,7 +23,7 @@ it is the identity layer.
 
 ## Mark
 
-Three text lines and a check mark: the document and the verification of it.
+Bespoke construction, drawn for this project only: A page with a folded corner and a check that breaks out of the frame: documentation that was verified, not just written.
 
 ## Rules
 
